@@ -1,0 +1,6 @@
+{
+  "name": "SIM-RW Terpadu - Sistem Manajemen RW & Layanan Warga",
+  "description": "Sistem Informasi & Manajemen Data Terpadu Pengurus RW, Jumantik, PKK & Dasawisma, Keamanan, Kebersihan, Manajemen Aset, dan Evaluasi Kinerja dengan sinkronisasi offline & notifikasi WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

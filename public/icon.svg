@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#grad)" />
+  <path d="M256 64 L384 128 V270 C384 360 256 440 256 440 C256 440 128 360 128 270 V128 Z" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linejoin="round" />
+  <path d="M256 160 C234 160 216 178 216 200 C216 222 234 240 256 240 C278 240 296 222 296 200 C296 178 278 160 256 160 Z" fill="#ffffff" />
+  <path d="M192 310 C192 275 220 255 256 255 C292 255 320 275 320 310 V330 H192 Z" fill="#ffffff" />
+  <circle cx="170" cy="220" r="22" fill="#a7f3d0" />
+  <path d="M130 310 C130 285 150 270 175 270 C182 270 190 272 196 275 C190 286 186 298 186 312 V325 H130 Z" fill="#a7f3d0" />
+  <circle cx="342" cy="220" r="22" fill="#a7f3d0" />
+  <path d="M382 310 C382 285 362 270 337 270 C330 270 322 272 316 275 C322 286 326 298 326 312 V325 H382 Z" fill="#a7f3d0" />
+  <circle cx="256" cy="380" r="14" fill="#fbbf24" />
+</svg>

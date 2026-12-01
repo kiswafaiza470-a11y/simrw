@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIM-RW Terpadu - Sistem Manajemen RW & Layanan Warga</title>
+    <meta name="description" content="Sistem Informasi & Manajemen Data Terpadu Pengurus RW, Jumantik, PKK & Dasawisma, Keamanan, Kebersihan, Manajemen Aset, dan Evaluasi Kinerja dengan sinkronisasi offline & notifikasi WhatsApp." />
+    <meta name="theme-color" content="#3368A0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="SIM-RW" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <meta property="og:title" content="SIM-RW Terpadu - Sistem Manajemen RW & Layanan Warga" />
+    <meta property="og:description" content="Sistem Informasi & Manajemen Data Terpadu Pengurus RW, Jumantik, PKK & Dasawisma, Keamanan, Kebersihan, Manajemen Aset, dan Evaluasi Kinerja." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sim_rw_theme');
+          var mode = (saved === 'light' || saved === 'dark' || saved === 'system') ? saved : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="font-sans antialiased bg-[#EFF6FF] dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
