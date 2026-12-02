@@ -5,6 +5,7 @@ import { dbService, SafeUser } from './db';
 import { computePublicStats } from './stats';
 import { canAccessUserManagement, resolveRoleGroup } from '../src/types';
 import { canReadRecord, CITIZEN_SCOPED_TABLES, getRecordOwnerId, isAdminRole, isStaffRole, isKetuaRtRole, normalizeRtCode } from './rbac';
+import { supabaseMirror } from './services/supabaseMirror';
 
 interface ClientMeta {
   transport: 'ws' | 'sse';
@@ -130,9 +131,9 @@ class RealtimeBroker {
     }, 25000);
   }
 
-  private handleWsConnection(ws: WebSocket, initialToken: string) {
+  private async handleWsConnection(ws: WebSocket, initialToken: string) {
     const clientId = `ws-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const user = this.resolveActiveUser(initialToken);
+    const user = await this.resolveActiveUser(initialToken);
 
     const meta: ClientMeta = {
       transport: 'ws',
@@ -148,14 +149,14 @@ class RealtimeBroker {
       meta.isAlive = true;
     });
 
-    ws.on('message', (raw) => {
+    ws.on('message', async (raw) => {
       meta.isAlive = true;
       try {
         const msg = JSON.parse(raw.toString());
         if (msg?.type === 'ping') {
           this.sendToClient(meta, { type: 'pong', serverTime: new Date().toISOString() });
         } else if (msg?.type === 'auth') {
-          const nextUser = this.resolveActiveUser(typeof msg.token === 'string' ? msg.token : '');
+          const nextUser = await this.resolveActiveUser(typeof msg.token === 'string' ? msg.token : '');
           meta.user = nextUser;
           console.info(`[SIM-RW Server Realtime] WS auth updated id=${clientId} user=${nextUser?.email || 'anonymous'}`);
           this.sendToClient(meta, {
@@ -189,9 +190,9 @@ class RealtimeBroker {
     });
   }
 
-  addSseClient(req: Request, res: Response, token: string) {
+  async addSseClient(req: Request, res: Response, token: string) {
     const clientId = `sse-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    const user = this.resolveActiveUser(token);
+    const user = await this.resolveActiveUser(token);
 
     res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -225,8 +226,16 @@ class RealtimeBroker {
     });
   }
 
-  private resolveActiveUser(token: string): SafeUser | null {
+  private async resolveActiveUser(token: string): Promise<SafeUser | null> {
     if (!token) return null;
+    if (supabaseMirror.isEnabled() && token.split('.').length === 3) {
+      const verified = await supabaseMirror.verifyAccessToken(token);
+      if (verified.ok && verified.authUser?.id) {
+        const profile = await supabaseMirror.ensureProfileForAuthUser(verified.authUser);
+        if (profile && profile.status !== 'inactive') return profile;
+      }
+      return null;
+    }
     const u = dbService.getUserByToken(token);
     if (!u || u.status === 'inactive') return null;
     return u;

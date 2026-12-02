@@ -174,7 +174,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
             )}
             <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/90 dark:bg-slate-800/90 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 text-xs font-semibold shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-xs shadow-emerald-400" />
-              <span className="hidden sm:inline">Database SQLite Aktif</span>
+              <span className="hidden sm:inline">Database Supabase Aktif</span>
               <span className="sm:hidden">Online</span>
             </span>
           </div>
@@ -209,7 +209,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">Autentikasi Terenkripsi</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Password diamankan dengan hashing bcrypt standar industri di database server.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Autentikasi terenkripsi melalui Supabase Authentication dengan sesi token JWT yang aman.</p>
                 </div>
               </div>
 
@@ -229,7 +229,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">Penyimpanan Database Permanen</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seluruh data tersimpan permanen di database relasional SQLite dengan sinkronisasi waktu nyata.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seluruh data akun dan profil tersimpan permanen di database cloud Supabase.</p>
                 </div>
               </div>
             </div>
@@ -511,7 +511,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
               {/* Card Footer */}
               <div className="px-4 sm:px-6 py-3.5 bg-[#EFF6FF] dark:bg-slate-900/90 border-t border-[#DBEAFE] dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-                Data akun tersimpan aman di Database SQLite & password dilindungi enkripsi bcrypt.
+                Data akun tersimpan aman di Database Supabase & autentikasi dilindungi Supabase Auth.
               </div>
             </div>
           </div>

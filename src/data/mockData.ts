@@ -20,6 +20,7 @@ import {
   KegiatanRecord,
   ActivityLogRecord,
   SystemSettings,
+  LaporanConfig,
 } from '../types';
 
 export const INITIAL_USERS: User[] = [
@@ -1573,6 +1574,27 @@ export const INITIAL_SYSTEM_SETTINGS: SystemSettings = {
   retentionDaysLogs: 90,
   updatedAt: new Date().toISOString(),
   updatedBy: 'Administrator RW 08',
+};
+
+export const INITIAL_LAPORAN_CONFIG: LaporanConfig = {
+  nomorRW: '[RW_ID]',
+  managementTitle: '[MANAGEMENT_TITLE]',
+  locationText: '[LOCATION_TEXT]',
+  kelurahan: 'Kelurahan Sukamaju',
+  kecamatan: 'Kecamatan Cilodong',
+  kota: '[CITY]',
+  namaKetuaRW: 'H. Bambang Sutrisno, M.Si',
+  namaSekretarisRW: 'Siti Nurhaliza, S.AP',
+  nipSekretaris: 'RW08-003',
+  alamatSekretariat: '[ADDRESS_DETAIL]',
+  kontakSekretariat: '[CONTACT_INFO]',
+  nomorSurat: '[REPORT_NUMBER_FULL]',
+  periodeBulan: '[PERIOD_FULL]',
+  tanggalSurat: '30 September 2026',
+  mainReportTitle: '[MAIN_REPORT_TITLE]',
+  reportNumberFull: '[REPORT_NUMBER_FULL]',
+  periodFull: '[PERIOD_FULL]',
+  useTemplateVariables: true,
 };
 
 

@@ -1,4 +1,5 @@
 import { createRequire } from 'module';
+import { pathToFileURL } from 'url';
 import path from 'path';
 import fs from 'fs';
 import bcrypt from 'bcryptjs';
@@ -24,10 +25,8 @@ import {
   INITIAL_ACTIVITY_LOGS,
   INITIAL_SYSTEM_SETTINGS,
   INITIAL_PAYMENT_METHODS,
+  INITIAL_LAPORAN_CONFIG,
 } from '../src/data/mockData';
-import { INITIAL_LAPORAN_CONFIG } from '../src/context/RWContext';
-
-const require = createRequire(import.meta.url);
 
 const IS_SERVERLESS = Boolean(
   process.env.VERCEL ||
@@ -41,7 +40,11 @@ let sqliteErrorReason: string | null = null;
 
 if (!IS_SERVERLESS) {
   try {
-    const sqliteModule = require('node:sqlite');
+    const safeRequire =
+      typeof require === 'function'
+        ? require
+        : createRequire(pathToFileURL(path.join(process.cwd(), 'package.json')).href);
+    const sqliteModule = safeRequire('node:sqlite');
     const DatabaseSync = sqliteModule?.DatabaseSync;
     if (!DatabaseSync) {
       throw new Error('DatabaseSync tidak tersedia di runtime Node.js ini');

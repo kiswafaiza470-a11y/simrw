@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
 import apiRouter from './routes/api';
 import { dbService } from './db';

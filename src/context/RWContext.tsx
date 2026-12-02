@@ -35,30 +35,11 @@ import {
   isKetuaRwRole,
   resolveRoleGroup,
 } from '../types';
-import { INITIAL_SYSTEM_SETTINGS, INITIAL_PAYMENT_METHODS } from '../data/mockData';
+import { INITIAL_SYSTEM_SETTINGS, INITIAL_PAYMENT_METHODS, INITIAL_LAPORAN_CONFIG } from '../data/mockData';
 import { apiService, ApiMutationResult, getAuthToken, setAuthToken } from '../services/apiService';
 import { realtimeClient, RealtimeServerEvent } from '../services/realtimeClient';
 
-export const INITIAL_LAPORAN_CONFIG: LaporanConfig = {
-  nomorRW: '[RW_ID]',
-  managementTitle: '[MANAGEMENT_TITLE]',
-  locationText: '[LOCATION_TEXT]',
-  kelurahan: 'Kelurahan Sukamaju',
-  kecamatan: 'Kecamatan Cilodong',
-  kota: '[CITY]',
-  namaKetuaRW: 'H. Bambang Sutrisno, M.Si',
-  namaSekretarisRW: 'Siti Nurhaliza, S.AP',
-  nipSekretaris: 'RW08-003',
-  alamatSekretariat: '[ADDRESS_DETAIL]',
-  kontakSekretariat: '[CONTACT_INFO]',
-  nomorSurat: '[REPORT_NUMBER_FULL]',
-  periodeBulan: '[PERIOD_FULL]',
-  tanggalSurat: '30 September 2026',
-  mainReportTitle: '[MAIN_REPORT_TITLE]',
-  reportNumberFull: '[REPORT_NUMBER_FULL]',
-  periodFull: '[PERIOD_FULL]',
-  useTemplateVariables: true,
-};
+export { INITIAL_LAPORAN_CONFIG };
 
 interface RWContextType {
   // Theme & Dark Mode (light | dark | system)
