@@ -501,6 +501,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             title="Komposisi Akun RBAC"
             subtitle="Sebaran pengguna terotentikasi"
             centerLabel="Total Akun"
+            stackedLegend
             segments={[
               {
                 label: 'Admin Sistem',

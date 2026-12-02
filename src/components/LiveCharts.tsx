@@ -142,6 +142,7 @@ interface DonutChartCardProps {
   segments: DonutSegment[];
   centerLabel?: string;
   valueFormatter?: (v: number) => string;
+  stackedLegend?: boolean;
 }
 
 export const DonutChartCard: React.FC<DonutChartCardProps> = ({
@@ -150,6 +151,7 @@ export const DonutChartCard: React.FC<DonutChartCardProps> = ({
   segments,
   centerLabel = 'Total',
   valueFormatter = (v) => String(v),
+  stackedLegend = false,
 }) => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const total = segments.reduce((sum, s) => sum + (s.value > 0 ? s.value : 0), 0);
@@ -159,14 +161,24 @@ export const DonutChartCard: React.FC<DonutChartCardProps> = ({
   let cumulative = 0;
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#DBEAFE] dark:border-slate-800 p-5 shadow-xs flex flex-col">
-      <div className="mb-4">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-[#DBEAFE] dark:border-slate-800 p-5 shadow-xs flex flex-col min-w-0 overflow-hidden">
+      <div className={stackedLegend ? 'mb-3' : 'mb-4'}>
         <h3 className="text-sm font-bold text-[#1D4ED8] dark:text-white">{title}</h3>
         {subtitle && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-5 flex-1">
-        <div className="relative w-36 h-36 shrink-0 flex items-center justify-center">
+      <div
+        className={
+          stackedLegend
+            ? 'flex flex-col items-center justify-center gap-3.5 flex-1 min-w-0'
+            : 'flex flex-col sm:flex-row items-center gap-5 flex-1 min-w-0'
+        }
+      >
+        <div
+          className={`relative shrink-0 flex items-center justify-center ${
+            stackedLegend ? 'w-32 h-32' : 'w-36 h-36'
+          }`}
+        >
           <svg viewBox="0 0 140 140" className="w-full h-full -rotate-90">
             <circle
               cx="70"
@@ -214,7 +226,7 @@ export const DonutChartCard: React.FC<DonutChartCardProps> = ({
           </div>
         </div>
 
-        <div className="flex-1 w-full space-y-2">
+        <div className={`w-full min-w-0 ${stackedLegend ? 'space-y-1.5' : 'flex-1 space-y-2'}`}>
           {segments.map((seg, idx) => {
             const pct = total > 0 ? Math.round((seg.value / total) * 100) : 0;
             const isActive = activeIdx === idx;
@@ -223,13 +235,13 @@ export const DonutChartCard: React.FC<DonutChartCardProps> = ({
                 key={seg.label}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onMouseLeave={() => setActiveIdx(null)}
-                className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border transition-colors cursor-pointer ${
+                className={`flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-xl border transition-colors cursor-pointer min-w-0 ${
                   isActive
                     ? 'bg-[#EFF6FF] dark:bg-slate-800 border-[#93C5FD] dark:border-slate-600'
                     : 'border-transparent hover:bg-[#EFF6FF]/60 dark:hover:bg-slate-800/60'
                 }`}
               >
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <span
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: seg.color }}
@@ -238,11 +250,11 @@ export const DonutChartCard: React.FC<DonutChartCardProps> = ({
                     {seg.label}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-xs font-bold text-[#1D4ED8] dark:text-blue-300 tabular-nums">
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <span className="text-xs font-bold text-[#1D4ED8] dark:text-blue-300 tabular-nums text-right min-w-[1.25rem]">
                     {valueFormatter(seg.value)}
                   </span>
-                  <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 w-8 text-right tabular-nums">
+                  <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 w-9 text-right tabular-nums">
                     {pct}%
                   </span>
                 </div>

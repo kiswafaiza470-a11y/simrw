@@ -20,6 +20,7 @@ import {
 import { useRW } from '../context/RWContext';
 import { AvatarBadge } from '../components/AvatarBadge';
 import { ModernSelectDropdown } from '../components/FilterControls';
+import { ProfilePhotoCropModal } from '../components/ProfilePhotoCropModal';
 import { spawnBubbleRipple } from '../utils/bubbleEffect';
 
 interface ProfileViewProps {
@@ -34,6 +35,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
   const [phone, setPhone] = useState(currentUser?.phone || '');
   const [rtNumber, setRtNumber] = useState(currentUser?.rtNumber || 'RT 01');
   const [avatarUrl, setAvatarUrl] = useState(currentUser?.avatarUrl || '');
+  const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
 
   useEffect(() => {
@@ -69,29 +71,35 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
     makeLocalSvgAvatar('AD', '#3B82F6', '#1D4ED8'),
   ];
 
-  // Handle local image file upload
+  // Handle local image file selection -> open interactive crop/zoom/pan modal (no file size limit)
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
+    const isImageFile =
+      file.type.startsWith('image/') ||
+      /\.(jpe?g|png|webp|gif|bmp|avif|svg|ico)$/i.test(file.name);
+    if (!isImageFile) {
       showToast('Harap pilih berkas gambar (JPG, PNG, atau WebP)!', 'error');
       return;
     }
 
-    if (file.size > 2 * 1024 * 1024) {
-      showToast('Ukuran gambar maksimal 2 MB!', 'error');
-      return;
-    }
+    setPendingCropFile(file);
+  };
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setAvatarUrl(reader.result);
-        showToast('Foto profil baru berhasil dimuat. Klik Simpan Perubahan.', 'info');
-      }
-    };
-    reader.readAsDataURL(file);
+  // Apply and persist cropped + auto-compressed photo directly to backend/Supabase
+  const handleSaveCroppedAvatar = async (croppedDataUrl: string) => {
+    const res = await updateUserProfile({
+      name: name.trim() || currentUser?.name || 'Pengguna',
+      phone: phone.trim(),
+      rtNumber,
+      avatarUrl: croppedDataUrl,
+    });
+    if (res.success) {
+      setAvatarUrl(croppedDataUrl);
+      setPendingCropFile(null);
+    }
   };
 
   // Submit Profile Changes
@@ -508,6 +516,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
           </div>
         </div>
       </div>
+
+      {pendingCropFile && (
+        <ProfilePhotoCropModal
+          file={pendingCropFile}
+          userName={name || currentUser?.name || 'Pengguna'}
+          onCancel={() => setPendingCropFile(null)}
+          onSave={handleSaveCroppedAvatar}
+        />
+      )}
     </div>
   );
 };
