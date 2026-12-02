@@ -75,10 +75,12 @@ export function requireAdminOnly(req: Request, res: Response, next: Function) {
 }
 
 // GET /api/users - List all users with optional filtering (Admin only)
-usersRouter.get('/', requireAdminOnly, (req: Request, res: Response) => {
+usersRouter.get('/', requireAdminOnly, async (req: Request, res: Response) => {
   try {
     const { search, role, status } = req.query;
-    let users = dbService.getAllUsers();
+    let users = supabaseMirror.isEnabled()
+      ? await supabaseMirror.getAllProfiles()
+      : dbService.getAllUsers();
 
     if (search && typeof search === 'string') {
       const q = search.toLowerCase().trim();
@@ -111,8 +113,16 @@ usersRouter.get('/', requireAdminOnly, (req: Request, res: Response) => {
 });
 
 // GET /api/users/:id - Get detail user (Admin only)
-usersRouter.get('/:id', requireAdminOnly, (req: Request, res: Response) => {
+usersRouter.get('/:id', requireAdminOnly, async (req: Request, res: Response) => {
   try {
+    if (supabaseMirror.isEnabled()) {
+      const profile = await supabaseMirror.getProfileById(req.params.id);
+      if (!profile) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
+      return res.json({ success: true, data: profile });
+    }
+
     const user = dbService.getUserById(req.params.id);
     if (!user) {
       return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
@@ -187,15 +197,8 @@ usersRouter.post('/', requireAdminOnly, async (req: Request, res: Response) => {
     const resolvedTitle = String(roleTitle || '').trim() || getDefaultRoleTitle(targetRole);
     const resolvedStatus: 'active' | 'inactive' = status === 'inactive' ? 'inactive' : 'active';
 
-    const existing = dbService.getUserByEmail(cleanEmail);
-    if (existing) {
-      return res.status(409).json({
-        success: false,
-        message: 'Email tersebut sudah terdaftar untuk pengguna lain.',
-      });
-    }
+    let newUser: SafeUser;
 
-    let explicitId: string | undefined;
     if (supabaseMirror.isEnabled()) {
       const sbRes = await supabaseMirror.createAuthUserAndProfile({
         name: cleanName,
@@ -208,19 +211,29 @@ usersRouter.post('/', requireAdminOnly, async (req: Request, res: Response) => {
         status: resolvedStatus,
         avatarUrl,
       });
-      if (!sbRes.ok) {
+      if (!sbRes.ok || !sbRes.profile) {
         return res.status(sbRes.duplicateEmail ? 409 : 502).json({
           success: false,
           message: sbRes.error || 'Gagal membuat pengguna di Supabase Auth & Profil.',
         });
       }
-      explicitId = sbRes.authUserId;
-    }
+      newUser = sbRes.profile;
 
-    let newUser: SafeUser;
-    try {
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.upsertMirroredUser(newUser, rawPassword);
+        } catch {}
+      }
+    } else {
+      const existing = dbService.getUserByEmail(cleanEmail);
+      if (existing) {
+        return res.status(409).json({
+          success: false,
+          message: 'Email tersebut sudah terdaftar untuk pengguna lain.',
+        });
+      }
+
       newUser = dbService.createUser({
-        id: explicitId,
         name: cleanName,
         email: cleanEmail,
         password: rawPassword,
@@ -231,11 +244,6 @@ usersRouter.post('/', requireAdminOnly, async (req: Request, res: Response) => {
         status: resolvedStatus,
         avatarUrl,
       });
-    } catch (sqliteErr: any) {
-      if (explicitId) {
-        await supabaseMirror.deleteAuthUser(explicitId);
-      }
-      throw sqliteErr;
     }
 
     realtimeBroker.broadcastUserChange('INSERT', newUser);
@@ -280,8 +288,28 @@ usersRouter.put('/:id', requireAdminOnly, async (req: Request, res: Response) =>
     const targetId = req.params.id;
     const currentUser: SafeUser = (req as any).user;
 
-    const existing = dbService.getUserById(targetId);
-    if (!existing) {
+    const existingSafe: SafeUser | null = supabaseMirror.isEnabled()
+      ? await supabaseMirror.getProfileById(targetId)
+      : (() => {
+          const row = dbService.getUserById(targetId);
+          return row
+            ? {
+                id: row.id,
+                name: row.name,
+                email: row.email,
+                role: row.role,
+                roleTitle: row.role_title,
+                phone: row.phone || '',
+                rtNumber: row.rt_number || 'RT 01',
+                avatarUrl: row.avatar_url,
+                status: row.status === 'inactive' ? 'inactive' : 'active',
+                createdAt: row.created_at,
+                updatedAt: row.updated_at,
+              }
+            : null;
+        })();
+
+    if (!existingSafe) {
       return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
     }
 
@@ -312,7 +340,9 @@ usersRouter.put('/:id', requireAdminOnly, async (req: Request, res: Response) =>
       if (!EMAIL_REGEX.test(cleanEmail)) {
         return res.status(400).json({ success: false, message: 'Format alamat email tidak valid.' });
       }
-      const conflict = dbService.getUserByEmail(cleanEmail);
+      const conflict = supabaseMirror.isEnabled()
+        ? await supabaseMirror.getProfileByEmail(cleanEmail)
+        : dbService.getUserByEmail(cleanEmail);
       if (conflict && conflict.id !== targetId) {
         return res.status(409).json({ success: false, message: 'Email tersebut sudah digunakan pengguna lain.' });
       }
@@ -327,6 +357,7 @@ usersRouter.put('/:id', requireAdminOnly, async (req: Request, res: Response) =>
       patch.role = cleanedRole;
     }
 
+    let updated: SafeUser | null;
     if (supabaseMirror.isEnabled()) {
       const authSync = await supabaseMirror.updateAuthUser(targetId, {
         email: patch.email,
@@ -340,20 +371,45 @@ usersRouter.put('/:id', requireAdminOnly, async (req: Request, res: Response) =>
           message: 'Gagal menyinkronkan pembaruan ke Supabase Auth: ' + authSync.error,
         });
       }
+
+      updated = {
+        ...existingSafe,
+        name: patch.name !== undefined ? String(patch.name).trim() : existingSafe.name,
+        email: patch.email !== undefined ? patch.email : existingSafe.email,
+        role: patch.role !== undefined ? patch.role : existingSafe.role,
+        roleTitle: patch.roleTitle !== undefined ? String(patch.roleTitle).trim() : existingSafe.roleTitle,
+        phone: patch.phone !== undefined ? String(patch.phone).trim() : existingSafe.phone,
+        rtNumber: patch.rtNumber !== undefined ? String(patch.rtNumber).trim() : existingSafe.rtNumber,
+        avatarUrl: patch.avatarUrl !== undefined ? patch.avatarUrl : existingSafe.avatarUrl,
+        status: patch.status === 'inactive' ? 'inactive' : patch.status === 'active' ? 'active' : existingSafe.status,
+        updatedAt: new Date().toISOString(),
+      };
+
+      const profSync = await supabaseMirror.syncProfile(updated);
+      if (!profSync.mirrored) {
+        return res.status(502).json({
+          success: false,
+          message: profSync.error || 'Gagal memperbarui profil di Supabase.',
+        });
+      }
+
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.upsertMirroredUser(updated, patch.password);
+        } catch {}
+      }
+    } else {
+      updated = dbService.updateUserByAdmin(targetId, patch);
+      if (!updated) {
+        return res.status(400).json({ success: false, message: 'Gagal memperbarui pengguna' });
+      }
     }
 
-    const updated = dbService.updateUserByAdmin(targetId, patch);
-    if (!updated) {
-      return res.status(400).json({ success: false, message: 'Gagal memperbarui pengguna' });
-    }
-
-    await supabaseMirror.syncProfile(updated);
-
-    if (updated.status === 'inactive') {
+    if (updated.status === 'inactive' && dbService.isPersistentLocalSqlite()) {
       dbService.clearUserSessions(targetId);
     }
 
-    const roleChanged = patch.role && patch.role !== existing.role;
+    const roleChanged = patch.role && patch.role !== existingSafe.role;
     const log = dbService.addActivityLog({
       actorId: currentUser.id,
       actorName: currentUser.name,
@@ -361,7 +417,7 @@ usersRouter.put('/:id', requireAdminOnly, async (req: Request, res: Response) =>
       action: roleChanged ? 'ROLE_CHANGE' : 'UPDATE',
       module: 'users',
       description: roleChanged
-        ? `Mengubah role ${updated.name} dari "${existing.role}" menjadi "${updated.role}".`
+        ? `Mengubah role ${updated.name} dari "${existingSafe.role}" menjadi "${updated.role}".`
         : `Memperbarui profil akun ${updated.name}.`,
       targetId: updated.id,
     });
@@ -393,11 +449,6 @@ usersRouter.put('/:id/status', requireAdminOnly, async (req: Request, res: Respo
       });
     }
 
-    const existing = dbService.getUserById(targetId);
-    if (!existing) {
-      return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
-    }
-
     if (status !== 'active' && status !== 'inactive') {
       return res.status(400).json({
         success: false,
@@ -405,14 +456,37 @@ usersRouter.put('/:id/status', requireAdminOnly, async (req: Request, res: Respo
       });
     }
 
-    const updated = dbService.updateUserByAdmin(targetId, { status });
-    if (!updated) {
-      return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+    let updated: SafeUser | null;
+    if (supabaseMirror.isEnabled()) {
+      const existing = await supabaseMirror.getProfileById(targetId);
+      if (!existing) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
+      updated = { ...existing, status, updatedAt: new Date().toISOString() };
+      const syncRes = await supabaseMirror.syncProfile(updated);
+      if (!syncRes.mirrored) {
+        return res.status(502).json({
+          success: false,
+          message: syncRes.error || 'Gagal memperbarui status akun di Supabase.',
+        });
+      }
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.upsertMirroredUser(updated);
+        } catch {}
+      }
+    } else {
+      const existing = dbService.getUserById(targetId);
+      if (!existing) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
+      updated = dbService.updateUserByAdmin(targetId, { status });
+      if (!updated) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
     }
 
-    await supabaseMirror.syncProfile(updated);
-
-    if (status === 'inactive') {
+    if (status === 'inactive' && dbService.isPersistentLocalSqlite()) {
       dbService.clearUserSessions(targetId);
     }
 
@@ -451,18 +525,31 @@ usersRouter.delete('/:id', requireAdminOnly, async (req: Request, res: Response)
       });
     }
 
-    const existing = dbService.getUserById(targetId);
-    if (!existing) {
-      return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
-    }
+    let deletedInfo: { name: string; email: string } | null = null;
 
     if (supabaseMirror.isEnabled()) {
+      const existing = await supabaseMirror.getProfileById(targetId);
+      if (!existing) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
+      deletedInfo = { name: existing.name, email: existing.email };
+      await supabaseMirror.deleteProfileById(targetId);
       await supabaseMirror.deleteAuthUser(targetId);
-    }
-
-    const ok = dbService.deleteUser(targetId);
-    if (!ok) {
-      return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.deleteUser(targetId);
+        } catch {}
+      }
+    } else {
+      const existing = dbService.getUserById(targetId);
+      if (!existing) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
+      deletedInfo = { name: existing.name, email: existing.email };
+      const ok = dbService.deleteUser(targetId);
+      if (!ok) {
+        return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
+      }
     }
 
     const log = dbService.addActivityLog({
@@ -471,7 +558,7 @@ usersRouter.delete('/:id', requireAdminOnly, async (req: Request, res: Response)
       actorRole: currentUser.role,
       action: 'DELETE',
       module: 'users',
-      description: `Menghapus akun pengguna ${existing.name} (${existing.email}).`,
+      description: `Menghapus akun pengguna ${deletedInfo.name} (${deletedInfo.email}).`,
       targetId,
     });
     realtimeBroker.broadcastActivityLog(log);

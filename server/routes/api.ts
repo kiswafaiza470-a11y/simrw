@@ -20,6 +20,7 @@ import {
 } from '../rbac';
 import { paymentsRouter, webhooksRouter } from './payments';
 import { getGatewayStatus } from '../services/paymentGateway';
+import { supabaseMirror } from '../services/supabaseMirror';
 
 const router = Router();
 
@@ -509,9 +510,15 @@ function emitOperationalNotification(
 }
 
 // Public aggregate statistics endpoint for Landing Page (Zero citizen PII)
-router.get('/public-stats', (req: Request, res: Response) => {
+router.get('/public-stats', async (req: Request, res: Response) => {
   try {
     const stats = computePublicStats();
+    if (supabaseMirror.isEnabled()) {
+      const profiles = await supabaseMirror.getAllProfiles();
+      if (profiles.length > 0) {
+        stats.registeredUsersCount = profiles.length;
+      }
+    }
     res.json({ success: true, data: stats });
   } catch (error: any) {
     console.error('[API Public Stats Error]:', error);
@@ -526,11 +533,28 @@ router.get('/realtime/stream', (req: Request, res: Response) => {
     ? req.headers.authorization.substring(7)
     : '';
   const token = tokenFromQuery || tokenFromHeader || '';
+  if (supabaseMirror.isServerlessRuntime()) {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    const payload = {
+      type: 'connected',
+      clientId: `sse-serverless-${Date.now()}`,
+      transport: 'sse',
+      authenticated: Boolean((req as any).user),
+      userId: (req as any).user?.id || null,
+      role: (req as any).user?.role || null,
+      serverTime: new Date().toISOString(),
+      stats: computePublicStats(),
+    };
+    res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    res.end();
+    return;
+  }
   realtimeBroker.addSseClient(req, res, token);
 });
 
 // Authenticated endpoint to fetch complete role-scoped synchronized state
-router.get('/initial-state', (req: Request, res: Response) => {
+router.get('/initial-state', async (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
 
@@ -588,12 +612,19 @@ router.get('/initial-state', (req: Request, res: Response) => {
       .getNotifications()
       .filter((n) => canReceiveNotification(n, currentUser));
 
-    const users = dbService
-      .getAllUsers()
+    const sourceUsers = supabaseMirror.isEnabled()
+      ? await supabaseMirror.getAllProfiles()
+      : dbService.getAllUsers();
+    const effectiveUsers = sourceUsers.length > 0 ? sourceUsers : [currentUser];
+
+    const users = effectiveUsers
       .map((u) => sanitizeUserForViewer(u, currentUser))
       .filter((u): u is NonNullable<typeof u> => Boolean(u));
 
     const publicStats = computePublicStats();
+    if (supabaseMirror.isEnabled() && effectiveUsers.length > 0) {
+      publicStats.registeredUsersCount = effectiveUsers.length;
+    }
 
     res.json({
       success: true,

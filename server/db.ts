@@ -1,4 +1,4 @@
-import { DatabaseSync } from 'node:sqlite';
+import { createRequire } from 'module';
 import path from 'path';
 import fs from 'fs';
 import bcrypt from 'bcryptjs';
@@ -27,20 +27,158 @@ import {
 } from '../src/data/mockData';
 import { INITIAL_LAPORAN_CONFIG } from '../src/context/RWContext';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
+const require = createRequire(import.meta.url);
+
+const IS_SERVERLESS = Boolean(
+  process.env.VERCEL ||
+    process.env.VERCEL_ENV ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.NETLIFY
+);
+
+let db: any = null;
+let sqliteErrorReason: string | null = null;
+
+if (!IS_SERVERLESS) {
+  try {
+    const sqliteModule = require('node:sqlite');
+    const DatabaseSync = sqliteModule?.DatabaseSync;
+    if (!DatabaseSync) {
+      throw new Error('DatabaseSync tidak tersedia di runtime Node.js ini');
+    }
+
+    const DATA_DIR = path.resolve(process.cwd(), 'data');
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+
+    const DB_FILE = path.join(DATA_DIR, 'simrw.db');
+    db = new DatabaseSync(DB_FILE);
+
+    // Enable WAL mode for high-concurrency read/write
+    db.exec('PRAGMA journal_mode = WAL;');
+    db.exec('PRAGMA foreign_keys = ON;');
+  } catch (err: any) {
+    sqliteErrorReason = err?.message || 'SQLite unavailable';
+    console.warn(`[SIM-RW DB] SQLite lokal dinonaktifkan (${sqliteErrorReason}); beralih ke mode memory-fallback.`);
+    db = null;
+  }
+} else {
+  sqliteErrorReason = 'Serverless read-only runtime detected (Vercel/Lambda)';
 }
 
-const DB_FILE = path.join(DATA_DIR, 'simrw.db');
-const db = new DatabaseSync(DB_FILE);
+// --- In-Memory Fallback Store (ONLY used on Serverless / non-SQLite runtimes for operational legacy tables) ---
+interface MemoryStoreState {
+  users: any[];
+  sessions: Map<string, { token: string; user_id: string; created_at: string; expires_at: string }>;
+  entities: Record<string, any[]>;
+  laporanConfig: any;
+  notifications: any[];
+  systemSettings: any;
+  activityLogs: any[];
+  paymentMethods: any[];
+  paymentTransactions: any[];
+  webhookEvents: Set<string>;
+  iuran: any[];
+  riwayatPembayaran: any[];
+}
 
-// Enable WAL mode for high-concurrency read/write
-db.exec('PRAGMA journal_mode = WAL;');
-db.exec('PRAGMA foreign_keys = ON;');
+function createMemoryFallbackStore(): MemoryStoreState {
+  const now = new Date().toISOString();
+  const defaultPasswordHash = bcrypt.hashSync('admin123', 8);
 
-// Initialize Tables
+  const users = INITIAL_USERS.map((u) => ({
+    id: u.id,
+    name: u.name,
+    email: u.email.toLowerCase(),
+    password_hash: defaultPasswordHash,
+    role: u.id === 'user-1' ? 'ketua_rw' : u.role,
+    role_title: u.id === 'user-1' ? 'Ketua RW 08' : u.roleTitle,
+    phone: u.phone || '',
+    rt_number: u.rtNumber || 'RT 01',
+    avatar_url: u.avatarUrl || '',
+    status: 'active',
+    created_at: now,
+    updated_at: now,
+  }));
+
+  const normalizedBills = INITIAL_PEMBAYARAN_IURAN.map((b: any) => {
+    const clone = { ...b };
+    if (clone.status === 'Belum Lunas') clone.status = 'Belum Dibayar';
+    else if (clone.status === 'Menunggu Konfirmasi') clone.status = 'Menunggu Pembayaran';
+    else if (clone.status === 'Ditolak') clone.status = 'Gagal';
+    if (clone.metodePembayaran === 'Tunai ke Bendahara') delete clone.metodePembayaran;
+    if (clone.status === 'Lunas' && !clone.receiptNumber) {
+      clone.receiptNumber = `KW-RW08-${now.slice(0, 7).replace('-', '')}-${String(clone.id || '0000').slice(-4).toUpperCase()}`;
+    }
+    return clone;
+  });
+
+  const initialHistory: any[] = [];
+  const samplePaid = normalizedBills.find((b) => b.id === 'iur-1' && b.status === 'Lunas');
+  if (samplePaid) {
+    const paidAt = samplePaid.waktuBayar || '2026-09-10T09:15:00.000Z';
+    initialHistory.push({
+      id: 'rwy-init-iur-1',
+      billId: samplePaid.id,
+      transactionId: 'tx-init-iur-1',
+      transactionCode: samplePaid.referensiBayar || 'SIMRW-20260910-001',
+      receiptNumber: samplePaid.receiptNumber || 'KW-SIM-RW08-202609-001',
+      userId: samplePaid.userId,
+      namaWarga: samplePaid.namaWarga,
+      noKK: samplePaid.noKK,
+      rt: samplePaid.rt,
+      kategori: samplePaid.kategori,
+      judulTagihan: samplePaid.judulTagihan,
+      periode: samplePaid.periode,
+      nominal: Math.round(Number(samplePaid.nominal || 0)),
+      metodePembayaran: samplePaid.metodePembayaran || 'QRIS',
+      channelPembayaran: samplePaid.channelPembayaran || 'qris',
+      status: 'Berhasil',
+      keterangan: 'PEMBAYARAN SIMULASI',
+      paidAt,
+      createdAt: paidAt,
+    });
+  }
+
+  return {
+    users,
+    sessions: new Map(),
+    entities: {
+      pengurus: INITIAL_PENGURUS.map((x) => ({ ...x })),
+      jumantik: INITIAL_JUMANTIK.map((x) => ({ ...x })),
+      dasawisma: INITIAL_DASAWISMA.map((x) => ({ ...x })),
+      keamanan: INITIAL_KEAMANAN.map((x) => ({ ...x })),
+      kebersihan: INITIAL_KEBERSIHAN.map((x) => ({ ...x })),
+      aset: INITIAL_ASET.map((x) => ({ ...x })),
+      peminjaman: INITIAL_PEMINJAMAN.map((x) => ({ ...x })),
+      evaluasi: INITIAL_EVALUASI.map((x) => ({ ...x })),
+      rt_units: INITIAL_RT_UNITS.map((x) => ({ ...x })),
+      keluarga: INITIAL_KELUARGA.map((x) => ({ ...x })),
+      warga: INITIAL_WARGA.map((x) => ({ ...x })),
+      pengajuan_surat: INITIAL_PENGAJUAN_SURAT.map((x) => ({ ...x })),
+      pembayaran_iuran: normalizedBills,
+      pengaduan: INITIAL_PENGADUAN.map((x) => ({ ...x })),
+      pengumuman: INITIAL_PENGUMUMAN.map((x) => ({ ...x })),
+      kegiatan: INITIAL_KEGIATAN.map((x) => ({ ...x })),
+    },
+    laporanConfig: { ...INITIAL_LAPORAN_CONFIG },
+    notifications: INITIAL_NOTIFICATIONS.map((n) => ({ ...n })),
+    systemSettings: { ...INITIAL_SYSTEM_SETTINGS },
+    activityLogs: INITIAL_ACTIVITY_LOGS.map((l) => ({ ...l })),
+    paymentMethods: INITIAL_PAYMENT_METHODS.filter((pm) => pm.isActive).map((pm) => ({ ...pm })),
+    paymentTransactions: [],
+    webhookEvents: new Set(),
+    iuran: [],
+    riwayatPembayaran: initialHistory,
+  };
+}
+
+const memStore: MemoryStoreState | null = db ? null : createMemoryFallbackStore();
+
+// Initialize Tables when local SQLite is active
 function initSchema() {
+  if (!db) return;
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
@@ -283,8 +421,9 @@ function initSchema() {
   } catch {}
 }
 
-// Seed initial database data
+// Seed initial database data when local SQLite is active
 function seedInitialData() {
+  if (!db) return;
   const defaultPasswordHash = bcrypt.hashSync('admin123', 8);
   const findUserStmt = db.prepare('SELECT id FROM users WHERE email = ?');
   const insertUserStmt = db.prepare(`
@@ -312,7 +451,6 @@ function seedInitialData() {
     }
   }
 
-  // One-time migration: ensure legacy user-1 (Ketua RW) becomes pengurus_rw while user-admin is the sole initial admin
   db.exec(`CREATE TABLE IF NOT EXISTS _migrations (key TEXT PRIMARY KEY, applied_at TEXT NOT NULL)`);
   const migApplied = db.prepare('SELECT key FROM _migrations WHERE key = ?').get('rbac_3tier_v1');
   if (!migApplied) {
@@ -325,7 +463,6 @@ function seedInitialData() {
     );
   }
 
-  // Seed Entities
   const seedEntity = (tableName: string, items: any[]) => {
     const row = db.prepare(`SELECT COUNT(*) as count FROM ${tableName}`).get() as { count: number };
     if (row.count === 0) {
@@ -340,7 +477,6 @@ function seedInitialData() {
     }
   };
 
-  // One-time migration: ensure Ketua RW (user-1) has canonical role 'ketua_rw' without touching real user accounts
   const mig5RoleApplied = db.prepare('SELECT key FROM _migrations WHERE key = ?').get('rbac_5role_v1');
   if (!mig5RoleApplied) {
     db.prepare(`UPDATE users SET role = 'ketua_rw', role_title = 'Ketua RW 08', updated_at = ? WHERE id = 'user-1' AND role IN ('admin', 'pengurus_rw')`).run(
@@ -369,21 +505,18 @@ function seedInitialData() {
   seedEntity('pengumuman', INITIAL_PENGUMUMAN);
   seedEntity('kegiatan', INITIAL_KEGIATAN);
 
-  // Seed Laporan Config
   const lapRow = db.prepare('SELECT COUNT(*) as count FROM laporan_config').get() as { count: number };
   if (lapRow.count === 0) {
     db.prepare('INSERT INTO laporan_config (id, data_json, updated_at) VALUES (?, ?, ?)')
       .run('default', JSON.stringify(INITIAL_LAPORAN_CONFIG), new Date().toISOString());
   }
 
-  // Seed System Settings
   const sysRow = db.prepare('SELECT COUNT(*) as count FROM system_settings').get() as { count: number };
   if (sysRow.count === 0) {
     db.prepare('INSERT INTO system_settings (id, data_json, updated_at) VALUES (?, ?, ?)')
       .run('default', JSON.stringify(INITIAL_SYSTEM_SETTINGS), new Date().toISOString());
   }
 
-  // Seed Activity Logs
   const logRow = db.prepare('SELECT COUNT(*) as count FROM activity_logs').get() as { count: number };
   if (logRow.count === 0) {
     const logStmt = db.prepare('INSERT INTO activity_logs (id, data_json, created_at) VALUES (?, ?, ?)');
@@ -392,7 +525,6 @@ function seedInitialData() {
     }
   }
 
-  // Seed Notifications
   const notifRow = db.prepare('SELECT COUNT(*) as count FROM notifications').get() as { count: number };
   if (notifRow.count === 0) {
     const notifStmt = db.prepare('INSERT INTO notifications (id, user_id, data_json, created_at) VALUES (?, ?, ?, ?)');
@@ -401,7 +533,6 @@ function seedInitialData() {
     }
   }
 
-  // Seed Digital Payment Methods
   const pmRow = db.prepare('SELECT COUNT(*) as count FROM payment_methods').get() as { count: number };
   if (pmRow.count === 0) {
     const now = new Date().toISOString();
@@ -414,7 +545,6 @@ function seedInitialData() {
     }
   }
 
-  // One-time migration: normalize legacy cash/manual payment statuses into digital payment statuses
   const payMigApplied = db.prepare('SELECT key FROM _migrations WHERE key = ?').get('payment_digital_v1');
   if (!payMigApplied) {
     const existingBills = db.prepare('SELECT id, data_json FROM pembayaran_iuran').all() as any[];
@@ -456,7 +586,6 @@ function seedInitialData() {
     db.prepare('INSERT INTO _migrations (key, applied_at) VALUES (?, ?)').run('payment_digital_v1', now);
   }
 
-  // One-time migration: refresh payment_methods to explicit Simulasi labels & descriptions
   const simMigApplied = db.prepare('SELECT key FROM _migrations WHERE key = ?').get('payment_simulation_v1');
   if (!simMigApplied) {
     const now = new Date().toISOString();
@@ -467,7 +596,6 @@ function seedInitialData() {
     for (const pm of INITIAL_PAYMENT_METHODS) {
       upsertPm.run(pm.id, pm.method, pm.channel, JSON.stringify(pm), pm.isActive ? 1 : 0, now);
     }
-    // Seed initial riwayat_pembayaran row for settled sample bill iur-1 if missing
     const iur1Row = db.prepare('SELECT data_json FROM pembayaran_iuran WHERE id = ?').get('iur-1') as any;
     if (iur1Row) {
       try {
@@ -509,7 +637,6 @@ function seedInitialData() {
     db.prepare('INSERT INTO _migrations (key, applied_at) VALUES (?, ?)').run('payment_simulation_v1', now);
   }
 
-  // One-time migration: refresh payment_methods for standalone QRIS Simulasi Mandiri (preserves all historical bills/transactions)
   const qrisMandiriMigApplied = db.prepare('SELECT key FROM _migrations WHERE key = ?').get('qris_simulasi_mandiri_v1');
   if (!qrisMandiriMigApplied) {
     const now = new Date().toISOString();
@@ -524,9 +651,10 @@ function seedInitialData() {
   }
 }
 
-// Run schema & initial seed
-initSchema();
-seedInitialData();
+if (db) {
+  initSchema();
+  seedInitialData();
+}
 
 // --- Database Operations ---
 
@@ -560,17 +688,58 @@ export function formatSafeUser(row: any): SafeUser {
   };
 }
 
+const ALLOWED_ENTITY_TABLES = new Set([
+  'pengurus',
+  'jumantik',
+  'dasawisma',
+  'keamanan',
+  'kebersihan',
+  'aset',
+  'peminjaman',
+  'evaluasi',
+  'rt_units',
+  'keluarga',
+  'warga',
+  'pengajuan_surat',
+  'pembayaran_iuran',
+  'pengaduan',
+  'pengumuman',
+  'kegiatan',
+]);
+
 export const dbService = {
+  isPersistentLocalSqlite(): boolean {
+    return Boolean(db);
+  },
+
+  getSqliteStatus() {
+    return {
+      connected: Boolean(db),
+      serverless: IS_SERVERLESS,
+      reason: sqliteErrorReason,
+    };
+  },
+
   // Users
   getUserByEmail(email: string) {
+    if (!db) {
+      const clean = email.toLowerCase();
+      return memStore!.users.find((u) => u.email.toLowerCase() === clean) || null;
+    }
     return db.prepare('SELECT * FROM users WHERE LOWER(email) = LOWER(?)').get(email) as any;
   },
 
   getUserById(id: string) {
+    if (!db) {
+      return memStore!.users.find((u) => u.id === id) || null;
+    }
     return db.prepare('SELECT * FROM users WHERE id = ?').get(id) as any;
   },
 
   getAllUsers(): SafeUser[] {
+    if (!db) {
+      return memStore!.users.map(formatSafeUser);
+    }
     const rows = db.prepare('SELECT * FROM users ORDER BY created_at ASC').all() as any[];
     return rows.map(formatSafeUser);
   },
@@ -594,6 +763,25 @@ export const dbService = {
     const createdAt = new Date().toISOString();
     const status = params.status || 'active';
 
+    if (!db) {
+      const row = {
+        id,
+        name: params.name,
+        email: params.email.toLowerCase(),
+        password_hash: passwordHash,
+        role: params.role,
+        role_title: params.roleTitle,
+        phone: params.phone || '',
+        rt_number: params.rtNumber || 'RT 01',
+        avatar_url: params.avatarUrl || '',
+        status,
+        created_at: createdAt,
+        updated_at: createdAt,
+      };
+      memStore!.users.push(row);
+      return formatSafeUser(row);
+    }
+
     db.prepare(`
       INSERT INTO users (id, name, email, password_hash, role, role_title, phone, rt_number, avatar_url, status, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -616,6 +804,92 @@ export const dbService = {
     return formatSafeUser(newUser);
   },
 
+  upsertMirroredUser(user: SafeUser, rawPassword?: string): SafeUser {
+    const existingById = this.getUserById(user.id);
+    const existingByEmail = this.getUserByEmail(user.email);
+    const existing = existingById || existingByEmail;
+
+    if (!db) {
+      if (existing) {
+        existing.id = user.id;
+        existing.name = user.name;
+        existing.email = user.email.toLowerCase();
+        existing.role = user.role;
+        existing.role_title = user.roleTitle;
+        existing.phone = user.phone || '';
+        existing.rt_number = user.rtNumber || 'RT 01';
+        existing.avatar_url = user.avatarUrl || '';
+        existing.status = user.status || 'active';
+        existing.updated_at = user.updatedAt || new Date().toISOString();
+        if (rawPassword) existing.password_hash = bcrypt.hashSync(rawPassword, 8);
+        return formatSafeUser(existing);
+      }
+      const row = {
+        id: user.id,
+        name: user.name,
+        email: user.email.toLowerCase(),
+        password_hash: rawPassword ? bcrypt.hashSync(rawPassword, 8) : bcrypt.hashSync(Math.random().toString(36), 8),
+        role: user.role,
+        role_title: user.roleTitle,
+        phone: user.phone || '',
+        rt_number: user.rtNumber || 'RT 01',
+        avatar_url: user.avatarUrl || '',
+        status: user.status || 'active',
+        created_at: user.createdAt || new Date().toISOString(),
+        updated_at: user.updatedAt || new Date().toISOString(),
+      };
+      memStore!.users.push(row);
+      return formatSafeUser(row);
+    }
+
+    const now = user.updatedAt || new Date().toISOString();
+    if (existing) {
+      const passwordHash = rawPassword ? bcrypt.hashSync(rawPassword, 8) : existing.password_hash;
+      db.prepare(`
+        UPDATE users
+        SET name = ?, email = ?, password_hash = ?, role = ?, role_title = ?, phone = ?, rt_number = ?, avatar_url = ?, status = ?, updated_at = ?
+        WHERE id = ?
+      `).run(
+        user.name,
+        user.email.toLowerCase(),
+        passwordHash,
+        user.role,
+        user.roleTitle,
+        user.phone || '',
+        user.rtNumber || 'RT 01',
+        user.avatarUrl || '',
+        user.status || 'active',
+        now,
+        existing.id
+      );
+      return formatSafeUser(this.getUserById(existing.id));
+    }
+
+    const passwordHash = rawPassword
+      ? bcrypt.hashSync(rawPassword, 8)
+      : bcrypt.hashSync(`${user.id}-${Date.now()}`, 8);
+
+    db.prepare(`
+      INSERT INTO users (id, name, email, password_hash, role, role_title, phone, rt_number, avatar_url, status, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      user.id,
+      user.name,
+      user.email.toLowerCase(),
+      passwordHash,
+      user.role,
+      user.roleTitle,
+      user.phone || '',
+      user.rtNumber || 'RT 01',
+      user.avatarUrl || '',
+      user.status || 'active',
+      user.createdAt || now,
+      now
+    );
+
+    return formatSafeUser(this.getUserById(user.id));
+  },
+
   updateUserProfile(userId: string, data: { name?: string; phone?: string; rtNumber?: string; avatarUrl?: string }): SafeUser | null {
     const user = this.getUserById(userId);
     if (!user) return null;
@@ -625,6 +899,15 @@ export const dbService = {
     const rtNumber = data.rtNumber !== undefined ? data.rtNumber : user.rt_number;
     const avatarUrl = data.avatarUrl !== undefined ? data.avatarUrl : user.avatar_url;
     const updatedAt = new Date().toISOString();
+
+    if (!db) {
+      user.name = name;
+      user.phone = phone;
+      user.rt_number = rtNumber;
+      user.avatar_url = avatarUrl;
+      user.updated_at = updatedAt;
+      return formatSafeUser(user);
+    }
 
     db.prepare(`
       UPDATE users
@@ -640,6 +923,12 @@ export const dbService = {
     const user = this.getUserById(userId);
     if (!user) return false;
     const updatedAt = new Date().toISOString();
+
+    if (!db) {
+      user.password_hash = newPasswordHash;
+      user.updated_at = updatedAt;
+      return true;
+    }
 
     db.prepare(`
       UPDATE users
@@ -675,6 +964,22 @@ export const dbService = {
     const passwordHash = data.password ? bcrypt.hashSync(data.password, 8) : user.password_hash;
     const updatedAt = new Date().toISOString();
 
+    if (!db) {
+      Object.assign(user, {
+        name,
+        email,
+        password_hash: passwordHash,
+        role,
+        role_title: roleTitle,
+        phone,
+        rt_number: rtNumber,
+        status,
+        avatar_url: avatarUrl,
+        updated_at: updatedAt,
+      });
+      return formatSafeUser(user);
+    }
+
     db.prepare(`
       UPDATE users
       SET name = ?, email = ?, password_hash = ?, role = ?, role_title = ?, phone = ?, rt_number = ?, avatar_url = ?, status = ?, updated_at = ?
@@ -686,6 +991,16 @@ export const dbService = {
   },
 
   deleteUser(userId: string): boolean {
+    if (!db) {
+      const idx = memStore!.users.findIndex((u) => u.id === userId);
+      if (idx === -1) return false;
+      memStore!.users.splice(idx, 1);
+      for (const [tok, s] of memStore!.sessions.entries()) {
+        if (s.user_id === userId) memStore!.sessions.delete(tok);
+      }
+      return true;
+    }
+
     const user = this.getUserById(userId);
     if (!user) return false;
 
@@ -698,8 +1013,12 @@ export const dbService = {
   createSession(userId: string): string {
     const token = `tok_${Date.now()}_${Math.random().toString(36).substring(2, 12)}_${Math.random().toString(36).substring(2, 12)}`;
     const createdAt = new Date().toISOString();
-    // 30 days expiration
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+    if (!db) {
+      memStore!.sessions.set(token, { token, user_id: userId, created_at: createdAt, expires_at: expiresAt });
+      return token;
+    }
 
     db.prepare(`
       INSERT INTO sessions (token, user_id, created_at, expires_at)
@@ -711,6 +1030,18 @@ export const dbService = {
 
   getUserByToken(token: string): SafeUser | null {
     if (!token) return null;
+
+    if (!db) {
+      const session = memStore!.sessions.get(token);
+      if (!session) return null;
+      if (new Date(session.expires_at) < new Date()) {
+        memStore!.sessions.delete(token);
+        return null;
+      }
+      const user = this.getUserById(session.user_id);
+      return user ? formatSafeUser(user) : null;
+    }
+
     const session = db.prepare('SELECT * FROM sessions WHERE token = ?').get(token) as any;
     if (!session) return null;
 
@@ -724,51 +1055,53 @@ export const dbService = {
   },
 
   clearUserSessions(userId: string) {
+    if (!db) {
+      for (const [tok, s] of memStore!.sessions.entries()) {
+        if (s.user_id === userId) memStore!.sessions.delete(tok);
+      }
+      return;
+    }
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId);
   },
 
   deleteSession(token: string) {
+    if (!db) {
+      memStore!.sessions.delete(token);
+      return;
+    }
     db.prepare('DELETE FROM sessions WHERE token = ?').run(token);
   },
 
   getUserCount(): number {
+    if (!db) {
+      return memStore!.users.length;
+    }
     const row = db.prepare('SELECT COUNT(*) as count FROM users').get() as { count: number };
     return Number(row?.count ?? 0);
   },
 
   // Entities CRUD (table names validated against allowlist)
   _assertTable(tableName: string) {
-    const ALLOWED = new Set([
-      'pengurus',
-      'jumantik',
-      'dasawisma',
-      'keamanan',
-      'kebersihan',
-      'aset',
-      'peminjaman',
-      'evaluasi',
-      'rt_units',
-      'keluarga',
-      'warga',
-      'pengajuan_surat',
-      'pembayaran_iuran',
-      'pengaduan',
-      'pengumuman',
-      'kegiatan',
-    ]);
-    if (!ALLOWED.has(tableName)) {
+    if (!ALLOWED_ENTITY_TABLES.has(tableName)) {
       throw new Error(`Invalid table name: ${tableName}`);
     }
   },
 
   getAll(tableName: string): any[] {
     this._assertTable(tableName);
+    if (!db) {
+      return (memStore!.entities[tableName] || []).map((x) => ({ ...x }));
+    }
     const rows = db.prepare(`SELECT data_json FROM ${tableName} ORDER BY updated_at DESC`).all() as any[];
     return rows.map((r) => JSON.parse(r.data_json));
   },
 
   getById(tableName: string, id: string): any | null {
     this._assertTable(tableName);
+    if (!db) {
+      const found = (memStore!.entities[tableName] || []).find((x) => x.id === id);
+      return found ? { ...found } : null;
+    }
     const row = db.prepare(`SELECT data_json FROM ${tableName} WHERE id = ?`).get(id) as any;
     return row ? JSON.parse(row.data_json) : null;
   },
@@ -778,6 +1111,15 @@ export const dbService = {
     const id = item.id || `${tableName.slice(0, 3)}-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
     const itemWithId = { ...item, id };
     const now = new Date().toISOString();
+
+    if (!db) {
+      const list = memStore!.entities[tableName] || [];
+      const idx = list.findIndex((x) => x.id === id);
+      if (idx >= 0) list[idx] = itemWithId;
+      else list.unshift(itemWithId);
+      memStore!.entities[tableName] = list;
+      return itemWithId;
+    }
 
     db.prepare(`
       INSERT OR REPLACE INTO ${tableName} (id, data_json, created_by, created_at, updated_at)
@@ -795,6 +1137,13 @@ export const dbService = {
     const merged = { ...existing, ...patch, id };
     const now = new Date().toISOString();
 
+    if (!db) {
+      const list = memStore!.entities[tableName] || [];
+      const idx = list.findIndex((x) => x.id === id);
+      if (idx >= 0) list[idx] = merged;
+      return merged;
+    }
+
     db.prepare(`
       UPDATE ${tableName}
       SET data_json = ?, updated_at = ?
@@ -806,6 +1155,12 @@ export const dbService = {
 
   deleteItem(tableName: string, id: string): boolean {
     this._assertTable(tableName);
+    if (!db) {
+      const list = memStore!.entities[tableName] || [];
+      const before = list.length;
+      memStore!.entities[tableName] = list.filter((x) => x.id !== id);
+      return memStore!.entities[tableName].length < before;
+    }
     const res = db.prepare(`DELETE FROM ${tableName} WHERE id = ?`).run(id);
     return (res.changes ?? 0) > 0;
   },
@@ -813,6 +1168,13 @@ export const dbService = {
   deleteBatch(tableName: string, ids: string[]): number {
     this._assertTable(tableName);
     if (!ids || ids.length === 0) return 0;
+    if (!db) {
+      const idSet = new Set(ids);
+      const list = memStore!.entities[tableName] || [];
+      const before = list.length;
+      memStore!.entities[tableName] = list.filter((x) => !idSet.has(x.id));
+      return before - memStore!.entities[tableName].length;
+    }
     const placeholders = ids.map(() => '?').join(',');
     const stmt = db.prepare(`DELETE FROM ${tableName} WHERE id IN (${placeholders})`);
     const res = stmt.run(...ids);
@@ -821,6 +1183,7 @@ export const dbService = {
 
   // Laporan Config
   getLaporanConfig() {
+    if (!db) return memStore!.laporanConfig;
     const row = db.prepare('SELECT data_json FROM laporan_config WHERE id = ?').get('default') as any;
     return row ? JSON.parse(row.data_json) : INITIAL_LAPORAN_CONFIG;
   },
@@ -829,6 +1192,11 @@ export const dbService = {
     const existing = this.getLaporanConfig();
     const updated = { ...existing, ...config };
     const now = new Date().toISOString();
+
+    if (!db) {
+      memStore!.laporanConfig = updated;
+      return updated;
+    }
 
     db.prepare(`
       INSERT OR REPLACE INTO laporan_config (id, data_json, updated_at)
@@ -840,6 +1208,7 @@ export const dbService = {
 
   // Notifications
   getNotifications(): any[] {
+    if (!db) return memStore!.notifications.slice(0, 80);
     const rows = db.prepare('SELECT data_json FROM notifications ORDER BY created_at DESC LIMIT 80').all() as any[];
     return rows.map((r) => JSON.parse(r.data_json));
   },
@@ -855,6 +1224,12 @@ export const dbService = {
       createdAt: notif.createdAt || now,
     };
 
+    if (!db) {
+      memStore!.notifications.unshift(item);
+      if (memStore!.notifications.length > 80) memStore!.notifications.length = 80;
+      return item;
+    }
+
     db.prepare('INSERT OR REPLACE INTO notifications (id, user_id, data_json, created_at) VALUES (?, ?, ?, ?)')
       .run(id, userId || item.targetUserId || null, JSON.stringify(item), now);
 
@@ -862,6 +1237,14 @@ export const dbService = {
   },
 
   markNotificationRead(id: string) {
+    if (!db) {
+      const target = memStore!.notifications.find((n) => n.id === id);
+      if (target) {
+        target.dibaca = true;
+        return true;
+      }
+      return false;
+    }
     const row = db.prepare('SELECT data_json FROM notifications WHERE id = ?').get(id) as any;
     if (row) {
       const data = JSON.parse(row.data_json);
@@ -873,6 +1256,10 @@ export const dbService = {
   },
 
   markAllNotificationsRead() {
+    if (!db) {
+      for (const n of memStore!.notifications) n.dibaca = true;
+      return;
+    }
     const rows = db.prepare('SELECT id, data_json FROM notifications').all() as any[];
     const updateStmt = db.prepare('UPDATE notifications SET data_json = ? WHERE id = ?');
     for (const r of rows) {
@@ -884,6 +1271,7 @@ export const dbService = {
 
   // System Settings (Admin Only)
   getSystemSettings() {
+    if (!db) return memStore!.systemSettings;
     const row = db.prepare('SELECT data_json FROM system_settings WHERE id = ?').get('default') as any;
     return row ? JSON.parse(row.data_json) : INITIAL_SYSTEM_SETTINGS;
   },
@@ -896,6 +1284,10 @@ export const dbService = {
       updatedAt: new Date().toISOString(),
       updatedBy: actorName || existing.updatedBy || 'Administrator',
     };
+    if (!db) {
+      memStore!.systemSettings = updated;
+      return updated;
+    }
     db.prepare('INSERT OR REPLACE INTO system_settings (id, data_json, updated_at) VALUES (?, ?, ?)')
       .run('default', JSON.stringify(updated), updated.updatedAt);
     return updated;
@@ -903,6 +1295,7 @@ export const dbService = {
 
   // Activity Audit Logs (Admin Only)
   getActivityLogs(limit = 150): any[] {
+    if (!db) return memStore!.activityLogs.slice(0, limit);
     const rows = db.prepare('SELECT data_json FROM activity_logs ORDER BY created_at DESC LIMIT ?').all(limit) as any[];
     return rows.map((r) => JSON.parse(r.data_json));
   },
@@ -919,6 +1312,11 @@ export const dbService = {
     const id = `log-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
     const timestamp = new Date().toISOString();
     const record = { id, timestamp, ...entry };
+    if (!db) {
+      memStore!.activityLogs.unshift(record);
+      if (memStore!.activityLogs.length > 200) memStore!.activityLogs.length = 200;
+      return record;
+    }
     db.prepare('INSERT INTO activity_logs (id, data_json, created_at) VALUES (?, ?, ?)')
       .run(id, JSON.stringify(record), timestamp);
     return record;
@@ -926,21 +1324,25 @@ export const dbService = {
 
   // Digital Payment Methods & Transactions
   getPaymentMethods(): any[] {
+    if (!db) return memStore!.paymentMethods;
     const rows = db.prepare('SELECT data_json FROM payment_methods WHERE is_active = 1 ORDER BY id ASC').all() as any[];
     return rows.map((r) => JSON.parse(r.data_json));
   },
 
   getPaymentTransactions(): any[] {
+    if (!db) return memStore!.paymentTransactions;
     const rows = db.prepare('SELECT data_json FROM payment_transactions ORDER BY created_at DESC').all() as any[];
     return rows.map((r) => JSON.parse(r.data_json));
   },
 
   getPaymentTransactionById(id: string): any | null {
+    if (!db) return memStore!.paymentTransactions.find((t) => t.id === id) || null;
     const row = db.prepare('SELECT data_json FROM payment_transactions WHERE id = ?').get(id) as any;
     return row ? JSON.parse(row.data_json) : null;
   },
 
   getPaymentTransactionByCode(transactionCode: string): any | null {
+    if (!db) return memStore!.paymentTransactions.find((t) => t.transactionCode === transactionCode) || null;
     const row = db
       .prepare('SELECT data_json FROM payment_transactions WHERE transaction_code = ?')
       .get(transactionCode) as any;
@@ -948,6 +1350,10 @@ export const dbService = {
   },
 
   createPaymentTransaction(tx: any) {
+    if (!db) {
+      memStore!.paymentTransactions.unshift(tx);
+      return tx;
+    }
     const now = tx.createdAt || new Date().toISOString();
     db.prepare(`
       INSERT INTO payment_transactions (
@@ -984,6 +1390,67 @@ export const dbService = {
     transaction?: any;
     bill?: any;
   } {
+    if (!db) {
+      if (params.webhookEventKey && memStore!.webhookEvents.has(params.webhookEventKey)) {
+        const existingTx = this.getPaymentTransactionByCode(params.transactionCode);
+        const existingBill = existingTx ? this.getById('pembayaran_iuran', existingTx.billId) : null;
+        return { found: Boolean(existingTx), alreadyProcessed: true, amountMismatch: false, transaction: existingTx, bill: existingBill };
+      }
+      const txIdx = memStore!.paymentTransactions.findIndex((t) => t.transactionCode === params.transactionCode);
+      if (txIdx < 0) return { found: false, alreadyProcessed: false, amountMismatch: false };
+      const tx = memStore!.paymentTransactions[txIdx];
+      const bill = this.getById('pembayaran_iuran', tx.billId);
+      if (!bill) return { found: false, alreadyProcessed: false, amountMismatch: false };
+      if (params.verifyAmount !== undefined && Number.isFinite(params.verifyAmount)) {
+        if (Math.round(Number(bill.nominal)) !== Math.round(Number(params.verifyAmount))) {
+          return { found: true, alreadyProcessed: false, amountMismatch: true, transaction: tx, bill };
+        }
+      }
+      if (tx.status === 'Berhasil' && bill.status === 'Lunas') {
+        if (params.webhookEventKey) memStore!.webhookEvents.add(params.webhookEventKey);
+        return { found: true, alreadyProcessed: true, amountMismatch: false, transaction: tx, bill };
+      }
+      const now = new Date().toISOString();
+      const paidIso = params.gatewayStatus === 'Berhasil' ? params.paidAt || now : tx.paidAt;
+      const receiptNumber =
+        params.gatewayStatus === 'Berhasil'
+          ? tx.receiptNumber || bill.receiptNumber || `KW-RW08-${now.slice(0, 7).replace('-', '')}-${String(Math.floor(1000 + Math.random() * 9000))}`
+          : tx.receiptNumber;
+      const updatedTx = {
+        ...tx,
+        status: params.gatewayStatus,
+        gatewayTransactionId: params.gatewayTransactionId || tx.gatewayTransactionId,
+        webhookVerified: Boolean(params.webhookVerified || tx.webhookVerified),
+        paidAt: paidIso,
+        receiptNumber,
+        updatedAt: now,
+      };
+      memStore!.paymentTransactions[txIdx] = updatedTx;
+      let updatedBill = bill;
+      if (bill.status !== 'Lunas' && bill.status !== 'Dibatalkan' && (bill.activeTransactionId === updatedTx.id || params.billStatus === 'Lunas')) {
+        updatedBill = this.updateItem('pembayaran_iuran', bill.id, {
+          status: params.billStatus,
+          metodePembayaran: updatedTx.paymentMethod,
+          channelPembayaran: updatedTx.paymentChannel,
+          referensiBayar: updatedTx.transactionCode,
+          gatewayProvider: updatedTx.gatewayProvider,
+          gatewayTransactionId: updatedTx.gatewayTransactionId,
+          activeTransactionId: updatedTx.id,
+          updatedAt: now,
+          ...(params.billStatus === 'Lunas'
+            ? {
+                tanggalBayar: (paidIso || now).slice(0, 10),
+                waktuBayar: paidIso || now,
+                receiptNumber,
+                diverifikasiOleh: `Otomatis via ${String(updatedTx.gatewayProvider || 'Payment Gateway').toUpperCase()}`,
+              }
+            : {}),
+        });
+      }
+      if (params.webhookEventKey) memStore!.webhookEvents.add(params.webhookEventKey);
+      return { found: true, alreadyProcessed: false, amountMismatch: false, transaction: updatedTx, bill: updatedBill };
+    }
+
     db.exec('BEGIN IMMEDIATE');
     try {
       if (params.webhookEventKey) {
@@ -1025,7 +1492,6 @@ export const dbService = {
 
       const bill = JSON.parse(billRow.data_json);
 
-      // Verify gross amount against database record (prevent amount tampering)
       if (params.verifyAmount !== undefined && Number.isFinite(params.verifyAmount)) {
         const expectedNominal = Math.round(Number(bill.nominal));
         const receivedNominal = Math.round(Number(params.verifyAmount));
@@ -1041,7 +1507,6 @@ export const dbService = {
         }
       }
 
-      // Strict idempotency: if already settled as Berhasil & Lunas, never double-process
       if (tx.status === 'Berhasil' && bill.status === 'Lunas') {
         if (params.webhookEventKey) {
           db.prepare(
@@ -1095,7 +1560,6 @@ export const dbService = {
         updatedTx.id
       );
 
-      // Do not regress an already-paid or cancelled bill if a stale non-success transaction callback arrives
       let updatedBill = bill;
       const shouldUpdateBill =
         bill.status !== 'Lunas' &&
@@ -1161,6 +1625,12 @@ export const dbService = {
 
   // Master Iuran Definitions & Simulation History
   saveIuranMaster(record: any) {
+    if (!db) {
+      const idx = memStore!.iuran.findIndex((i) => i.id === record.id);
+      if (idx >= 0) memStore!.iuran[idx] = record;
+      else memStore!.iuran.unshift(record);
+      return record;
+    }
     const now = record.createdAt || new Date().toISOString();
     db.prepare(`
       INSERT OR REPLACE INTO iuran (id, data_json, created_by, created_at, updated_at)
@@ -1170,11 +1640,17 @@ export const dbService = {
   },
 
   getIuranMasterList(): any[] {
+    if (!db) return memStore!.iuran;
     const rows = db.prepare('SELECT data_json FROM iuran ORDER BY created_at DESC').all() as any[];
     return rows.map((r) => JSON.parse(r.data_json));
   },
 
   getRiwayatPembayaran(userId?: string): any[] {
+    if (!db) {
+      return userId
+        ? memStore!.riwayatPembayaran.filter((r) => r.userId === userId)
+        : memStore!.riwayatPembayaran;
+    }
     const rows = userId
       ? (db.prepare('SELECT data_json FROM riwayat_pembayaran WHERE user_id = ? ORDER BY paid_at DESC').all(userId) as any[])
       : (db.prepare('SELECT data_json FROM riwayat_pembayaran ORDER BY paid_at DESC').all() as any[]);
@@ -1190,6 +1666,89 @@ export const dbService = {
     bill?: any;
     historyRecord?: any;
   } {
+    if (!db) {
+      const txIdx = memStore!.paymentTransactions.findIndex((t) => t.id === params.transactionId);
+      if (txIdx < 0) return { status: 'not_found' };
+      const tx = memStore!.paymentTransactions[txIdx];
+      if (tx.userId !== params.actorUserId) return { status: 'forbidden' };
+      const bill = this.getById('pembayaran_iuran', tx.billId);
+      if (!bill) return { status: 'not_found' };
+      if (bill.userId !== params.actorUserId) return { status: 'forbidden' };
+      if (bill.status === 'Dibatalkan') return { status: 'cancelled', transaction: tx, bill };
+      const hasHistory = memStore!.riwayatPembayaran.some((h) => h.billId === bill.id);
+      const hasSettledTx = memStore!.paymentTransactions.some((t) => t.billId === bill.id && t.status === 'Berhasil');
+      if (tx.status === 'Berhasil' || bill.status === 'Lunas' || hasHistory || hasSettledTx) {
+        return { status: 'already_paid', transaction: tx, bill };
+      }
+
+      const now = new Date().toISOString();
+      const paidDateOnly = now.slice(0, 10);
+      const lockedNominal = Math.round(Number(bill.nominal));
+      const receiptNumber =
+        tx.receiptNumber ||
+        bill.receiptNumber ||
+        `KW-SIM-RW08-${now.slice(0, 7).replace('-', '')}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      const updatedTx = {
+        ...tx,
+        nominal: lockedNominal,
+        gatewayProvider: 'simulasi',
+        status: 'Berhasil',
+        isSimulation: true,
+        simulationNote:
+          tx.paymentMethod === 'QRIS'
+            ? 'QRIS SIMULASI — TIDAK DAPAT DIGUNAKAN UNTUK TRANSAKSI UANG SUNGGUHAN.'
+            : 'PEMBAYARAN SIMULASI — Bukan transaksi uang sungguhan.',
+        webhookVerified: true,
+        paidAt: now,
+        receiptNumber,
+        updatedAt: now,
+      };
+      memStore!.paymentTransactions[txIdx] = updatedTx;
+
+      const updatedBill = this.updateItem('pembayaran_iuran', bill.id, {
+        status: 'Lunas',
+        metodePembayaran: updatedTx.paymentMethod,
+        channelPembayaran: updatedTx.paymentChannel,
+        referensiBayar: updatedTx.transactionCode,
+        gatewayProvider: 'simulasi',
+        gatewayTransactionId: updatedTx.gatewayTransactionId,
+        activeTransactionId: updatedTx.id,
+        tanggalBayar: paidDateOnly,
+        waktuBayar: now,
+        receiptNumber,
+        diverifikasiOleh: 'Simulasi Pembayaran Digital (Terverifikasi Backend)',
+        updatedAt: now,
+      });
+
+      const historyId = `rwy-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const historyRecord = {
+        id: historyId,
+        billId: updatedBill.id,
+        transactionId: updatedTx.id,
+        transactionCode: updatedTx.transactionCode,
+        receiptNumber,
+        userId: updatedBill.userId,
+        namaWarga: updatedBill.namaWarga,
+        noKK: updatedBill.noKK,
+        rt: updatedBill.rt,
+        kategori: updatedBill.kategori,
+        judulTagihan: updatedBill.judulTagihan,
+        periode: updatedBill.periode,
+        nominal: Math.round(Number(updatedBill.nominal)),
+        metodePembayaran: updatedTx.paymentMethod,
+        channelPembayaran: updatedTx.paymentChannel,
+        isSimulation: true,
+        status: 'Berhasil' as const,
+        keterangan: 'PEMBAYARAN SIMULASI',
+        paidAt: now,
+        createdAt: now,
+      };
+      memStore!.riwayatPembayaran.unshift(historyRecord);
+
+      return { status: 'confirmed', transaction: updatedTx, bill: updatedBill, historyRecord };
+    }
+
     db.exec('BEGIN IMMEDIATE');
     try {
       const txRow = db
@@ -1227,7 +1786,6 @@ export const dbService = {
         return { status: 'cancelled', transaction: tx, bill };
       }
 
-      // Strict anti-double-payment check against transaction, bill, other settled tx for bill, & riwayat_pembayaran
       const existingHistory = db
         .prepare('SELECT id FROM riwayat_pembayaran WHERE bill_id = ? LIMIT 1')
         .get(bill.id);

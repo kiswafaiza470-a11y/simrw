@@ -1,5 +1,5 @@
 /**
- * API Service for communicating with Express + SQLite Backend
+ * API Service for communicating with Express / Vercel Serverless + Supabase Backend
  */
 import {
   DigitalPaymentMethod,
@@ -19,6 +19,7 @@ export interface ApiMutationResult<T = any> {
   success: boolean;
   status: number;
   networkError?: boolean;
+  nonJson?: boolean;
   data?: T;
   message?: string;
   code?: string;
@@ -58,13 +59,114 @@ function getHeaders(): Record<string, string> {
   return headers;
 }
 
+function stripHtmlAndCompact(raw: string, maxLen = 180): string {
+  const text = raw
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= maxLen) return text;
+  return text.slice(0, maxLen) + '...';
+}
+
+export async function parseApiResponse<T = any>(
+  res: Response,
+  fallbackErrorMessage = 'Permintaan ke server gagal diproses.'
+): Promise<{
+  success: boolean;
+  status: number;
+  nonJson?: boolean;
+  message?: string;
+  code?: string;
+  missingEnvVars?: string[];
+  data?: T;
+  token?: string;
+  user?: any;
+  reused?: boolean;
+  alreadySettled?: boolean;
+  [key: string]: any;
+}> {
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  const rawText = await res.text().catch(() => '');
+  const trimmed = rawText.trim();
+
+  if (!trimmed) {
+    if (res.ok) {
+      return { success: true, status: res.status };
+    }
+    return {
+      success: false,
+      status: res.status,
+      nonJson: true,
+      message: `${fallbackErrorMessage} (HTTP ${res.status}, respons kosong dari server).`,
+    };
+  }
+
+  const looksLikeJson =
+    contentType.includes('application/json') ||
+    contentType.includes('+json') ||
+    trimmed.startsWith('{') ||
+    trimmed.startsWith('[');
+
+  if (looksLikeJson) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        const isOk = res.ok && parsed.success !== false;
+        return {
+          ...parsed,
+          status: res.status,
+          success: isOk,
+          message:
+            parsed.message ||
+            parsed.error ||
+            (!isOk ? `${fallbackErrorMessage} (HTTP ${res.status})` : undefined),
+        };
+      }
+      return {
+        success: res.ok,
+        status: res.status,
+        data: parsed as T,
+      };
+    } catch {
+      // Fall through cleanly to non-JSON error handling if payload is malformed JSON
+    }
+  }
+
+  // Handle plain text or HTML error pages cleanly (e.g., Vercel 404 "The page could not be found" or HTML 502)
+  const snippet = stripHtmlAndCompact(trimmed);
+  const lower = snippet.toLowerCase();
+  let friendlyMessage: string;
+
+  if (res.status === 404 || lower.includes('the page could not be found') || lower.includes('not_found')) {
+    friendlyMessage =
+      'Endpoint API backend tidak ditemukan (HTTP 404). Pastikan fungsi serverless /api/* dan vercel.json sudah ter-deploy.';
+  } else if (res.status >= 500) {
+    friendlyMessage = `Server backend mengalami kesalahan (HTTP ${res.status}): ${snippet || fallbackErrorMessage}`;
+  } else {
+    friendlyMessage = `Respons server bukan JSON (HTTP ${res.status}${contentType ? `, ${contentType}` : ''}): ${snippet || fallbackErrorMessage}`;
+  }
+
+  return {
+    success: false,
+    status: res.status,
+    nonJson: true,
+    message: friendlyMessage,
+  };
+}
+
 export const apiService = {
   // --- Public Landing Page Stats (Zero PII) ---
   async fetchPublicStats(): Promise<{ success: boolean; data?: PublicStats; message?: string }> {
     try {
       const res = await fetch(`${API_BASE}/public-stats`);
-      const json = await res.json();
-      return json;
+      const parsed = await parseApiResponse<PublicStats>(res, 'Gagal memuat statistik server');
+      return {
+        success: parsed.success,
+        data: parsed.data,
+        message: parsed.message,
+      };
     } catch (err: any) {
       return {
         success: false,
@@ -74,20 +176,23 @@ export const apiService = {
   },
 
   // --- Auth APIs ---
-  async login(email: string, password: string): Promise<{ success: boolean; message?: string; token?: string; user?: any }> {
+  async login(
+    email: string,
+    password: string
+  ): Promise<{ success: boolean; message?: string; token?: string; user?: any; status?: number }> {
     try {
       const res = await fetch(`${API_BASE}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
+      const data = await parseApiResponse(res, 'Gagal masuk ke sistem');
       if (data.success && data.token) {
         setAuthToken(data.token);
       }
       return data;
     } catch (err: any) {
-      return { success: false, message: 'Gagal terhubung ke server: ' + err.message };
+      return { success: false, status: 0, message: 'Gagal terhubung ke server: ' + (err?.message || 'Network error') };
     }
   },
 
@@ -99,20 +204,20 @@ export const apiService = {
     roleTitle?: string;
     phone?: string;
     rtNumber?: string;
-  }): Promise<{ success: boolean; message?: string; token?: string; user?: any }> {
+  }): Promise<{ success: boolean; message?: string; token?: string; user?: any; status?: number; code?: string }> {
     try {
       const res = await fetch(`${API_BASE}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await parseApiResponse(res, 'Pendaftaran akun gagal diproses oleh server');
       if (data.success && data.token) {
         setAuthToken(data.token);
       }
       return data;
     } catch (err: any) {
-      return { success: false, message: 'Gagal mendaftar: ' + err.message };
+      return { success: false, status: 0, message: 'Gagal mendaftar (kendala jaringan): ' + (err?.message || 'Network error') };
     }
   },
 
@@ -123,7 +228,7 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify({ userId }),
       });
-      const data = await res.json();
+      const data = await parseApiResponse(res, 'Gagal beralih akun');
       if (data.success && data.token) {
         setAuthToken(data.token);
       }
@@ -146,14 +251,14 @@ export const apiService = {
     }
   },
 
-  async getMe(): Promise<{ success: boolean; user?: any; status?: number }> {
+  async getMe(): Promise<{ success: boolean; user?: any; status?: number; message?: string }> {
     try {
       const token = getAuthToken();
       if (!token) return { success: false, status: 401 };
       const res = await fetch(`${API_BASE}/auth/me`, {
         headers: getHeaders(),
       });
-      const data = await res.json();
+      const data = await parseApiResponse(res, 'Gagal memverifikasi sesi');
       return { ...data, status: res.status };
     } catch {
       return { success: false, status: 0 };
@@ -167,8 +272,8 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/auth/users`, {
         headers: getHeaders(),
       });
-      const json = await res.json();
-      return json.success ? json.data : [];
+      const json = await parseApiResponse<any[]>(res, 'Gagal memuat daftar pengguna');
+      return json.success && Array.isArray(json.data) ? json.data : [];
     } catch (err) {
       console.warn('Failed to load users from DB', err);
       return [];
@@ -187,9 +292,9 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(data),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memperbarui profil');
     } catch (err: any) {
-      return { success: false, message: 'Gagal memperbarui profil: ' + err.message };
+      return { success: false, message: 'Gagal memperbarui profil: ' + (err?.message || 'Network error') };
     }
   },
 
@@ -207,9 +312,9 @@ export const apiService = {
           newPassword: data.newPassword,
         }),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal mengubah kata sandi');
     } catch (err: any) {
-      return { success: false, message: 'Gagal mengubah kata sandi: ' + err.message };
+      return { success: false, message: 'Gagal mengubah kata sandi: ' + (err?.message || 'Network error') };
     }
   },
 
@@ -223,8 +328,8 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/users?${query.toString()}`, {
         headers: getHeaders(),
       });
-      const json = await res.json();
-      return json.success ? json.data : [];
+      const json = await parseApiResponse<any[]>(res, 'Gagal memuat data pengguna');
+      return json.success && Array.isArray(json.data) ? json.data : [];
     } catch (err) {
       console.warn('Failed to fetch users', err);
       return [];
@@ -248,9 +353,9 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(data),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal menambahkan pengguna');
     } catch (err: any) {
-      return { success: false, message: 'Gagal menambahkan pengguna: ' + err.message };
+      return { success: false, message: 'Gagal menambahkan pengguna: ' + (err?.message || 'Network error') };
     }
   },
 
@@ -274,9 +379,9 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(data),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memperbarui pengguna');
     } catch (err: any) {
-      return { success: false, message: 'Gagal memperbarui pengguna: ' + err.message };
+      return { success: false, message: 'Gagal memperbarui pengguna: ' + (err?.message || 'Network error') };
     }
   },
 
@@ -290,9 +395,9 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify({ status }),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal mengubah status akun');
     } catch (err: any) {
-      return { success: false, message: 'Gagal mengubah status akun: ' + err.message };
+      return { success: false, message: 'Gagal mengubah status akun: ' + (err?.message || 'Network error') };
     }
   },
 
@@ -302,13 +407,13 @@ export const apiService = {
         method: 'DELETE',
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal menghapus pengguna');
     } catch (err: any) {
-      return { success: false, message: 'Gagal menghapus pengguna: ' + err.message };
+      return { success: false, message: 'Gagal menghapus pengguna: ' + (err?.message || 'Network error') };
     }
   },
 
-  // --- Initial Synchronized State from SQLite (Authenticated) ---
+  // --- Initial Synchronized State from Backend (Authenticated) ---
   async loadInitialState(): Promise<any | null> {
     try {
       const token = getAuthToken();
@@ -316,8 +421,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/initial-state`, {
         headers: getHeaders(),
       });
-      if (!res.ok) return null;
-      const json = await res.json();
+      const json = await parseApiResponse(res, 'Gagal memuat state awal');
       return json.success ? json.data : null;
     } catch (err) {
       console.warn('Failed to load initial state from DB, using cache', err);
@@ -333,10 +437,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(item),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<T>(res, 'Gagal menyimpan data');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -357,10 +462,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(patch),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<T>(res, 'Gagal memperbarui data');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -380,10 +486,11 @@ export const apiService = {
         method: 'DELETE',
         headers: getHeaders(),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<void>(res, 'Gagal menghapus data');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         message: json.message,
       };
     } catch (err: any) {
@@ -403,10 +510,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify({ ids }),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<void>(res, 'Gagal menghapus data massal');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         message: json.message,
       };
     } catch (err: any) {
@@ -426,10 +534,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(config),
       });
-      const json = await res.json();
+      const json = await parseApiResponse(res, 'Gagal memperbarui konfigurasi laporan');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -450,10 +559,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(notif),
       });
-      const json = await res.json();
+      const json = await parseApiResponse(res, 'Gagal membuat notifikasi');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -494,7 +604,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/activity-logs`, {
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memuat log aktivitas');
     } catch (err: any) {
       return { success: false, message: err?.message || 'Gagal memuat log aktivitas' };
     }
@@ -505,7 +615,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/system-settings`, {
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memuat pengaturan sistem');
     } catch (err: any) {
       return { success: false, message: err?.message || 'Gagal memuat pengaturan sistem' };
     }
@@ -518,10 +628,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(patch),
       });
-      const json = await res.json();
+      const json = await parseApiResponse(res, 'Gagal memperbarui pengaturan sistem');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -541,7 +652,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/payments/gateway-status`, {
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memeriksa status Payment Gateway');
     } catch (err: any) {
       return { success: false, message: err?.message || 'Gagal memeriksa status Payment Gateway' };
     }
@@ -552,7 +663,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/payments/methods`, {
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memuat metode pembayaran');
     } catch (err: any) {
       return { success: false, message: err?.message || 'Gagal memuat metode pembayaran' };
     }
@@ -563,7 +674,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/payments/transactions`, {
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memuat riwayat transaksi pembayaran');
     } catch (err: any) {
       return { success: false, message: err?.message || 'Gagal memuat riwayat transaksi pembayaran' };
     }
@@ -586,10 +697,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<PembayaranIuranRecord[]>(res, 'Gagal membuat tagihan massal');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -613,10 +725,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<PembayaranIuranRecord>(res, 'Gagal memperbarui tagihan');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -637,10 +750,11 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify({ reason }),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<PembayaranIuranRecord>(res, 'Gagal membatalkan tagihan');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };
@@ -666,10 +780,14 @@ export const apiService = {
         headers: getHeaders(),
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<{ transaction: PaymentTransactionRecord; bill: PembayaranIuranRecord }>(
+        res,
+        'Gagal membuat transaksi pembayaran'
+      );
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
         code: json.code,
@@ -694,10 +812,14 @@ export const apiService = {
         method: 'POST',
         headers: getHeaders(),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<{ transaction: PaymentTransactionRecord; bill: PembayaranIuranRecord }>(
+        res,
+        'Gagal sinkronisasi transaksi'
+      );
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
         code: json.code,
@@ -728,10 +850,15 @@ export const apiService = {
         method: 'POST',
         headers: getHeaders(),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<{
+        transaction: PaymentTransactionRecord;
+        bill: PembayaranIuranRecord;
+        history?: RiwayatPembayaranRecord;
+      }>(res, 'Gagal mengonfirmasi simulasi pembayaran');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
         code: json.code,
@@ -751,7 +878,7 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/payments/history`, {
         headers: getHeaders(),
       });
-      return await res.json();
+      return await parseApiResponse(res, 'Gagal memuat riwayat pembayaran');
     } catch (err: any) {
       return { success: false, message: err?.message || 'Gagal memuat riwayat pembayaran' };
     }
@@ -762,10 +889,11 @@ export const apiService = {
       const res = await fetch(`${API_BASE}/payments/receipt/${billId}`, {
         headers: getHeaders(),
       });
-      const json = await res.json();
+      const json = await parseApiResponse<PaymentReceiptData>(res, 'Gagal memuat kwitansi');
       return {
-        success: Boolean(res.ok && json.success),
-        status: res.status,
+        success: json.success,
+        status: json.status,
+        nonJson: json.nonJson,
         data: json.data,
         message: json.message,
       };

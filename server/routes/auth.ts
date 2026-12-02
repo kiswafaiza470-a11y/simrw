@@ -9,33 +9,82 @@ const authRouter = Router();
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Middleware to extract authenticated active user from Bearer token
-export function authMiddleware(req: Request, res: Response, next: Function) {
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token = authHeader.substring(7);
-    const user = dbService.getUserByToken(token);
-    if (user) {
-      if (user.status === 'inactive') {
-        dbService.deleteSession(token);
-      } else {
-        (req as any).user = user;
-        (req as any).token = token;
+function looksLikeJwt(token: string): boolean {
+  return token.split('.').length === 3;
+}
+
+// Middleware to extract authenticated active user from Bearer token (Supabase JWT primary, SQLite local fallback)
+export async function authMiddleware(req: Request, _res: Response, next: Function) {
+  try {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.substring(7).trim();
+      if (token) {
+        if (supabaseMirror.isEnabled() && looksLikeJwt(token)) {
+          const verified = await supabaseMirror.verifyAccessToken(token);
+          if (verified.ok && verified.authUser?.id) {
+            const profile = await supabaseMirror.ensureProfileForAuthUser(verified.authUser);
+            if (profile && profile.status !== 'inactive') {
+              (req as any).user = profile;
+              (req as any).token = token;
+              (req as any).authProvider = 'supabase';
+              if (dbService.isPersistentLocalSqlite()) {
+                try {
+                  dbService.upsertMirroredUser(profile);
+                } catch {}
+              }
+            }
+          }
+        } else if (dbService.isPersistentLocalSqlite() || !supabaseMirror.isEnabled()) {
+          const user = dbService.getUserByToken(token);
+          if (user) {
+            if (user.status === 'inactive') {
+              dbService.deleteSession(token);
+            } else {
+              (req as any).user = user;
+              (req as any).token = token;
+              (req as any).authProvider = 'local';
+            }
+          }
+        }
       }
     }
+  } catch (err) {
+    console.warn('[authMiddleware Error]:', err);
+  } finally {
+    next();
   }
-  next();
 }
 
 // POST /api/auth/register
 authRouter.post('/register', async (req: Request, res: Response) => {
   try {
-    const settings = dbService.getSystemSettings();
-    if (settings && settings.allowPublicRegistration === false) {
-      return res.status(403).json({
+    if (supabaseMirror.isServerlessRuntime() && !supabaseMirror.isEnabled()) {
+      const missingEnvVars = supabaseMirror.getMissingConfigVars();
+      return res.status(503).json({
         success: false,
-        message: 'Pendaftaran mandiri sedang ditutup oleh Administrator Sistem.',
+        code: 'SUPABASE_NOT_CONFIGURED',
+        missingEnvVars,
+        message: `Server Vercel belum terhubung ke Supabase (${missingEnvVars.join(', ')} belum diatur di Environment Variables Vercel).`,
       });
+    }
+
+    if (supabaseMirror.isEnabled()) {
+      const allowed = await supabaseMirror.getPublicRegistrationAllowed();
+      if (!allowed) {
+        return res.status(403).json({
+          success: false,
+          message: 'Pendaftaran mandiri sedang ditutup oleh Administrator Sistem.',
+        });
+      }
+    } else {
+      const settings = dbService.getSystemSettings();
+      if (settings && settings.allowPublicRegistration === false) {
+        return res.status(403).json({
+          success: false,
+          message: 'Pendaftaran mandiri sedang ditutup oleh Administrator Sistem.',
+        });
+      }
     }
 
     const { name, email, password, phone, rtNumber, avatarUrl } = req.body || {};
@@ -73,22 +122,15 @@ authRouter.post('/register', async (req: Request, res: Response) => {
       });
     }
 
-    const existing = dbService.getUserByEmail(cleanEmail);
-    if (existing) {
-      return res.status(409).json({
-        success: false,
-        message: 'Alamat email ini sudah terdaftar. Silakan gunakan email lain atau masuk.',
-      });
-    }
-
     // SECURITY: Public self-registration MUST ALWAYS create a regular 'warga' account.
     // Client-supplied role or roleTitle is strictly ignored.
     const assignedRole = 'warga';
     const assignedRoleTitle = 'Warga Terdaftar';
     const resolvedRt = /^RT (?:0[1-9]|1[0-7])$/.test(cleanRt) ? cleanRt : 'RT 01';
 
-    // 1. If Supabase Auth & public.profiles are configured, register atomically in Supabase first
-    let explicitId: string | undefined;
+    let newUser: SafeUser;
+    let token: string;
+
     if (supabaseMirror.isEnabled()) {
       const sbResult = await supabaseMirror.createAuthUserAndProfile({
         name: cleanName,
@@ -101,26 +143,54 @@ authRouter.post('/register', async (req: Request, res: Response) => {
         avatarUrl,
       });
 
-      if (!sbResult.ok) {
+      if (!sbResult.ok || !sbResult.authUserId || !sbResult.profile) {
         if (sbResult.duplicateEmail) {
           return res.status(409).json({
             success: false,
-            message: 'Alamat email ini sudah terdaftar pada sistem autentikasi.',
+            message: 'Alamat email ini sudah terdaftar. Silakan gunakan email lain atau masuk.',
           });
         }
-        return res.status(502).json({
+        return res.status(sbResult.status && sbResult.status >= 400 ? sbResult.status : 502).json({
           success: false,
           message: sbResult.error || 'Pendaftaran gagal disimpan ke Supabase Auth & Profil.',
         });
       }
-      explicitId = sbResult.authUserId;
-    }
 
-    // 2. Persist into local relational SQLite database (with rollback on Supabase Auth if SQLite fails)
-    let newUser: SafeUser;
-    try {
+      // Sign in immediately to issue a valid stateless Supabase JWT session token
+      const signInRes = await supabaseMirror.signInWithPassword(cleanEmail, rawPassword);
+      if (!signInRes.ok || !signInRes.accessToken) {
+        await supabaseMirror.deleteProfileById(sbResult.authUserId);
+        await supabaseMirror.deleteAuthUser(sbResult.authUserId);
+        return res.status(502).json({
+          success: false,
+          message:
+            signInRes.error ||
+            'Akun dibuat tetapi gagal memulai sesi login di Supabase Auth. Pendaftaran dibatalkan agar tidak meninggalkan akun setengah jadi.',
+        });
+      }
+
+      newUser = sbResult.profile;
+      token = signInRes.accessToken;
+
+      // Mirror cleanly to local SQLite only if local SQLite is active (never required on Vercel)
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.upsertMirroredUser(newUser, rawPassword);
+        } catch (mirrorErr) {
+          console.warn('[Auth Register] Local SQLite mirror skipped:', mirrorErr);
+        }
+      }
+    } else {
+      // Local SQLite-only mode (non-Vercel development)
+      const existing = dbService.getUserByEmail(cleanEmail);
+      if (existing) {
+        return res.status(409).json({
+          success: false,
+          message: 'Alamat email ini sudah terdaftar. Silakan gunakan email lain atau masuk.',
+        });
+      }
+
       newUser = dbService.createUser({
-        id: explicitId,
         name: cleanName,
         email: cleanEmail,
         password: rawPassword,
@@ -130,44 +200,42 @@ authRouter.post('/register', async (req: Request, res: Response) => {
         rtNumber: resolvedRt,
         avatarUrl,
       });
-    } catch (sqliteErr: any) {
-      if (explicitId) {
-        await supabaseMirror.deleteAuthUser(explicitId);
-      }
-      throw sqliteErr;
+      token = dbService.createSession(newUser.id);
     }
 
-    const token = dbService.createSession(newUser.id);
+    try {
+      realtimeBroker.broadcastUserChange('INSERT', newUser);
+      const logEntry = dbService.addActivityLog({
+        actorId: newUser.id,
+        actorName: newUser.name,
+        actorRole: newUser.role,
+        action: 'REGISTER',
+        module: 'auth',
+        description: `Registrasi akun warga baru (${newUser.rtNumber}).`,
+        targetId: newUser.id,
+      });
+      realtimeBroker.broadcastActivityLog(logEntry);
 
-    // Broadcast user addition & stats update to authorized connected clients
-    realtimeBroker.broadcastUserChange('INSERT', newUser);
-
-    const logEntry = dbService.addActivityLog({
-      actorId: newUser.id,
-      actorName: newUser.name,
-      actorRole: newUser.role,
-      action: 'REGISTER',
-      module: 'auth',
-      description: `Registrasi akun warga baru (${newUser.rtNumber}).`,
-      targetId: newUser.id,
-    });
-    realtimeBroker.broadcastActivityLog(logEntry);
-
-    const regNotif = dbService.addNotification({
-      judul: 'Akun Warga Baru Terdaftar',
-      pesan: `${newUser.name} (${newUser.roleTitle} • ${newUser.rtNumber}) baru saja mendaftar ke sistem.`,
-      kategori: 'Umum',
-      tingkat: 'info',
-      linkTab: 'users',
-      targetRoles: ['admin', 'pengurus_rw'],
-      actorId: newUser.id,
-      eventKey: `user-register-${newUser.id}`,
-    });
-    realtimeBroker.broadcastNotification(regNotif);
+      const regNotif = dbService.addNotification({
+        judul: 'Akun Warga Baru Terdaftar',
+        pesan: `${newUser.name} (${newUser.roleTitle} • ${newUser.rtNumber}) baru saja mendaftar ke sistem.`,
+        kategori: 'Umum',
+        tingkat: 'info',
+        linkTab: 'users',
+        targetRoles: ['admin', 'pengurus_rw'],
+        actorId: newUser.id,
+        eventKey: `user-register-${newUser.id}`,
+      });
+      realtimeBroker.broadcastNotification(regNotif);
+    } catch (notifyErr) {
+      console.warn('[Auth Register] Notification/broadcast warning:', notifyErr);
+    }
 
     return res.status(201).json({
       success: true,
-      message: 'Pendaftaran akun warga berhasil! Data tersimpan permanen di database.',
+      message: supabaseMirror.isEnabled()
+        ? 'Pendaftaran akun warga berhasil! Data tersimpan permanen di Supabase.'
+        : 'Pendaftaran akun warga berhasil! Data tersimpan permanen di database.',
       token,
       user: newUser,
     });
@@ -175,16 +243,25 @@ authRouter.post('/register', async (req: Request, res: Response) => {
     console.error('[Auth Register Error]:', error);
     return res.status(500).json({
       success: false,
-      message: 'Terjadi kesalahan sistem saat pendaftaran: ' + error.message,
+      message: 'Terjadi kesalahan sistem saat pendaftaran: ' + (error?.message || 'Unknown error'),
     });
   }
 });
 
 // POST /api/auth/login
-authRouter.post('/login', (req: Request, res: Response) => {
+authRouter.post('/login', async (req: Request, res: Response) => {
   try {
-    const { email, password } = req.body || {};
+    if (supabaseMirror.isServerlessRuntime() && !supabaseMirror.isEnabled()) {
+      const missingEnvVars = supabaseMirror.getMissingConfigVars();
+      return res.status(503).json({
+        success: false,
+        code: 'SUPABASE_NOT_CONFIGURED',
+        missingEnvVars,
+        message: `Server Vercel belum terhubung ke Supabase (${missingEnvVars.join(', ')} belum diatur di Environment Variables Vercel).`,
+      });
+    }
 
+    const { email, password } = req.body || {};
     if (!email || !password) {
       return res.status(400).json({
         success: false,
@@ -193,8 +270,72 @@ authRouter.post('/login', (req: Request, res: Response) => {
     }
 
     const cleanEmail = String(email).trim().toLowerCase();
-    const userRow = dbService.getUserByEmail(cleanEmail);
+    const rawPassword = String(password);
 
+    if (supabaseMirror.isEnabled()) {
+      const signInRes = await supabaseMirror.signInWithPassword(cleanEmail, rawPassword);
+      if (!signInRes.ok || !signInRes.accessToken || !signInRes.authUser) {
+        if (signInRes.networkError) {
+          return res.status(502).json({
+            success: false,
+            message: signInRes.error || 'Gagal menghubungi layanan autentikasi Supabase.',
+          });
+        }
+        if (signInRes.emailNotConfirmed) {
+          return res.status(403).json({
+            success: false,
+            message: 'Email akun Anda belum dikonfirmasi. Hubungi administrator RW untuk aktivasi.',
+          });
+        }
+        return res.status(401).json({
+          success: false,
+          message: 'Email atau kata sandi tidak sesuai.',
+        });
+      }
+
+      const profile = await supabaseMirror.ensureProfileForAuthUser(signInRes.authUser);
+      if (!profile) {
+        return res.status(500).json({
+          success: false,
+          message: 'Profil akun tidak ditemukan pada database public.profiles.',
+        });
+      }
+
+      if (profile.status === 'inactive') {
+        return res.status(403).json({
+          success: false,
+          message: 'Akun Anda dinonaktifkan oleh Administrator. Silakan hubungi pengurus RW.',
+        });
+      }
+
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.upsertMirroredUser(profile, rawPassword);
+        } catch {}
+      }
+
+      try {
+        const loginLog = dbService.addActivityLog({
+          actorId: profile.id,
+          actorName: profile.name,
+          actorRole: profile.role,
+          action: 'LOGIN',
+          module: 'auth',
+          description: `Pengguna masuk ke sistem (${profile.roleTitle}).`,
+        });
+        realtimeBroker.broadcastActivityLog(loginLog);
+      } catch {}
+
+      return res.json({
+        success: true,
+        message: `Selamat datang kembali, ${profile.name}!`,
+        token: signInRes.accessToken,
+        user: profile,
+      });
+    }
+
+    // Local SQLite mode
+    const userRow = dbService.getUserByEmail(cleanEmail);
     if (!userRow) {
       return res.status(401).json({
         success: false,
@@ -209,7 +350,7 @@ authRouter.post('/login', (req: Request, res: Response) => {
       });
     }
 
-    const isMatch = bcrypt.compareSync(String(password), userRow.password_hash);
+    const isMatch = bcrypt.compareSync(rawPassword, userRow.password_hash);
     if (!isMatch) {
       return res.status(401).json({
         success: false,
@@ -251,13 +392,13 @@ authRouter.post('/login', (req: Request, res: Response) => {
     console.error('[Auth Login Error]:', error);
     return res.status(500).json({
       success: false,
-      message: 'Terjadi kesalahan server saat login: ' + error.message,
+      message: 'Terjadi kesalahan server saat login: ' + (error?.message || 'Unknown error'),
     });
   }
 });
 
-// POST /api/auth/quick-switch - Strictly Admin-only session impersonation for administrative support
-authRouter.post('/quick-switch', (req: Request, res: Response) => {
+// POST /api/auth/quick-switch - Strictly Admin-only session impersonation for local administrative support
+authRouter.post('/quick-switch', async (req: Request, res: Response) => {
   try {
     const currentUser: SafeUser | undefined = (req as any).user;
     if (!currentUser || currentUser.status === 'inactive') {
@@ -271,6 +412,13 @@ authRouter.post('/quick-switch', (req: Request, res: Response) => {
       return res.status(403).json({
         success: false,
         message: 'Akses ditolak. Peralihan akun langsung hanya diizinkan untuk Administrator Sistem.',
+      });
+    }
+
+    if (supabaseMirror.isEnabled() && supabaseMirror.isServerlessRuntime()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Peralihan akun cepat dinonaktifkan pada mode Supabase serverless; silakan login menggunakan email & sandi akun target.',
       });
     }
 
@@ -317,7 +465,7 @@ authRouter.post('/quick-switch', (req: Request, res: Response) => {
 // PUT /api/auth/profile - Logged-in user updates their own profile (never role/status)
 authRouter.put('/profile', async (req: Request, res: Response) => {
   try {
-    const currentUser = (req as any).user;
+    const currentUser: SafeUser | undefined = (req as any).user;
     if (!currentUser) {
       return res.status(401).json({ success: false, message: 'Tidak terotentikasi' });
     }
@@ -329,19 +477,52 @@ authRouter.put('/profile', async (req: Request, res: Response) => {
     }
 
     const nextRt = rtNumber !== undefined ? normalizeRtCode(String(rtNumber)) : currentUser.rtNumber;
+    const nextPhone = phone !== undefined ? String(phone).trim() : currentUser.phone;
+    const nextAvatar = avatarUrl !== undefined ? avatarUrl : currentUser.avatarUrl;
+
+    if (supabaseMirror.isEnabled()) {
+      const updatedUser: SafeUser = {
+        ...currentUser,
+        name: cleanName,
+        phone: nextPhone,
+        rtNumber: nextRt,
+        avatarUrl: nextAvatar,
+        updatedAt: new Date().toISOString(),
+      };
+      const sbSync = await supabaseMirror.syncProfile(updatedUser);
+      if (!sbSync.mirrored) {
+        return res.status(502).json({
+          success: false,
+          message: sbSync.error || 'Gagal menyimpan pembaruan profil ke Supabase.',
+        });
+      }
+      await supabaseMirror.updateAuthUser(currentUser.id, { name: cleanName });
+
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          dbService.upsertMirroredUser(updatedUser);
+        } catch {}
+      }
+
+      realtimeBroker.broadcastUserChange('UPDATE', updatedUser);
+      return res.json({
+        success: true,
+        message: 'Profil Anda berhasil diperbarui!',
+        user: updatedUser,
+      });
+    }
 
     const updated = dbService.updateUserProfile(currentUser.id, {
       name: cleanName,
-      phone: phone !== undefined ? String(phone).trim() : currentUser.phone,
+      phone: nextPhone,
       rtNumber: nextRt,
-      avatarUrl: avatarUrl !== undefined ? avatarUrl : currentUser.avatarUrl,
+      avatarUrl: nextAvatar,
     });
 
     if (!updated) {
       return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
     }
 
-    await supabaseMirror.syncProfile(updated);
     realtimeBroker.broadcastUserChange('UPDATE', updated);
 
     return res.json({
@@ -358,7 +539,7 @@ authRouter.put('/profile', async (req: Request, res: Response) => {
 // PUT /api/auth/change-password - Logged-in user updates password securely
 authRouter.put('/change-password', async (req: Request, res: Response) => {
   try {
-    const currentUser = (req as any).user;
+    const currentUser: SafeUser | undefined = (req as any).user;
     if (!currentUser) {
       return res.status(401).json({ success: false, message: 'Tidak terotentikasi' });
     }
@@ -378,6 +559,38 @@ authRouter.put('/change-password', async (req: Request, res: Response) => {
       });
     }
 
+    if (supabaseMirror.isEnabled()) {
+      const verifyCurrent = await supabaseMirror.signInWithPassword(currentUser.email, String(currentPassword));
+      if (!verifyCurrent.ok) {
+        return res.status(verifyCurrent.networkError ? 502 : 400).json({
+          success: false,
+          message: verifyCurrent.networkError
+            ? verifyCurrent.error || 'Gagal memverifikasi kata sandi saat ini.'
+            : 'Kata sandi saat ini tidak sesuai. Silakan periksa kembali.',
+        });
+      }
+
+      const sbPwd = await supabaseMirror.updateAuthUser(currentUser.id, { password: String(newPassword) });
+      if (!sbPwd.ok) {
+        return res.status(502).json({
+          success: false,
+          message: 'Gagal menyinkronkan perubahan kata sandi ke Supabase Auth: ' + sbPwd.error,
+        });
+      }
+
+      if (dbService.isPersistentLocalSqlite()) {
+        try {
+          const newHash = bcrypt.hashSync(String(newPassword), 8);
+          dbService.updateUserPassword(currentUser.id, newHash);
+        } catch {}
+      }
+
+      return res.json({
+        success: true,
+        message: 'Kata sandi Anda berhasil diperbarui! Silakan gunakan kata sandi baru untuk login berikutnya.',
+      });
+    }
+
     const userRow = dbService.getUserById(currentUser.id);
     if (!userRow) {
       return res.status(404).json({ success: false, message: 'Pengguna tidak ditemukan' });
@@ -388,14 +601,6 @@ authRouter.put('/change-password', async (req: Request, res: Response) => {
       return res.status(400).json({
         success: false,
         message: 'Kata sandi saat ini tidak sesuai. Silakan periksa kembali.',
-      });
-    }
-
-    const sbPwd = await supabaseMirror.updateAuthUser(currentUser.id, { password: String(newPassword) });
-    if (!sbPwd.ok) {
-      return res.status(502).json({
-        success: false,
-        message: 'Gagal menyinkronkan perubahan kata sandi ke Supabase Auth: ' + sbPwd.error,
       });
     }
 
@@ -417,8 +622,10 @@ authRouter.post('/logout', (req: Request, res: Response) => {
   try {
     const authHeader = req.headers.authorization;
     if (authHeader && authHeader.startsWith('Bearer ')) {
-      const token = authHeader.substring(7);
-      dbService.deleteSession(token);
+      const token = authHeader.substring(7).trim();
+      if (token && !looksLikeJwt(token)) {
+        dbService.deleteSession(token);
+      }
     }
     return res.json({ success: true, message: 'Berhasil keluar' });
   } catch (error: any) {
@@ -429,16 +636,8 @@ authRouter.post('/logout', (req: Request, res: Response) => {
 // GET /api/auth/me
 authRouter.get('/me', (req: Request, res: Response) => {
   try {
-    const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ success: false, message: 'Tidak terotentikasi' });
-    }
-    const token = authHeader.substring(7);
-    const user = dbService.getUserByToken(token);
+    const user: SafeUser | undefined = (req as any).user;
     if (!user || user.status === 'inactive') {
-      if (user?.status === 'inactive') {
-        dbService.deleteSession(token);
-      }
       return res.status(401).json({ success: false, message: 'Sesi kedaluwarsa atau akun nonaktif' });
     }
     return res.json({ success: true, user });
@@ -448,14 +647,16 @@ authRouter.get('/me', (req: Request, res: Response) => {
 });
 
 // GET /api/auth/users (Authenticated directory; PII filtered strictly per role & RT)
-authRouter.get('/users', (req: Request, res: Response) => {
+authRouter.get('/users', async (req: Request, res: Response) => {
   try {
-    const currentUser = (req as any).user;
+    const currentUser: SafeUser | undefined = (req as any).user;
     if (!currentUser) {
       return res.status(401).json({ success: false, message: 'Tidak terotentikasi' });
     }
-    const users = dbService
-      .getAllUsers()
+    const allUsers = supabaseMirror.isEnabled()
+      ? await supabaseMirror.getAllProfiles()
+      : dbService.getAllUsers();
+    const users = allUsers
       .map((u) => sanitizeUserForViewer(u, currentUser))
       .filter((u): u is NonNullable<typeof u> => Boolean(u));
     return res.json({ success: true, data: users });
