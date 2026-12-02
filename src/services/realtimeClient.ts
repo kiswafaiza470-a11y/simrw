@@ -6,6 +6,8 @@ export type RealtimeServerEvent =
       type: 'connected';
       clientId: string;
       transport?: 'ws' | 'sse';
+      mode?: 'persistent' | 'serverless';
+      heartbeatIntervalMs?: number;
       authenticated: boolean;
       userId: string | null;
       role?: string | null;
@@ -13,7 +15,13 @@ export type RealtimeServerEvent =
       stats?: PublicStats;
     }
   | { type: 'auth:ack'; authenticated: boolean; userId: string | null; role: string | null; serverTime: string }
-  | { type: 'pong'; serverTime: string }
+  | {
+      type: 'pong';
+      serverTime: string;
+      mode?: 'persistent' | 'serverless';
+      authenticated?: boolean;
+      stats?: PublicStats;
+    }
   | { type: 'stats:updated'; data: PublicStats; serverTime: string }
   | {
       type: 'db:change';
@@ -37,23 +45,71 @@ export type RealtimeServerEvent =
 type EventListener = (event: RealtimeServerEvent) => void;
 type StatusListener = (status: RealtimeConnectionStatus, meta: { reconnected: boolean }) => void;
 
+const HEARTBEAT_TOLERANCE_MS = 60000; // 60s tolerance before marking Terputus
+const PERSISTENT_HEARTBEAT_TIMEOUT_MS = 55000;
+const DEFAULT_SERVERLESS_HEARTBEAT_MS = 25000;
+const MAX_BACKOFF_MS = 30000;
+
 class RealtimeClient {
   private ws: WebSocket | null = null;
   private sse: EventSource | null = null;
-  private status: RealtimeConnectionStatus = 'disconnected';
+  private status: RealtimeConnectionStatus = 'connecting';
   private eventListeners = new Set<EventListener>();
   private statusListeners = new Set<StatusListener>();
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private connectTimeoutTimer: ReturnType<typeof setTimeout> | null = null;
   private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+  private serverlessHeartbeatTimer: ReturnType<typeof setTimeout> | null = null;
+  private heartbeatAbortController: AbortController | null = null;
+  private heartbeatInFlight = false;
   private reconnectAttempts = 0;
+  private consecutiveFailures = 0;
   private preferSse = false;
   private hasConnectedOnce = false;
-  private lastPongAt = 0;
+  private lastHeartbeatAt = 0;
+  private serverlessHeartbeatIntervalMs = DEFAULT_SERVERLESS_HEARTBEAT_MS;
   private intentionalClose = false;
   private desiredToken: string | null = null;
   private connectedToken: string | null = null;
   private activeTransport: 'ws' | 'sse' | null = null;
+  private transportMode: 'persistent-ws' | 'persistent-sse' | 'serverless' | null = null;
+  private connectionEpoch = 0;
+  private visibilityListenerBound = false;
+
+  private handleVisibilityChange = () => {
+    if (typeof document === 'undefined' || document.visibilityState !== 'visible') return;
+    if (this.intentionalClose) return;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      this.setStatus('disconnected');
+      return;
+    }
+
+    if (this.transportMode === 'serverless') {
+      if (Date.now() - this.lastHeartbeatAt >= 15000 && !this.heartbeatInFlight) {
+        this.clearServerlessHeartbeatTimer();
+        void this.performServerlessHeartbeat(this.connectionEpoch);
+      }
+      return;
+    }
+
+    const wsActive = this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING);
+    const sseActive = this.sse && (this.sse.readyState === EventSource.OPEN || this.sse.readyState === EventSource.CONNECTING);
+    if (!wsActive && !sseActive) {
+      this.connect();
+    }
+  };
+
+  private bindVisibilityListener() {
+    if (typeof document === 'undefined' || this.visibilityListenerBound) return;
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
+    this.visibilityListenerBound = true;
+  }
+
+  private unbindVisibilityListener() {
+    if (typeof document === 'undefined' || !this.visibilityListenerBound) return;
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+    this.visibilityListenerBound = false;
+  }
 
   getStatus(): RealtimeConnectionStatus {
     return this.status;
@@ -90,8 +146,6 @@ class RealtimeClient {
   }
 
   private dispatchServerEvent(parsed: RealtimeServerEvent) {
-    if (parsed?.type === 'pong') return;
-
     if (parsed.type === 'db:change') {
       console.info(
         `[SIM-RW Realtime] Event ${parsed.action} diterima untuk tabel "${parsed.table}"`,
@@ -111,7 +165,7 @@ class RealtimeClient {
       console.info('[SIM-RW Realtime] Pengaturan sistem diperbarui live');
     } else if (parsed.type === 'connected') {
       console.info(
-        `[SIM-RW Realtime] Terhubung via ${(parsed.transport || this.activeTransport || 'ws').toUpperCase()} (clientId=${parsed.clientId}, authenticated=${parsed.authenticated}, userId=${parsed.userId || 'anon'})`
+        `[SIM-RW Realtime] Terhubung via ${(parsed.transport || this.activeTransport || 'ws').toUpperCase()} (${parsed.mode || 'persistent'}, clientId=${parsed.clientId}, authenticated=${parsed.authenticated})`
       );
     } else if (parsed.type === 'auth:ack') {
       console.info(
@@ -130,14 +184,64 @@ class RealtimeClient {
     }
   }
 
+  private closeWsInstance(socket: WebSocket | null) {
+    if (!socket) return;
+    socket.onopen = null;
+    socket.onmessage = null;
+    socket.onerror = null;
+    socket.onclose = null;
+    try {
+      if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) {
+        socket.close();
+      }
+    } catch {}
+    if (this.ws === socket) {
+      this.ws = null;
+    }
+  }
+
+  private closeSseInstance(es: EventSource | null) {
+    if (!es) return;
+    es.onopen = null;
+    es.onmessage = null;
+    es.onerror = null;
+    try {
+      es.close();
+    } catch {}
+    if (this.sse === es) {
+      this.sse = null;
+    }
+  }
+
+  private closeActiveTransports() {
+    this.connectionEpoch++;
+    this.clearReconnectTimer();
+    this.clearConnectTimeout();
+    this.stopHeartbeat();
+    this.clearServerlessHeartbeatTimer();
+    if (this.heartbeatAbortController) {
+      try {
+        this.heartbeatAbortController.abort();
+      } catch {}
+      this.heartbeatAbortController = null;
+    }
+    this.heartbeatInFlight = false;
+    this.closeWsInstance(this.ws);
+    this.closeSseInstance(this.sse);
+  }
+
   connect() {
     if (typeof window === 'undefined') return;
+    this.bindVisibilityListener();
+
     if (
       (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) ||
-      (this.sse && (this.sse.readyState === EventSource.OPEN || this.sse.readyState === EventSource.CONNECTING))
+      (this.sse && (this.sse.readyState === EventSource.OPEN || this.sse.readyState === EventSource.CONNECTING)) ||
+      (this.transportMode === 'serverless' && (this.serverlessHeartbeatTimer !== null || this.heartbeatInFlight))
     ) {
       return;
     }
+
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       console.warn('[SIM-RW Realtime] Perangkat offline, menunda koneksi realtime.');
       this.setStatus('disconnected');
@@ -146,7 +250,7 @@ class RealtimeClient {
 
     this.intentionalClose = false;
     this.clearReconnectTimer();
-    this.setStatus('connecting');
+    this.setStatus(this.hasConnectedOnce ? 'reconnecting' : 'connecting');
 
     const currentStorageToken = getAuthToken();
     if (this.desiredToken === null && currentStorageToken) {
@@ -170,7 +274,36 @@ class RealtimeClient {
     }
   }
 
+  private handleConnectionFailure(reason: string, allowImmediateSseFailover = false) {
+    if (this.intentionalClose) return;
+
+    if (allowImmediateSseFailover && typeof EventSource !== 'undefined') {
+      this.preferSse = true;
+      console.info(`[SIM-RW Realtime] ${reason}; beralih ke SSE (/api/realtime/stream)...`);
+      const token = this.desiredToken ?? getAuthToken() ?? '';
+      this.connectSse(token);
+      return;
+    }
+
+    this.consecutiveFailures++;
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+    const heartbeatExpired =
+      this.lastHeartbeatAt > 0 && Date.now() - this.lastHeartbeatAt >= HEARTBEAT_TOLERANCE_MS;
+
+    if (offline || this.consecutiveFailures >= 2 || heartbeatExpired) {
+      this.setStatus('disconnected');
+    } else {
+      this.setStatus(this.hasConnectedOnce ? 'reconnecting' : 'connecting');
+    }
+
+    if (!offline) {
+      this.scheduleReconnect();
+    }
+  }
+
   private connectWebSocket(token: string) {
+    this.closeActiveTransports();
+    const epoch = this.connectionEpoch;
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const qs = token ? `?token=${encodeURIComponent(token)}` : '';
     const url = `${protocol}//${window.location.host}/ws${qs}`;
@@ -178,47 +311,55 @@ class RealtimeClient {
 
     try {
       this.activeTransport = 'ws';
+      this.transportMode = 'persistent-ws';
       const socket = new WebSocket(url);
       this.ws = socket;
       this.connectedToken = token || null;
 
       this.clearConnectTimeout();
       this.connectTimeoutTimer = setTimeout(() => {
-        if (this.ws === socket && socket.readyState === WebSocket.CONNECTING) {
-          console.info('[SIM-RW Realtime] Handshake WebSocket timeout; beralih ke fallback SSE...');
-          this.preferSse = true;
-          try {
-            socket.close();
-          } catch {}
+        if (epoch !== this.connectionEpoch || this.ws !== socket) return;
+        if (socket.readyState === WebSocket.CONNECTING) {
+          this.closeWsInstance(socket);
+          this.handleConnectionFailure('Handshake WebSocket timeout', true);
         }
-      }, 3500);
+      }, 3000);
 
       socket.onopen = () => {
-        if (this.ws !== socket) return;
+        if (epoch !== this.connectionEpoch || this.ws !== socket) {
+          this.closeWsInstance(socket);
+          return;
+        }
         this.clearConnectTimeout();
         openedThisSocket = true;
         this.preferSse = false;
-        const isReconnect = this.hasConnectedOnce;
-        this.hasConnectedOnce = true;
+        this.consecutiveFailures = 0;
         this.reconnectAttempts = 0;
-        this.lastPongAt = Date.now();
+        this.lastHeartbeatAt = Date.now();
+        const isReconnect =
+          this.hasConnectedOnce && (this.status === 'reconnecting' || this.status === 'disconnected');
+        this.hasConnectedOnce = true;
         this.setStatus('connected', isReconnect);
-        this.startHeartbeat();
+        this.startPersistentHeartbeat();
 
-        // Resolve auth token race if login/logout occurred while socket was still CONNECTING
         const latestToken = this.desiredToken ?? getAuthToken() ?? null;
         if (latestToken !== this.connectedToken) {
           this.connectedToken = latestToken;
           try {
             socket.send(JSON.stringify({ type: 'auth', token: latestToken || '' }));
           } catch (err) {
-            console.warn('[SIM-RW Realtime] Gagal mengirim token tertunda saat onopen:', err instanceof Error ? err.message : String(err));
+            console.warn(
+              '[SIM-RW Realtime] Gagal mengirim token tertunda saat onopen:',
+              err instanceof Error ? err.message : String(err)
+            );
           }
         }
       };
 
       socket.onmessage = (msgEvent) => {
-        this.lastPongAt = Date.now();
+        if (epoch !== this.connectionEpoch || this.ws !== socket) return;
+        this.lastHeartbeatAt = Date.now();
+        this.consecutiveFailures = 0;
         try {
           const parsed = JSON.parse(msgEvent.data) as RealtimeServerEvent;
           this.dispatchServerEvent(parsed);
@@ -228,67 +369,111 @@ class RealtimeClient {
       };
 
       socket.onerror = () => {
-        // Browser emits a generic Event {"isTrusted":true} when WS upgrade is blocked or fails;
-        // onclose handles immediate failover to SSE cleanly without triggering unhandled error logs.
+        if (epoch !== this.connectionEpoch) return;
         this.clearConnectTimeout();
       };
 
       socket.onclose = (closeEvent) => {
+        if (epoch !== this.connectionEpoch) return;
         this.clearConnectTimeout();
         if (this.ws === socket) {
           this.ws = null;
         }
         this.stopHeartbeat();
 
-        if (!openedThisSocket && !this.intentionalClose && typeof EventSource !== 'undefined') {
-          this.preferSse = true;
-          console.info(
-            `[SIM-RW Realtime] WebSocket tidak tersedia (code=${closeEvent.code}), beralih otomatis ke SSE (/api/realtime/stream)`
-          );
+        if (!openedThisSocket) {
+          this.handleConnectionFailure(`WebSocket tidak tersedia (code=${closeEvent.code})`, true);
+          return;
         }
 
-        this.setStatus('disconnected');
-
-        if (!this.intentionalClose) {
-          this.scheduleReconnect();
-        }
+        this.handleConnectionFailure(`Koneksi WebSocket terputus (code=${closeEvent.code})`, false);
       };
     } catch (err) {
       this.clearConnectTimeout();
-      console.info(
-        '[SIM-RW Realtime] Inisialisasi WebSocket dilewati, beralih ke SSE:',
-        err instanceof Error ? err.message : String(err)
+      this.handleConnectionFailure(
+        `Inisialisasi WebSocket dilewati (${err instanceof Error ? err.message : String(err)})`,
+        true
       );
-      if (typeof EventSource !== 'undefined') {
-        this.preferSse = true;
-      }
-      this.setStatus('disconnected');
-      this.scheduleReconnect();
     }
   }
 
   private connectSse(token: string) {
+    if (typeof EventSource === 'undefined') {
+      this.setStatus('disconnected');
+      return;
+    }
+
+    this.closeActiveTransports();
+    const epoch = this.connectionEpoch;
     const qs = token ? `?token=${encodeURIComponent(token)}` : '';
     const url = `/api/realtime/stream${qs}`;
+    let handedOffToServerless = false;
+    let openedThisStream = false;
 
     try {
       this.activeTransport = 'sse';
+      this.transportMode = 'persistent-sse';
       console.info('[SIM-RW Realtime] Menghubungkan stream Server-Sent Events (SSE)...');
       const es = new EventSource(url);
       this.sse = es;
       this.connectedToken = token || null;
 
+      this.clearConnectTimeout();
+      this.connectTimeoutTimer = setTimeout(() => {
+        if (epoch !== this.connectionEpoch || this.sse !== es) return;
+        if (!openedThisStream) {
+          this.closeSseInstance(es);
+          this.handleConnectionFailure('SSE handshake timeout');
+        }
+      }, 10000);
+
       es.onopen = () => {
-        if (this.sse !== es) return;
-        const isReconnect = this.hasConnectedOnce;
-        this.hasConnectedOnce = true;
-        this.reconnectAttempts = 0;
-        this.setStatus('connected', isReconnect);
+        if (epoch !== this.connectionEpoch || this.sse !== es) {
+          this.closeSseInstance(es);
+          return;
+        }
+        this.clearConnectTimeout();
+        openedThisStream = true;
+        this.lastHeartbeatAt = Date.now();
       };
 
       es.onmessage = (msgEvent) => {
+        if (epoch !== this.connectionEpoch || this.sse !== es) return;
+        this.lastHeartbeatAt = Date.now();
+        this.consecutiveFailures = 0;
+        this.reconnectAttempts = 0;
+
         try {
           const parsed = JSON.parse(msgEvent.data) as RealtimeServerEvent;
+
+          if (parsed.type === 'connected') {
+            const isReconnect =
+              this.hasConnectedOnce && (this.status === 'reconnecting' || this.status === 'disconnected');
+            this.hasConnectedOnce = true;
+
+            if (parsed.mode === 'serverless') {
+              handedOffToServerless = true;
+              this.transportMode = 'serverless';
+              this.serverlessHeartbeatIntervalMs =
+                typeof parsed.heartbeatIntervalMs === 'number' && parsed.heartbeatIntervalMs >= 10000
+                  ? parsed.heartbeatIntervalMs
+                  : DEFAULT_SERVERLESS_HEARTBEAT_MS;
+              // Close EventSource before server EOF triggers browser onerror
+              this.closeSseInstance(es);
+              this.setStatus('connected', isReconnect);
+              this.dispatchServerEvent(parsed);
+              this.scheduleServerlessHeartbeat(epoch, this.serverlessHeartbeatIntervalMs);
+              return;
+            }
+
+            this.transportMode = 'persistent-sse';
+            this.setStatus('connected', isReconnect);
+            this.startPersistentHeartbeat();
+          } else if (this.status !== 'connected') {
+            this.hasConnectedOnce = true;
+            this.setStatus('connected', false);
+          }
+
           this.dispatchServerEvent(parsed);
         } catch (err) {
           console.warn('[SIM-RW Realtime] Payload SSE tidak valid:', err instanceof Error ? err.message : String(err));
@@ -296,28 +481,160 @@ class RealtimeClient {
       };
 
       es.onerror = () => {
-        if (this.sse === es) {
-          es.close();
-          this.sse = null;
-        }
+        if (epoch !== this.connectionEpoch || handedOffToServerless) return;
+        this.clearConnectTimeout();
+        this.stopHeartbeat();
+        this.closeSseInstance(es);
         if (!this.intentionalClose) {
-          console.info('[SIM-RW Realtime] Koneksi SSE terputus sementara, menjadwalkan reconnect...');
+          console.info('[SIM-RW Realtime] Koneksi SSE terputus sementara, mengevaluasi toleransi & reconnect...');
         }
-        this.setStatus('disconnected');
-        if (!this.intentionalClose) {
-          this.scheduleReconnect();
-        }
+        this.handleConnectionFailure('Koneksi SSE terputus');
       };
     } catch (err) {
+      this.clearConnectTimeout();
       console.warn('[SIM-RW Realtime] Gagal membuka stream SSE:', err instanceof Error ? err.message : String(err));
+      this.handleConnectionFailure('Gagal membuka stream SSE');
+    }
+  }
+
+  private scheduleServerlessHeartbeat(epoch: number, delayMs: number) {
+    this.clearServerlessHeartbeatTimer();
+    if (this.intentionalClose || epoch !== this.connectionEpoch) return;
+    this.serverlessHeartbeatTimer = setTimeout(() => {
+      this.serverlessHeartbeatTimer = null;
+      void this.performServerlessHeartbeat(epoch);
+    }, delayMs);
+  }
+
+  private async performServerlessHeartbeat(epoch: number) {
+    if (this.intentionalClose || epoch !== this.connectionEpoch) return;
+    if (this.heartbeatInFlight) return;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
       this.setStatus('disconnected');
-      this.scheduleReconnect();
+      return;
+    }
+
+    this.heartbeatInFlight = true;
+    const token = this.desiredToken ?? getAuthToken() ?? '';
+    this.connectedToken = token || null;
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    this.heartbeatAbortController = controller;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 10000) : null;
+
+    try {
+      const res = await fetch('/api/realtime/stream?heartbeat=1', {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        cache: 'no-store',
+        signal: controller?.signal,
+      });
+
+      if (timeoutId) clearTimeout(timeoutId);
+      if (epoch !== this.connectionEpoch || this.intentionalClose) return;
+
+      const text = await res.text().catch(() => '');
+      let data: any = null;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch {
+        data = null;
+      }
+
+      if (!res.ok || !data || data.success === false) {
+        throw new Error(data?.message || `HTTP ${res.status}`);
+      }
+
+      const wasRecovering = this.status === 'reconnecting' || this.status === 'disconnected';
+      this.lastHeartbeatAt = Date.now();
+      this.consecutiveFailures = 0;
+      this.reconnectAttempts = 0;
+      this.hasConnectedOnce = true;
+
+      if (this.status !== 'connected') {
+        this.setStatus('connected', wasRecovering);
+      }
+
+      if (data.stats) {
+        this.dispatchServerEvent({
+          type: 'stats:updated',
+          data: data.stats,
+          serverTime: data.serverTime || new Date().toISOString(),
+        });
+      }
+
+      this.dispatchServerEvent({
+        type: 'pong',
+        serverTime: data.serverTime || new Date().toISOString(),
+        mode: 'serverless',
+        authenticated: Boolean(data.authenticated),
+        stats: data.stats,
+      });
+
+      const nextInterval =
+        typeof data.heartbeatIntervalMs === 'number' && data.heartbeatIntervalMs >= 10000
+          ? data.heartbeatIntervalMs
+          : this.serverlessHeartbeatIntervalMs;
+      this.serverlessHeartbeatIntervalMs = nextInterval;
+      this.scheduleServerlessHeartbeat(epoch, nextInterval);
+    } catch (err: any) {
+      if (timeoutId) clearTimeout(timeoutId);
+      if (epoch !== this.connectionEpoch || this.intentionalClose) return;
+
+      this.consecutiveFailures++;
+      const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+      const heartbeatExpired =
+        this.lastHeartbeatAt > 0 && Date.now() - this.lastHeartbeatAt >= HEARTBEAT_TOLERANCE_MS;
+
+      if (offline || this.consecutiveFailures >= 2 || heartbeatExpired) {
+        this.setStatus('disconnected');
+      } else {
+        this.setStatus('reconnecting');
+      }
+
+      if (!offline) {
+        const delay = Math.min(MAX_BACKOFF_MS, 2000 * Math.pow(2, this.reconnectAttempts));
+        this.reconnectAttempts = Math.min(this.reconnectAttempts + 1, 5);
+        console.info(
+          `[SIM-RW Realtime] Heartbeat serverless gagal (${err?.message || 'network'}), mencoba ulang dalam ${delay}ms (percobaan #${this.reconnectAttempts})`
+        );
+        this.scheduleServerlessHeartbeat(epoch, delay);
+      }
+    } finally {
+      this.heartbeatInFlight = false;
+      if (this.heartbeatAbortController === controller) {
+        this.heartbeatAbortController = null;
+      }
+    }
+  }
+
+  private clearServerlessHeartbeatTimer() {
+    if (this.serverlessHeartbeatTimer) {
+      clearTimeout(this.serverlessHeartbeatTimer);
+      this.serverlessHeartbeatTimer = null;
     }
   }
 
   updateAuthToken(token: string | null) {
     const normalized = token || null;
+    if (this.desiredToken === normalized && this.connectedToken === normalized) {
+      return;
+    }
     this.desiredToken = normalized;
+
+    if (this.transportMode === 'serverless') {
+      if (normalized !== this.connectedToken) {
+        this.connectedToken = normalized;
+        if (!this.intentionalClose && !this.heartbeatInFlight) {
+          this.clearServerlessHeartbeatTimer();
+          void this.performServerlessHeartbeat(this.connectionEpoch);
+        }
+      }
+      return;
+    }
 
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       if (normalized !== this.connectedToken) {
@@ -346,58 +663,49 @@ class RealtimeClient {
   }
 
   private reconnectCurrentTransport() {
-    this.disconnect();
+    this.closeActiveTransports();
     this.intentionalClose = false;
     this.reconnectAttempts = 0;
+    this.consecutiveFailures = 0;
+    this.transportMode = null;
     this.connect();
   }
 
   forceReconnect() {
-    this.disconnect();
+    this.closeActiveTransports();
     this.intentionalClose = false;
     this.reconnectAttempts = 0;
+    this.consecutiveFailures = 0;
     this.preferSse = false;
+    this.transportMode = null;
     this.connect();
   }
 
   disconnect() {
     this.intentionalClose = true;
-    this.clearReconnectTimer();
-    this.clearConnectTimeout();
-    this.stopHeartbeat();
-    if (this.ws) {
-      try {
-        this.ws.close();
-      } catch {}
-      this.ws = null;
-    }
-    if (this.sse) {
-      try {
-        this.sse.close();
-      } catch {}
-      this.sse = null;
-    }
+    this.closeActiveTransports();
     this.activeTransport = null;
+    this.transportMode = null;
+    this.unbindVisibilityListener();
     this.setStatus('disconnected');
   }
 
   private scheduleReconnect() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || this.intentionalClose) return;
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       this.setStatus('disconnected');
       return;
     }
     if (this.reconnectTimer) return;
 
-    const delay =
-      this.preferSse && this.reconnectAttempts === 0
-        ? 150
-        : Math.min(15000, 1000 * Math.pow(2, this.reconnectAttempts));
+    const delay = Math.min(MAX_BACKOFF_MS, 2000 * Math.pow(2, this.reconnectAttempts));
     this.reconnectAttempts = Math.min(this.reconnectAttempts + 1, 5);
     console.info(`[SIM-RW Realtime] Menjadwalkan reconnect dalam ${delay}ms (percobaan #${this.reconnectAttempts})`);
 
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
+      if (this.intentionalClose) return;
+      this.transportMode = null;
       this.connect();
     }, delay);
   }
@@ -409,21 +717,33 @@ class RealtimeClient {
     }
   }
 
-  private startHeartbeat() {
+  private startPersistentHeartbeat() {
     this.stopHeartbeat();
     this.heartbeatTimer = setInterval(() => {
-      if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
-      if (Date.now() - this.lastPongAt > 45000) {
-        console.warn('[SIM-RW Realtime] Heartbeat pong timeout (>45s), menutup WS untuk reconnect...');
+      if (this.intentionalClose) return;
+
+      if (this.transportMode === 'persistent-ws') {
+        if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+        if (this.lastHeartbeatAt > 0 && Date.now() - this.lastHeartbeatAt > PERSISTENT_HEARTBEAT_TIMEOUT_MS) {
+          console.warn('[SIM-RW Realtime] Heartbeat pong WS timeout (>55s), menghubungkan ulang...');
+          this.closeWsInstance(this.ws);
+          this.stopHeartbeat();
+          this.handleConnectionFailure('Heartbeat WS timeout');
+          return;
+        }
         try {
-          this.ws.close();
+          this.ws.send(JSON.stringify({ type: 'ping' }));
         } catch {}
-        return;
+      } else if (this.transportMode === 'persistent-sse') {
+        if (!this.sse || this.sse.readyState !== EventSource.OPEN) return;
+        if (this.lastHeartbeatAt > 0 && Date.now() - this.lastHeartbeatAt > PERSISTENT_HEARTBEAT_TIMEOUT_MS) {
+          console.warn('[SIM-RW Realtime] Heartbeat SSE timeout (>55s), menghubungkan ulang...');
+          this.closeSseInstance(this.sse);
+          this.stopHeartbeat();
+          this.handleConnectionFailure('Heartbeat SSE timeout');
+        }
       }
-      try {
-        this.ws.send(JSON.stringify({ type: 'ping' }));
-      } catch {}
-    }, 20000);
+    }, 15000);
   }
 
   private stopHeartbeat() {

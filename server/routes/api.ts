@@ -526,16 +526,22 @@ router.get('/public-stats', async (req: Request, res: Response) => {
   }
 });
 
-// SSE realtime fallback stream (used automatically if WebSocket is blocked by a proxy)
+// SSE realtime stream & serverless heartbeat endpoint
 router.get('/realtime/stream', async (req: Request, res: Response) => {
   try {
     const tokenFromQuery = typeof req.query.token === 'string' ? req.query.token.trim() : '';
     const tokenFromHeader = req.headers.authorization?.startsWith('Bearer ')
       ? req.headers.authorization.substring(7).trim()
       : '';
-    const token = tokenFromQuery || tokenFromHeader || '';
+    const token = tokenFromHeader || tokenFromQuery || '';
+    const isServerless = supabaseMirror.isServerlessRuntime();
+    const isHeartbeatCheck =
+      req.query.heartbeat === '1' ||
+      req.query.mode === 'heartbeat' ||
+      (String(req.headers.accept || '').includes('application/json') &&
+        !String(req.headers.accept || '').includes('text/event-stream'));
 
-    if (supabaseMirror.isServerlessRuntime()) {
+    if (isServerless || isHeartbeatCheck) {
       let activeUser: SafeUser | null = (req as any).user || null;
       if (!activeUser && token) {
         if (supabaseMirror.isEnabled() && token.split('.').length === 3) {
@@ -562,6 +568,25 @@ router.get('/realtime/stream', async (req: Request, res: Response) => {
         }
       }
 
+      const serverTime = new Date().toISOString();
+      const heartbeatIntervalMs = 25000;
+
+      if (isHeartbeatCheck) {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        return res.json({
+          success: true,
+          type: 'pong',
+          transport: 'sse',
+          mode: isServerless ? 'serverless' : 'persistent',
+          heartbeatIntervalMs,
+          authenticated: Boolean(activeUser),
+          userId: activeUser?.id || null,
+          role: activeUser?.role || null,
+          serverTime,
+          stats,
+        });
+      }
+
       res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache, no-transform');
       res.setHeader('X-Accel-Buffering', 'no');
@@ -569,10 +594,12 @@ router.get('/realtime/stream', async (req: Request, res: Response) => {
         type: 'connected',
         clientId: `sse-serverless-${Date.now()}`,
         transport: 'sse',
+        mode: 'serverless',
+        heartbeatIntervalMs,
         authenticated: Boolean(activeUser),
         userId: activeUser?.id || null,
         role: activeUser?.role || null,
-        serverTime: new Date().toISOString(),
+        serverTime,
         stats,
       };
       res.write(`retry: 30000\ndata: ${JSON.stringify(payload)}\n\n`);

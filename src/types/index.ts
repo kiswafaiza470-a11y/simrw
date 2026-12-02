@@ -695,7 +695,7 @@ export interface PushNotificationItem {
   createdAt?: string;
 }
 
-export type RealtimeConnectionStatus = 'connected' | 'connecting' | 'disconnected';
+export type RealtimeConnectionStatus = 'connected' | 'connecting' | 'reconnecting' | 'disconnected';
 
 export interface PublicStats {
   totalRTCount: number;

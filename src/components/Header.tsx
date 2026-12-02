@@ -127,24 +127,26 @@ export const Header: React.FC<HeaderProps> = ({
               className={`hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 dark:bg-slate-800/80 backdrop-blur-xs border text-xs font-semibold shadow-2xs ${
                 realtimeStatus === 'connected'
                   ? 'border-[#DBEAFE] dark:border-slate-700 text-[#1D4ED8] dark:text-cyan-400'
-                  : realtimeStatus === 'connecting'
+                  : realtimeStatus === 'connecting' || realtimeStatus === 'reconnecting'
                   ? 'border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300'
                   : 'border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300'
               }`}
-              title={`Status Realtime WebSocket: ${
+              title={`Status Realtime: ${
                 realtimeStatus === 'connected'
                   ? 'Terhubung'
                   : realtimeStatus === 'connecting'
-                  ? 'Menghubungkan'
+                  ? 'Menghubungkan...'
+                  : realtimeStatus === 'reconnecting'
+                  ? 'Menghubungkan ulang...'
                   : 'Terputus'
               }`}
             >
               <span
                 className={`w-2 h-2 rounded-full ${
                   realtimeStatus === 'connected'
-                    ? 'bg-emerald-500 shadow-xs shadow-emerald-400 animate-pulse'
-                    : realtimeStatus === 'connecting'
-                    ? 'bg-amber-500 animate-ping'
+                    ? 'bg-emerald-500 shadow-xs shadow-emerald-400'
+                    : realtimeStatus === 'connecting' || realtimeStatus === 'reconnecting'
+                    ? 'bg-amber-500'
                     : 'bg-rose-500'
                 }`}
               />
@@ -153,7 +155,9 @@ export const Header: React.FC<HeaderProps> = ({
                 {realtimeStatus === 'connected'
                   ? 'Terhubung'
                   : realtimeStatus === 'connecting'
-                  ? 'Menghubungkan'
+                  ? 'Menghubungkan...'
+                  : realtimeStatus === 'reconnecting'
+                  ? 'Menghubungkan ulang...'
                   : 'Terputus'}
               </span>
             </div>
@@ -162,7 +166,11 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#EFF6FF]/80 dark:bg-slate-800/60 border border-[#3B82F6]/30 text-[#1D4ED8] dark:text-cyan-400 text-xs font-medium shadow-2xs">
                 <Wifi className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-cyan-400 shrink-0" />
                 <span className="hidden lg:inline">
-                  {realtimeStatus === 'connected' ? 'Terhubung' : 'Menghubungkan'}
+                  {realtimeStatus === 'connected'
+                    ? 'Terhubung'
+                    : realtimeStatus === 'reconnecting'
+                    ? 'Menghubungkan ulang...'
+                    : 'Menghubungkan...'}
                 </span>
                 {syncQueue.length > 0 && (
                   <button
@@ -181,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             ) : (
               <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-medium shadow-2xs">
-                <WifiOff className="w-3.5 h-3.5 text-rose-600 animate-pulse shrink-0" />
+                <WifiOff className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                 <span>Terputus</span>
                 {syncQueue.length > 0 && (
                   <span className="hidden lg:inline">({syncQueue.length} antrean)</span>

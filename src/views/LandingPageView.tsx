@@ -1055,18 +1055,20 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
               <span
                 className={`w-2 h-2 rounded-full ${
                   realtimeStatus === 'connected'
-                    ? 'bg-emerald-500 animate-pulse'
-                    : realtimeStatus === 'connecting'
-                    ? 'bg-amber-500 animate-ping'
+                    ? 'bg-emerald-500'
+                    : realtimeStatus === 'connecting' || realtimeStatus === 'reconnecting'
+                    ? 'bg-amber-500'
                     : 'bg-rose-500'
                 }`}
               />
               <span>
                 {realtimeStatus === 'connected'
-                  ? 'Sinkronisasi Realtime Terhubung'
+                  ? 'Terhubung'
                   : realtimeStatus === 'connecting'
-                  ? 'Menghubungkan ke Server Realtime...'
-                  : 'Koneksi Realtime Terputus'}
+                  ? 'Menghubungkan...'
+                  : realtimeStatus === 'reconnecting'
+                  ? 'Menghubungkan ulang...'
+                  : 'Terputus'}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">

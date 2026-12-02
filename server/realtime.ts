@@ -122,13 +122,15 @@ class RealtimeBroker {
           }
         } else if (meta.transport === 'sse' && meta.sseRes) {
           try {
-            meta.sseRes.write(`: keepalive ${Date.now()}\n\n`);
+            meta.sseRes.write(
+              `data: ${JSON.stringify({ type: 'pong', serverTime: new Date().toISOString() })}\n\n`
+            );
           } catch {
             this.clients.delete(id);
           }
         }
       }
-    }, 25000);
+    }, 20000);
   }
 
   private async handleWsConnection(ws: WebSocket, initialToken: string) {
@@ -182,6 +184,8 @@ class RealtimeBroker {
       type: 'connected',
       clientId,
       transport: 'ws',
+      mode: 'persistent',
+      heartbeatIntervalMs: 20000,
       authenticated: Boolean(user),
       userId: user?.id || null,
       role: user?.role || null,
@@ -199,6 +203,9 @@ class RealtimeBroker {
     res.setHeader('Connection', 'keep-alive');
     res.setHeader('X-Accel-Buffering', 'no');
     res.flushHeaders?.();
+    try {
+      res.write('retry: 10000\n');
+    } catch {}
 
     const meta: ClientMeta = {
       transport: 'sse',
@@ -214,6 +221,8 @@ class RealtimeBroker {
       type: 'connected',
       clientId,
       transport: 'sse',
+      mode: 'persistent',
+      heartbeatIntervalMs: 20000,
       authenticated: Boolean(user),
       userId: user?.id || null,
       role: user?.role || null,
@@ -221,9 +230,11 @@ class RealtimeBroker {
       stats: computePublicStats(),
     });
 
-    req.on('close', () => {
+    const cleanup = () => {
       this.clients.delete(clientId);
-    });
+    };
+    req.on('close', cleanup);
+    res.on('close', cleanup);
   }
 
   private async resolveActiveUser(token: string): Promise<SafeUser | null> {

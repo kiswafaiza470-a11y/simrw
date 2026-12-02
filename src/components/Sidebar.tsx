@@ -368,7 +368,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {isOnline && realtimeStatus !== 'disconnected' ? (
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white dark:bg-slate-800 border border-[#DBEAFE] dark:border-slate-700 text-[#1D4ED8] dark:text-cyan-400 text-[11px] font-semibold">
                 <Wifi className="w-3 h-3 shrink-0" />
-                <span>{realtimeStatus === 'connected' ? 'Terhubung' : 'Menghubungkan'}</span>
+                <span>
+                  {realtimeStatus === 'connected'
+                    ? 'Terhubung'
+                    : realtimeStatus === 'reconnecting'
+                    ? 'Menghubungkan ulang...'
+                    : 'Menghubungkan...'}
+                </span>
                 {syncQueue.length > 0 && (
                   <button
                     type="button"

@@ -649,6 +649,8 @@ export const RWProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const syncNowRef = useRef(syncNow);
   syncNowRef.current = syncNow;
 
+  const lastBackgroundSyncAtRef = useRef<number>(0);
+
   // Apply realtime DB changes idempotently
   const handleRealtimeEvent = useCallback((event: RealtimeServerEvent) => {
     if (event.type === 'connected') {
@@ -657,6 +659,21 @@ export const RWProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
         setPublicStats(event.stats);
         setPublicStatsLoading(false);
         setPublicStatsError(null);
+      }
+      return;
+    }
+
+    if (event.type === 'pong') {
+      if (
+        event.mode === 'serverless' &&
+        currentUserRef.current &&
+        (typeof document === 'undefined' || document.visibilityState === 'visible')
+      ) {
+        const now = Date.now();
+        if (now - lastBackgroundSyncAtRef.current >= 24000) {
+          lastBackgroundSyncAtRef.current = now;
+          void refreshDatabaseStateRef.current();
+        }
       }
       return;
     }
