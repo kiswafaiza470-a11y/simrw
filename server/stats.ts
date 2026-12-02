@@ -1,4 +1,4 @@
-import { dbService } from './db';
+import { dbService } from './db.js';
 
 export interface PublicStats {
   totalRTCount: number;

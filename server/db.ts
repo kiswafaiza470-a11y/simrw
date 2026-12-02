@@ -26,7 +26,7 @@ import {
   INITIAL_SYSTEM_SETTINGS,
   INITIAL_PAYMENT_METHODS,
   INITIAL_LAPORAN_CONFIG,
-} from '../src/data/mockData';
+} from '../src/data/mockData.js';
 
 const IS_SERVERLESS = Boolean(
   process.env.VERCEL ||

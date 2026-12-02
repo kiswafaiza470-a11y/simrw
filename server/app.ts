@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import express, { Request, Response, NextFunction } from 'express';
-import apiRouter from './routes/api';
-import { dbService } from './db';
-import { realtimeBroker } from './realtime';
-import { supabaseMirror } from './services/supabaseMirror';
+import apiRouter from './routes/api.js';
+import { dbService } from './db.js';
+import { realtimeBroker } from './realtime.js';
+import { supabaseMirror } from './services/supabaseMirror.js';
 
 export function createExpressApp() {
   const app = express();

@@ -5,7 +5,7 @@
  * Supports Supabase-primary Auth + public.profiles on Vercel Serverless and synchronized local SQLite mode.
  */
 
-import type { SafeUser } from '../db';
+import type { SafeUser } from '../db.js';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 

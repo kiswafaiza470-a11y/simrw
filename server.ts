@@ -3,8 +3,8 @@ import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createExpressApp } from './server/app';
-import { realtimeBroker } from './server/realtime';
+import { createExpressApp } from './server/app.js';
+import { realtimeBroker } from './server/realtime.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

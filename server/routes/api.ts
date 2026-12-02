@@ -1,10 +1,10 @@
 import { Router, Request, Response } from 'express';
-import { dbService, SafeUser } from '../db';
-import authRouter, { authMiddleware } from './auth';
-import usersRouter from './users';
-import { canReceiveNotification, realtimeBroker, sanitizeUserForViewer } from '../realtime';
-import { computeDashboardAnalytics, computePublicStats } from '../stats';
-import { resolveRoleGroup } from '../../src/types';
+import { dbService, SafeUser } from '../db.js';
+import authRouter, { authMiddleware } from './auth.js';
+import usersRouter from './users.js';
+import { canReceiveNotification, realtimeBroker, sanitizeUserForViewer } from '../realtime.js';
+import { computeDashboardAnalytics, computePublicStats } from '../stats.js';
+import { resolveRoleGroup } from '../../src/types/index.js';
 import {
   canKetuaRtAccessRt,
   canReadRecord,
@@ -17,10 +17,10 @@ import {
   isStaffRole,
   normalizeRtCode,
   RT_SCOPED_TABLES,
-} from '../rbac';
-import { paymentsRouter, webhooksRouter } from './payments';
-import { getGatewayStatus } from '../services/paymentGateway';
-import { supabaseMirror } from '../services/supabaseMirror';
+} from '../rbac.js';
+import { paymentsRouter, webhooksRouter } from './payments.js';
+import { getGatewayStatus } from '../services/paymentGateway.js';
+import { supabaseMirror } from '../services/supabaseMirror.js';
 
 const router = Router();
 
@@ -527,30 +527,70 @@ router.get('/public-stats', async (req: Request, res: Response) => {
 });
 
 // SSE realtime fallback stream (used automatically if WebSocket is blocked by a proxy)
-router.get('/realtime/stream', (req: Request, res: Response) => {
-  const tokenFromQuery = typeof req.query.token === 'string' ? req.query.token : '';
-  const tokenFromHeader = req.headers.authorization?.startsWith('Bearer ')
-    ? req.headers.authorization.substring(7)
-    : '';
-  const token = tokenFromQuery || tokenFromHeader || '';
-  if (supabaseMirror.isServerlessRuntime()) {
-    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
-    const payload = {
-      type: 'connected',
-      clientId: `sse-serverless-${Date.now()}`,
-      transport: 'sse',
-      authenticated: Boolean((req as any).user),
-      userId: (req as any).user?.id || null,
-      role: (req as any).user?.role || null,
-      serverTime: new Date().toISOString(),
-      stats: computePublicStats(),
-    };
-    res.write(`data: ${JSON.stringify(payload)}\n\n`);
-    res.end();
-    return;
+router.get('/realtime/stream', async (req: Request, res: Response) => {
+  try {
+    const tokenFromQuery = typeof req.query.token === 'string' ? req.query.token.trim() : '';
+    const tokenFromHeader = req.headers.authorization?.startsWith('Bearer ')
+      ? req.headers.authorization.substring(7).trim()
+      : '';
+    const token = tokenFromQuery || tokenFromHeader || '';
+
+    if (supabaseMirror.isServerlessRuntime()) {
+      let activeUser: SafeUser | null = (req as any).user || null;
+      if (!activeUser && token) {
+        if (supabaseMirror.isEnabled() && token.split('.').length === 3) {
+          const verified = await supabaseMirror.verifyAccessToken(token);
+          if (verified.ok && verified.authUser?.id) {
+            const profile = await supabaseMirror.ensureProfileForAuthUser(verified.authUser);
+            if (profile && profile.status !== 'inactive') {
+              activeUser = profile;
+            }
+          }
+        } else if (!supabaseMirror.isEnabled() || dbService.isPersistentLocalSqlite()) {
+          const localUser = dbService.getUserByToken(token);
+          if (localUser && localUser.status !== 'inactive') {
+            activeUser = localUser;
+          }
+        }
+      }
+
+      const stats = computePublicStats();
+      if (supabaseMirror.isEnabled()) {
+        const profiles = await supabaseMirror.getAllProfiles();
+        if (profiles.length > 0) {
+          stats.registeredUsersCount = profiles.length;
+        }
+      }
+
+      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-transform');
+      res.setHeader('X-Accel-Buffering', 'no');
+      const payload = {
+        type: 'connected',
+        clientId: `sse-serverless-${Date.now()}`,
+        transport: 'sse',
+        authenticated: Boolean(activeUser),
+        userId: activeUser?.id || null,
+        role: activeUser?.role || null,
+        serverTime: new Date().toISOString(),
+        stats,
+      };
+      res.write(`retry: 30000\ndata: ${JSON.stringify(payload)}\n\n`);
+      res.end();
+      return;
+    }
+
+    await realtimeBroker.addSseClient(req, res, token);
+  } catch (err: any) {
+    console.error('[API Realtime Stream Error]:', err);
+    if (!res.headersSent) {
+      res.status(500).json({
+        success: false,
+        code: 'REALTIME_STREAM_ERROR',
+        message: err?.message || 'Gagal membuka stream realtime.',
+      });
+    }
   }
-  realtimeBroker.addSseClient(req, res, token);
 });
 
 // Authenticated endpoint to fetch complete role-scoped synchronized state
@@ -1387,8 +1427,8 @@ router.get('/laporan/html-print', (req: Request, res: Response) => {
   }
 });
 
-// Live Dashboard Analytics computed from SQLite (Admin & Pengurus RW only)
-router.get('/dashboard/analytics', (req: Request, res: Response) => {
+// Live Dashboard Analytics (Admin & Pengurus RW only)
+router.get('/dashboard/analytics', async (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
   if (!isStaffRole(currentUser.role)) {
@@ -1398,9 +1438,25 @@ router.get('/dashboard/analytics', (req: Request, res: Response) => {
     });
   }
   try {
+    const analytics = computeDashboardAnalytics();
+    if (supabaseMirror.isEnabled()) {
+      const sbUsers = await supabaseMirror.getAllProfiles();
+      if (sbUsers.length > 0) {
+        analytics.usersByRole = sbUsers.reduce(
+          (acc, u) => {
+            const r = String(u.role || '').toLowerCase();
+            if (r === 'admin') acc.admin += 1;
+            else if (r === 'warga') acc.warga += 1;
+            else acc.pengurus_rw += 1;
+            return acc;
+          },
+          { admin: 0, pengurus_rw: 0, warga: 0 }
+        );
+      }
+    }
     res.json({
       success: true,
-      data: computeDashboardAnalytics(),
+      data: analytics,
     });
   } catch (err: any) {
     res.status(500).json({ success: false, message: err.message });

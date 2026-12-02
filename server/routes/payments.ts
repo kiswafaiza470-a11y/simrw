@@ -1,15 +1,15 @@
 import { Router, Request, Response } from 'express';
-import { dbService, SafeUser } from '../db';
-import { realtimeBroker } from '../realtime';
-import { canKetuaRtAccessRt, filterRecordsForViewer, isKetuaRtRole, isStaffRole, normalizeRtCode } from '../rbac';
-import { resolveRoleGroup, DigitalPaymentMethod, PaymentReceiptData } from '../../src/types';
+import { dbService, SafeUser } from '../db.js';
+import { realtimeBroker } from '../realtime.js';
+import { canKetuaRtAccessRt, filterRecordsForViewer, isKetuaRtRole, isStaffRole, normalizeRtCode } from '../rbac.js';
+import { resolveRoleGroup, DigitalPaymentMethod, PaymentReceiptData } from '../../src/types/index.js';
 import {
   createGatewayTransaction,
   GatewayApiError,
   GatewayConfigError,
   getGatewayStatus,
-} from '../services/paymentGateway';
-import { supabaseMirror } from '../services/supabaseMirror';
+} from '../services/paymentGateway.js';
+import { supabaseMirror } from '../services/supabaseMirror.js';
 
 export const webhooksRouter = Router();
 export const paymentsRouter = Router();
@@ -28,7 +28,13 @@ function requireAuth(req: Request, res: Response): SafeUser | null {
 
 function getBaseUrl(req: Request): string {
   const envUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-  if (envUrl) return envUrl;
+  if (/^https?:\/\/.+/i.test(envUrl) && !envUrl.includes('MY_APP_URL')) {
+    return envUrl;
+  }
+  const vercelUrl = (process.env.VERCEL_URL || '').trim().replace(/\/+$/, '');
+  if (vercelUrl && !req.get('host')) {
+    return `https://${vercelUrl}`;
+  }
   const proto = req.headers['x-forwarded-proto']
     ? String(req.headers['x-forwarded-proto']).split(',')[0].trim()
     : req.protocol || 'http';
@@ -121,49 +127,65 @@ webhooksRouter.post('/xendit', (_req: Request, res: Response) => {
 paymentsRouter.get('/gateway-status', (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
-  return res.json({
-    success: true,
-    data: getGatewayStatus(getBaseUrl(req)),
-  });
+  try {
+    return res.json({
+      success: true,
+      data: getGatewayStatus(getBaseUrl(req)),
+    });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, message: err?.message || 'Gagal memeriksa status gateway.' });
+  }
 });
 
 paymentsRouter.get('/methods', (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
-  return res.json({
-    success: true,
-    data: dbService.getPaymentMethods(),
-  });
+  try {
+    return res.json({
+      success: true,
+      data: dbService.getPaymentMethods(),
+    });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, message: err?.message || 'Gagal memuat metode pembayaran.' });
+  }
 });
 
 paymentsRouter.get('/transactions', (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
-  const allTx = dbService.getPaymentTransactions();
-  const visible = filterRecordsForViewer(currentUser, 'payment_transactions', allTx);
-  return res.json({
-    success: true,
-    data: visible,
-  });
+  try {
+    const allTx = dbService.getPaymentTransactions();
+    const visible = filterRecordsForViewer(currentUser, 'payment_transactions', allTx);
+    return res.json({
+      success: true,
+      data: visible,
+    });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, message: err?.message || 'Gagal memuat transaksi pembayaran.' });
+  }
 });
 
 paymentsRouter.get('/history', (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
-  const rawHistory = isStaffRole(currentUser.role)
-    ? dbService.getRiwayatPembayaran()
-    : dbService.getRiwayatPembayaran(currentUser.id);
-  const history = isStaffRole(currentUser.role)
-    ? filterRecordsForViewer(currentUser, 'riwayat_pembayaran', rawHistory)
-    : rawHistory;
-  return res.json({
-    success: true,
-    data: history,
-  });
+  try {
+    const rawHistory = isStaffRole(currentUser.role)
+      ? dbService.getRiwayatPembayaran()
+      : dbService.getRiwayatPembayaran(currentUser.id);
+    const history = isStaffRole(currentUser.role)
+      ? filterRecordsForViewer(currentUser, 'riwayat_pembayaran', rawHistory)
+      : rawHistory;
+    return res.json({
+      success: true,
+      data: history,
+    });
+  } catch (err: any) {
+    return res.status(500).json({ success: false, message: err?.message || 'Gagal memuat riwayat pembayaran.' });
+  }
 });
 
 // Pengurus RW / Admin: Create Targeted or Batch Digital Bills
-paymentsRouter.post('/bills/create-batch', (req: Request, res: Response) => {
+paymentsRouter.post('/bills/create-batch', async (req: Request, res: Response) => {
   const currentUser = requireAuth(req, res);
   if (!currentUser) return;
 
@@ -206,7 +228,8 @@ paymentsRouter.post('/bills/create-batch', (req: Request, res: Response) => {
       });
     }
 
-    const allUsers = dbService.getAllUsers();
+    const sbUsers = supabaseMirror.isEnabled() ? await supabaseMirror.getAllProfiles() : [];
+    const allUsers = sbUsers.length > 0 ? sbUsers : dbService.getAllUsers();
     const activeWargaUsers = allUsers.filter(
       (u) => resolveRoleGroup(u.role) === 'warga' && u.status !== 'inactive'
     );

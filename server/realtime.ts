@@ -1,11 +1,11 @@
 import http from 'http';
 import { Request, Response } from 'express';
 import { WebSocketServer, WebSocket } from 'ws';
-import { dbService, SafeUser } from './db';
-import { computePublicStats } from './stats';
-import { canAccessUserManagement, resolveRoleGroup } from '../src/types';
-import { canReadRecord, CITIZEN_SCOPED_TABLES, getRecordOwnerId, isAdminRole, isStaffRole, isKetuaRtRole, normalizeRtCode } from './rbac';
-import { supabaseMirror } from './services/supabaseMirror';
+import { dbService, SafeUser } from './db.js';
+import { computePublicStats } from './stats.js';
+import { canAccessUserManagement, resolveRoleGroup } from '../src/types/index.js';
+import { canReadRecord, CITIZEN_SCOPED_TABLES, getRecordOwnerId, isAdminRole, isStaffRole, isKetuaRtRole, normalizeRtCode } from './rbac.js';
+import { supabaseMirror } from './services/supabaseMirror.js';
 
 interface ClientMeta {
   transport: 'ws' | 'sse';

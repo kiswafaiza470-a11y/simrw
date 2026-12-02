@@ -21,7 +21,7 @@ import {
   ActivityLogRecord,
   SystemSettings,
   LaporanConfig,
-} from '../types';
+} from '../types/index.js';
 
 export const INITIAL_USERS: User[] = [
   {

@@ -3,8 +3,8 @@ import type {
   DigitalPaymentMethod,
   PaymentGatewayStatus,
   PembayaranIuranRecord,
-} from '../../src/types';
-import type { SafeUser } from '../db';
+} from '../../src/types/index.js';
+import type { SafeUser } from '../db.js';
 
 export class GatewayConfigError extends Error {
   code = 'GATEWAY_NOT_CONFIGURED';

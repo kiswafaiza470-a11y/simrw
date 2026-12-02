@@ -1,6 +1,13 @@
-import { createExpressApp } from '../server/app';
+import { createExpressApp } from '../server/app.js';
 
-const app = createExpressApp();
+let cachedApp: ReturnType<typeof createExpressApp> | null = null;
+
+function getApp() {
+  if (!cachedApp) {
+    cachedApp = createExpressApp();
+  }
+  return cachedApp;
+}
 
 export default function handler(req: any, res: any) {
   try {
@@ -18,9 +25,21 @@ export default function handler(req: any, res: any) {
       const qs = parsed.searchParams.toString();
       req.url = qs ? `/api${suffix}?${qs}` : `/api${suffix}`;
     }
-  } catch (err) {
-    console.warn('[Vercel API URL Normalize Warning]:', err);
-  }
 
-  return app(req, res);
+    const app = getApp();
+    return app(req, res);
+  } catch (err: any) {
+    console.error('[Vercel Serverless Fatal Error]:', err);
+    if (!res.headersSent) {
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(
+        JSON.stringify({
+          success: false,
+          code: 'SERVERLESS_INIT_FAILED',
+          message: err?.message || 'Gagal menginisialisasi server API serverless.',
+        })
+      );
+    }
+  }
 }

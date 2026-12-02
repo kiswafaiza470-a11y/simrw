@@ -4,7 +4,7 @@ import {
   isKetuaRtRole,
   isKetuaRwRole,
   normalizeRtCode,
-} from '../src/types';
+} from '../src/types/index.js';
 
 export { resolveRoleGroup, isKetuaRtRole, isKetuaRwRole, normalizeRtCode };
 export type { PrimaryUserRole };

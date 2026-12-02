@@ -1,8 +1,8 @@
 import { Router, Request, Response } from 'express';
-import { dbService, SafeUser } from '../db';
-import { realtimeBroker } from '../realtime';
-import { resolveRoleGroup } from '../../src/types';
-import { supabaseMirror } from '../services/supabaseMirror';
+import { dbService, SafeUser } from '../db.js';
+import { realtimeBroker } from '../realtime.js';
+import { resolveRoleGroup } from '../../src/types/index.js';
+import { supabaseMirror } from '../services/supabaseMirror.js';
 
 const usersRouter = Router();
 

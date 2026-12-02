@@ -1,9 +1,9 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import { dbService, SafeUser } from '../db';
-import { realtimeBroker, sanitizeUserForViewer } from '../realtime';
-import { isAdminRole, normalizeRtCode } from '../rbac';
-import { supabaseMirror } from '../services/supabaseMirror';
+import { dbService, SafeUser } from '../db.js';
+import { realtimeBroker, sanitizeUserForViewer } from '../realtime.js';
+import { isAdminRole, normalizeRtCode } from '../rbac.js';
+import { supabaseMirror } from '../services/supabaseMirror.js';
 
 const authRouter = Router();
 
