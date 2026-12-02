@@ -460,7 +460,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
           {/* Action Buttons: Theme Switcher, Login & Daftar or Dashboard + Mobile Hamburger */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <ThemeSwitcher showLabel align="right" />
+            <ThemeSwitcher align="right" />
 
             {isLoggedIn ? (
               <button
@@ -556,7 +556,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
             <div className="flex items-center justify-between gap-2 px-1">
               <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Tema Tampilan</span>
-              <ThemeSwitcher variant="segmented" showLabel />
+              <ThemeSwitcher variant="segmented" />
             </div>
 
             {!isLoggedIn ? (
@@ -642,7 +642,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
               peminjaman aset warga, dan komando broadcast darurat via WhatsApp.
             </p>
 
-            {/* Main Navigation CTAs: Mulai Sekarang, Login, Daftar with Bubble Interactive Effects */}
+            {/* Main Navigation CTA: Mulai Sekarang */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-2 sm:pt-3">
               <button
                 onClick={(e) => {
@@ -653,37 +653,11 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
                     onNavigateLogin();
                   }
                 }}
-                className="w-full sm:w-auto px-6 py-3 sm:px-7 sm:py-3.5 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5d] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#1D4ED8]/30 hover:scale-[1.02] cursor-pointer bubble-interactive-btn"
+                className="w-full sm:w-auto sm:min-w-[220px] px-8 py-3.5 sm:px-10 sm:py-4 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5d] text-white text-sm sm:text-base font-bold flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-[#1D4ED8]/30 hover:scale-[1.02] cursor-pointer bubble-interactive-btn"
               >
                 <span>{isLoggedIn ? 'Buka Dashboard' : 'Mulai Sekarang'}</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
-
-              {!isLoggedIn && (
-                <>
-                  <button
-                    onClick={(e) => {
-                      spawnBubbleRipple(e);
-                      onNavigateLogin();
-                    }}
-                    className="w-full sm:w-auto px-5 py-3 sm:py-3.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 border border-[#DBEAFE] dark:border-slate-700 text-slate-800 dark:text-slate-100 text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-xs hover:border-[#3B82F6] cursor-pointer bubble-interactive-btn"
-                  >
-                    <LogIn className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
-                    <span>Masuk ke Akun</span>
-                  </button>
-
-                  <button
-                    onClick={(e) => {
-                      spawnBubbleRipple(e);
-                      onNavigateRegister();
-                    }}
-                    className="w-full sm:w-auto px-5 py-3 sm:py-3.5 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-sky-300 text-sm font-bold flex items-center justify-center gap-2 transition-all border border-[#3B82F6]/40 dark:border-slate-600 cursor-pointer shadow-xs bubble-interactive-btn"
-                  >
-                    <UserPlus className="w-4 h-4" />
-                    <span>Daftar Akun Baru</span>
-                  </button>
-                </>
-              )}
             </div>
 
             {/* Key Trust & Technology Badges */}
