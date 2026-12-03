@@ -302,7 +302,7 @@ export const apiService = {
     currentPassword?: string;
     oldPassword?: string;
     newPassword: string;
-  }): Promise<{ success: boolean; message?: string }> {
+  }): Promise<{ success: boolean; message?: string; user?: any }> {
     try {
       const res = await fetch(`${API_BASE}/auth/change-password`, {
         method: 'PUT',

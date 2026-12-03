@@ -32,6 +32,8 @@ import {
 
 export const JumantikView: React.FC = () => {
   const {
+    currentUser,
+    isKetuaRT,
     jumantikList,
     addJumantik,
     updateJumantik,
@@ -41,6 +43,11 @@ export const JumantikView: React.FC = () => {
     sendWhatsAppMessage,
     broadcastWhatsApp,
   } = useRW();
+
+  const lockedRt =
+    isKetuaRT && currentUser?.rtNumber && currentUser.rtNumber !== 'Semua RT'
+      ? currentUser.rtNumber
+      : null;
 
   const [filterRT, setFilterRT] = useState('Semua');
   const [filterStatus, setFilterStatus] = useState('Semua');
@@ -69,8 +76,10 @@ export const JumantikView: React.FC = () => {
     type: 'single',
   });
 
-  // List of RT 01 to RT 17
-  const allRTs = Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
+  // List of RT 01 to RT 17 (scoped for Ketua RT)
+  const allRTs = lockedRt
+    ? [lockedRt]
+    : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -98,10 +107,12 @@ export const JumantikView: React.FC = () => {
   const abjTotal = totalDiperiksa > 0 ? Number(((rumahBebas / totalDiperiksa) * 100).toFixed(1)) : 100;
   const isAbjSafe = abjTotal >= 95;
 
-  const rtFilterOptions: DropdownOption[] = [
-    { value: 'Semua', label: 'Semua Wilayah RT (01–17)' },
-    ...allRTs.map((rt) => ({ value: rt, label: rt })),
-  ];
+  const rtFilterOptions: DropdownOption[] = lockedRt
+    ? [{ value: 'Semua', label: lockedRt }]
+    : [
+        { value: 'Semua', label: 'Semua Wilayah RT (01–17)' },
+        ...allRTs.map((rt) => ({ value: rt, label: rt })),
+      ];
 
   const statusFilterOptions: DropdownOption[] = [
     { value: 'Semua', label: 'Semua Status Hasil' },
@@ -197,7 +208,7 @@ export const JumantikView: React.FC = () => {
     setEditingId(null);
     setFormData({
       tanggal: new Date().toISOString().split('T')[0],
-      rt: 'RT 03',
+      rt: lockedRt || 'RT 03',
       petugasJumantik: 'Kader Jumantik RW 08',
       kepalaKeluarga: '',
       alamat: '',
@@ -681,8 +692,9 @@ export const JumantikView: React.FC = () => {
                   <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Wilayah RT</label>
                   <select
                     value={formData.rt}
+                    disabled={Boolean(lockedRt)}
                     onChange={(e) => setFormData({ ...formData, rt: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>{rt}</option>

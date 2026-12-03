@@ -37,6 +37,7 @@ import { SearchEmptyState } from '../components/SearchEmptyState';
 export const AsetView: React.FC = () => {
   const {
     currentUser,
+    isKetuaRT,
     asetList,
     peminjamanList,
     addAset,
@@ -103,8 +104,15 @@ export const AsetView: React.FC = () => {
   const [isEditPinjamModalOpen, setIsEditPinjamModalOpen] = useState(false);
   const [editingPinjam, setEditingPinjam] = useState<PeminjamanAset | null>(null);
 
-  // RT 01 s/d RT 17
-  const allRTs = Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
+  const lockedRt =
+    isKetuaRT && currentUser?.rtNumber && currentUser.rtNumber !== 'Semua RT'
+      ? currentUser.rtNumber
+      : null;
+
+  // RT 01 s/d RT 17 (scoped for Ketua RT)
+  const allRTs = lockedRt
+    ? [lockedRt]
+    : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
 
   // Form State Aset Baru / Edit
   const [asetForm, setAsetForm] = useState<Omit<AsetRW, 'id' | 'kodeAset'>>({
@@ -1242,8 +1250,9 @@ export const AsetView: React.FC = () => {
                   <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Wilayah RT</label>
                   <select
                     value={pinjamForm.rtPeminjam}
+                    disabled={Boolean(lockedRt)}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, rtPeminjam: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8] font-semibold"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8] font-semibold disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>{rt}</option>

@@ -27,6 +27,7 @@ import { NotificationsView } from './views/NotificationsView';
 import { LoginView } from './views/LoginView';
 import { LandingPageView } from './views/LandingPageView';
 import { ToastNotice } from './components/ToastNotice';
+import { FirstLoginPasswordModal } from './components/FirstLoginPasswordModal';
 import { exportToExcel } from './utils/exportUtils';
 import { canAccessTab, getRoleGroupLabel, resolveLandingModuleTab } from './types';
 import { WifiOff, RefreshCw, ShieldAlert, AlertTriangle } from 'lucide-react';
@@ -69,6 +70,7 @@ const MainLayout: React.FC<{ onBackToLanding?: () => void }> = ({ onBackToLandin
   const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState<boolean>(false);
   const [waModalPhone, setWaModalPhone] = useState<string>('');
   const [waModalMessage, setWaModalMessage] = useState<string>('');
+  const [dismissedFirstLoginForId, setDismissedFirstLoginForId] = useState<string | null>(null);
 
   const prevIdentityRef = useRef<string>(`${currentUser?.id || ''}:${roleGroup}`);
 
@@ -323,6 +325,12 @@ const MainLayout: React.FC<{ onBackToLanding?: () => void }> = ({ onBackToLandin
         onClose={() => setIsWhatsAppModalOpen(false)}
         initialPhone={waModalPhone}
         initialMessage={waModalMessage}
+      />
+
+      {/* First Login Password Change Modal */}
+      <FirstLoginPasswordModal
+        isOpen={Boolean(currentUser?.mustChangePassword) && dismissedFirstLoginForId !== currentUser?.id}
+        onDismiss={() => setDismissedFirstLoginForId(currentUser?.id || null)}
       />
     </div>
   );

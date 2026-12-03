@@ -78,6 +78,12 @@ export function getRecordRt(record: any): string | null {
   return normalizeRtCode(raw);
 }
 
+export function isRwWideRtTag(rawRt?: string | null): boolean {
+  if (!rawRt) return true;
+  const upper = normalizeRtCode(rawRt);
+  return !upper || upper === 'SEMUA RT' || upper === 'SELURUH RT' || upper === 'SEMUA' || upper === 'RW 08';
+}
+
 export function canKetuaRtAccessRt(
   user: { id: string; role?: string | null; rtNumber?: string | null } | null | undefined,
   targetRt?: string | null
@@ -111,17 +117,32 @@ export function canReadRecord(
   }
 
   if (group === 'pengurus_rw') {
-    if (isKetuaRtRole(user.role) && RT_SCOPED_TABLES.has(tableName)) {
-      const ownerId = getRecordOwnerId(record);
-      if (ownerId && ownerId === user.id) return true;
-      const recRt = getRecordRt(record);
-      return canKetuaRtAccessRt(user, recRt);
+    if (isKetuaRtRole(user.role)) {
+      if (RT_SCOPED_TABLES.has(tableName)) {
+        const ownerId = getRecordOwnerId(record);
+        if (ownerId && ownerId === user.id) return true;
+        const recRt = getRecordRt(record);
+        return canKetuaRtAccessRt(user, recRt);
+      }
+      if (tableName === 'pengumuman' || tableName === 'kegiatan') {
+        const ownerId = getRecordOwnerId(record);
+        if (ownerId && ownerId === user.id) return true;
+        const recRt = getRecordRt(record);
+        if (isRwWideRtTag(recRt)) return true;
+        return canKetuaRtAccessRt(user, recRt);
+      }
     }
     return true;
   }
 
   // Warga permissions
-  if (tableName === 'pengumuman' || tableName === 'kegiatan' || tableName === 'aset') {
+  if (tableName === 'pengumuman' || tableName === 'kegiatan') {
+    const recRt = getRecordRt(record);
+    if (isRwWideRtTag(recRt)) return true;
+    return normalizeRtCode(user.rtNumber) === recRt;
+  }
+
+  if (tableName === 'aset') {
     return true;
   }
 
@@ -154,14 +175,18 @@ export function filterRecordsForViewer(
   }
 
   if (group === 'pengurus_rw') {
-    if (isKetuaRtRole(user.role) && RT_SCOPED_TABLES.has(tableName)) {
+    if (isKetuaRtRole(user.role) && (RT_SCOPED_TABLES.has(tableName) || tableName === 'pengumuman' || tableName === 'kegiatan')) {
       return records.filter((rec) => canReadRecord(user, tableName, rec));
     }
     return records;
   }
 
   // Warga
-  if (tableName === 'pengumuman' || tableName === 'kegiatan' || tableName === 'aset') {
+  if (tableName === 'pengumuman' || tableName === 'kegiatan') {
+    return records.filter((rec) => canReadRecord(user, tableName, rec));
+  }
+
+  if (tableName === 'aset') {
     return records;
   }
 

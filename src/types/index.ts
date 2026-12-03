@@ -206,6 +206,7 @@ export interface User {
   rtNumber: string;
   avatarUrl?: string;
   status?: 'active' | 'inactive';
+  mustChangePassword?: boolean;
   createdAt?: string;
 }
 

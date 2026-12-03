@@ -1,4 +1,5 @@
-import { dbService } from './db.js';
+import { dbService, SafeUser } from './db.js';
+import { filterRecordsForViewer, isKetuaRtRole, normalizeRtCode } from './rbac.js';
 
 export interface PublicStats {
   totalRTCount: number;
@@ -88,14 +89,25 @@ export function computePublicStats(): PublicStats {
   };
 }
 
-export function computeDashboardAnalytics() {
-  const allRTs = Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
-  const jumantik = dbService.getAll('jumantik');
-  const dasawisma = dbService.getAll('dasawisma');
+export function computeDashboardAnalytics(viewer?: SafeUser) {
+  const isKetuaRT = Boolean(viewer && isKetuaRtRole(viewer.role));
+  const viewerRt = viewer?.rtNumber ? normalizeRtCode(viewer.rtNumber) : '';
+  const scopeRt = isKetuaRT && viewerRt && viewerRt !== 'SEMUA RT' ? viewerRt : null;
+
+  const allRTs = scopeRt
+    ? [scopeRt]
+    : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
+
+  const jumantikRaw = dbService.getAll('jumantik');
+  const dasawismaRaw = dbService.getAll('dasawisma');
   const keamanan = dbService.getAll('keamanan');
   const kebersihan = dbService.getAll('kebersihan');
   const aset = dbService.getAll('aset');
-  const pengurus = dbService.getAll('pengurus');
+  const pengurusRaw = dbService.getAll('pengurus');
+
+  const jumantik = viewer ? filterRecordsForViewer(viewer, 'jumantik', jumantikRaw) : jumantikRaw;
+  const dasawisma = viewer ? filterRecordsForViewer(viewer, 'dasawisma', dasawismaRaw) : dasawismaRaw;
+  const pengurus = scopeRt ? pengurusRaw.filter((p: any) => normalizeRtCode(p?.rt) === scopeRt) : pengurusRaw;
 
   const rtBreakdown = allRTs.map((rt) => {
     const jList = jumantik.filter((j: any) => j.rt === rt);
@@ -164,11 +176,21 @@ export function computeDashboardAnalytics() {
   ).length;
   const securityReadiness = keamanan.length > 0 ? Math.round((securityActiveCount / keamanan.length) * 100) : 100;
 
-  const users = dbService.getAllUsers();
-  const suratList = dbService.getAll('pengajuan_surat');
-  const pengaduanList = dbService.getAll('pengaduan');
-  const iuranList = dbService.getAll('pembayaran_iuran');
-  const kegiatanList = dbService.getAll('kegiatan');
+  const allUsers = dbService.getAllUsers();
+  const users = scopeRt ? allUsers.filter((u) => normalizeRtCode(u.rtNumber) === scopeRt) : allUsers;
+
+  const suratList = viewer
+    ? filterRecordsForViewer(viewer, 'pengajuan_surat', dbService.getAll('pengajuan_surat'))
+    : dbService.getAll('pengajuan_surat');
+  const pengaduanList = viewer
+    ? filterRecordsForViewer(viewer, 'pengaduan', dbService.getAll('pengaduan'))
+    : dbService.getAll('pengaduan');
+  const iuranList = viewer
+    ? filterRecordsForViewer(viewer, 'pembayaran_iuran', dbService.getAll('pembayaran_iuran'))
+    : dbService.getAll('pembayaran_iuran');
+  const kegiatanList = viewer
+    ? filterRecordsForViewer(viewer, 'kegiatan', dbService.getAll('kegiatan'))
+    : dbService.getAll('kegiatan');
 
   const usersByRole = users.reduce(
     (acc, u) => {

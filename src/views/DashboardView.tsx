@@ -58,6 +58,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const {
     currentUser,
     isAdmin,
+    isKetuaRT,
     isWarga,
     allUsers,
     loadUsers,
@@ -115,8 +116,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  // 17 Total RTs in RW 08
-  const allRTs = Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
+  // Total RTs in RW 08 (scoped to assigned RT for Ketua RT)
+  const scopedKetuaRt =
+    isKetuaRT && currentUser?.rtNumber && currentUser.rtNumber !== 'Semua RT'
+      ? currentUser.rtNumber
+      : null;
+  const allRTs = scopedKetuaRt
+    ? [scopedKetuaRt]
+    : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
 
   // Calculate Aggregates
   const totalKK = dasawismaList.reduce((acc, curr) => acc + (curr.jumlahKK || 0), 0);

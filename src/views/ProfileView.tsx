@@ -15,12 +15,14 @@ import {
   Lock,
   Eye,
   EyeOff,
-  Sparkles,
+  Check,
 } from 'lucide-react';
 import { useRW } from '../context/RWContext';
 import { AvatarBadge } from '../components/AvatarBadge';
 import { ModernSelectDropdown } from '../components/FilterControls';
+import { AvatarPickerModal } from '../components/AvatarPickerModal';
 import { ProfilePhotoCropModal } from '../components/ProfilePhotoCropModal';
+import { PRESET_AVATARS } from '../constants/avatars';
 import { spawnBubbleRipple } from '../utils/bubbleEffect';
 
 interface ProfileViewProps {
@@ -28,13 +30,14 @@ interface ProfileViewProps {
 }
 
 export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) => {
-  const { currentUser, updateUserProfile, changeUserPassword, showToast } = useRW();
+  const { currentUser, isKetuaRT, updateUserProfile, changeUserPassword, showToast } = useRW();
 
   // Profile Form State
   const [name, setName] = useState(currentUser?.name || '');
   const [phone, setPhone] = useState(currentUser?.phone || '');
   const [rtNumber, setRtNumber] = useState(currentUser?.rtNumber || 'RT 01');
   const [avatarUrl, setAvatarUrl] = useState(currentUser?.avatarUrl || '');
+  const [isAvatarPickerOpen, setIsAvatarPickerOpen] = useState(false);
   const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
   const [isSavingProfile, setIsSavingProfile] = useState(false);
 
@@ -56,27 +59,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
   const [showConfirmPass, setShowConfirmPass] = useState(false);
   const [isChangingPass, setIsChangingPass] = useState(false);
 
-  // Preset local SVG avatar choices (zero external network dependency)
-  const makeLocalSvgAvatar = (initials: string, bg1: string, bg2: string) =>
-    `data:image/svg+xml;utf8,${encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="96" height="96" rx="48" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="700">${initials}</text></svg>`
-    )}`;
-
-  const presetAvatars = [
-    makeLocalSvgAvatar('RW', '#1D4ED8', '#1E3A8A'),
-    makeLocalSvgAvatar('08', '#2563EB', '#0284C7'),
-    makeLocalSvgAvatar('SK', '#0284C7', '#0369A1'),
-    makeLocalSvgAvatar('WG', '#059669', '#047857'),
-    makeLocalSvgAvatar('PR', '#4F46E5', '#3730A3'),
-    makeLocalSvgAvatar('AD', '#3B82F6', '#1D4ED8'),
-  ];
-
-  // Handle local image file selection -> open interactive crop/zoom/pan modal (no file size limit)
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-
+  // Validate and open interactive crop/zoom/pan modal (no file size limit)
+  const handleSelectFileForCrop = (file: File) => {
     const isImageFile =
       file.type.startsWith('image/') ||
       /\.(jpe?g|png|webp|gif|bmp|avif|svg|ico)$/i.test(file.name);
@@ -86,6 +70,20 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
     }
 
     setPendingCropFile(file);
+  };
+
+  // Persist selected avatar immediately from AvatarPickerModal ("Gunakan Foto Ini")
+  const handleApplyAvatarFromModal = async (nextAvatarUrl: string) => {
+    const res = await updateUserProfile({
+      name: name.trim() || currentUser?.name || 'Pengguna',
+      phone: phone.trim(),
+      rtNumber,
+      avatarUrl: nextAvatarUrl,
+    });
+    if (res.success) {
+      setAvatarUrl(nextAvatarUrl);
+      setIsAvatarPickerOpen(false);
+    }
   };
 
   // Apply and persist cropped + auto-compressed photo directly to backend/Supabase
@@ -99,6 +97,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
     if (res.success) {
       setAvatarUrl(croppedDataUrl);
       setPendingCropFile(null);
+      setIsAvatarPickerOpen(false);
     }
   };
 
@@ -198,27 +197,22 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
           <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm text-center space-y-4 backdrop-blur-md">
             <div className="relative inline-block mx-auto">
               <AvatarBadge
-                src={avatarUrl || currentUser?.avatarUrl}
+                src={avatarUrl}
                 name={name || currentUser?.name || 'Pengguna'}
                 sizeClass="w-24 h-24"
                 textClass="text-2xl"
                 roundedClass="rounded-full"
                 ringClass="ring-4 ring-[#DBEAFE] dark:ring-slate-700 shadow-md mx-auto"
               />
-              <label
-                htmlFor="avatar-upload"
+              <button
+                type="button"
+                onClick={() => setIsAvatarPickerOpen(true)}
                 className="absolute bottom-0 right-0 p-2 rounded-full bg-[#1D4ED8] hover:bg-[#275380] text-white shadow-md cursor-pointer transition-transform hover:scale-110"
-                title="Ganti Foto Profil"
+                title="Pilih Foto Profil"
+                aria-label="Pilih Foto Profil"
               >
                 <Camera className="w-4 h-4" />
-                <input
-                  id="avatar-upload"
-                  type="file"
-                  accept="image/*"
-                  onChange={handleFileUpload}
-                  className="hidden"
-                />
-              </label>
+              </button>
             </div>
 
             <div>
@@ -265,29 +259,54 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
               </div>
             </div>
 
-            {/* Preset Avatars Choice */}
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-left">
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">
-                Pilih Karakter Avatar:
-              </label>
-              <div className="flex items-center justify-center gap-2 flex-wrap">
-                {presetAvatars.map((url, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      setAvatarUrl(url);
-                      showToast('Avatar dipilih. Klik Simpan Perubahan.', 'info');
-                    }}
-                    className={`w-9 h-9 rounded-full overflow-hidden p-0.5 border-2 transition-all cursor-pointer ${
-                      avatarUrl === url
-                        ? 'border-[#1D4ED8] scale-110 shadow-xs'
-                        : 'border-slate-200 dark:border-slate-700 hover:border-[#3B82F6]'
-                    }`}
-                  >
-                    <img src={url} alt={`Preset ${idx}`} className="w-full h-full rounded-full" />
-                  </button>
-                ))}
+            {/* Preset Avatars Choice & Picker Modal Trigger */}
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-left space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  Pilih Karakter Avatar:
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setIsAvatarPickerOpen(true)}
+                  className="text-[11px] font-bold text-[#1D4ED8] dark:text-cyan-400 hover:underline cursor-pointer"
+                >
+                  Pilih Foto Profil
+                </button>
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {PRESET_AVATARS.map((avatar) => {
+                  const isSelected = avatarUrl === avatar.url;
+                  return (
+                    <button
+                      key={avatar.id}
+                      type="button"
+                      onClick={() => {
+                        setAvatarUrl(avatar.url);
+                        showToast('Avatar dipilih. Klik Simpan Perubahan.', 'info');
+                      }}
+                      title={avatar.label}
+                      aria-label={avatar.label}
+                      aria-pressed={isSelected}
+                      className={`relative aspect-square rounded-2xl overflow-hidden bg-white border-2 transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-[#1D4ED8] ring-2 ring-[#DBEAFE] dark:ring-[#1D4ED8]/30 shadow-xs'
+                          : 'border-slate-200 dark:border-slate-700 hover:border-[#3B82F6]'
+                      }`}
+                    >
+                      <img
+                        src={avatar.url}
+                        alt={avatar.label}
+                        draggable={false}
+                        className="w-full h-full object-contain bg-white p-0.5"
+                      />
+                      {isSelected && (
+                        <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center shadow-xs ring-1 ring-white">
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -374,19 +393,33 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
                   <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     Domisili Wilayah RT
                   </label>
-                  <ModernSelectDropdown
-                    value={rtNumber}
-                    onChange={setRtNumber}
-                    icon={<Home className="w-3.5 h-3.5" />}
-                    ariaLabel="Domisili Wilayah RT"
-                    options={[
-                      ...Array.from({ length: 17 }, (_, i) => {
-                        const rt = `RT ${String(i + 1).padStart(2, '0')}`;
-                        return { value: rt, label: rt };
-                      }),
-                      { value: 'Semua RT', label: 'Semua RT' },
-                    ]}
-                  />
+                  {isKetuaRT ? (
+                    <>
+                      <input
+                        type="text"
+                        disabled
+                        value={rtNumber}
+                        className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 cursor-not-allowed font-semibold"
+                      />
+                      <span className="text-[10px] text-slate-400 mt-0.5 block">
+                        Wilayah tugas Ketua RT ditetapkan oleh Administrator RW.
+                      </span>
+                    </>
+                  ) : (
+                    <ModernSelectDropdown
+                      value={rtNumber}
+                      onChange={setRtNumber}
+                      icon={<Home className="w-3.5 h-3.5" />}
+                      ariaLabel="Domisili Wilayah RT"
+                      options={[
+                        ...Array.from({ length: 17 }, (_, i) => {
+                          const rt = `RT ${String(i + 1).padStart(2, '0')}`;
+                          return { value: rt, label: rt };
+                        }),
+                        { value: 'Semua RT', label: 'Semua RT' },
+                      ]}
+                    />
+                  )}
                 </div>
               </div>
 
@@ -516,6 +549,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ mode = 'profile' }) =>
           </div>
         </div>
       </div>
+
+      <AvatarPickerModal
+        isOpen={isAvatarPickerOpen}
+        currentAvatarUrl={avatarUrl}
+        userName={name || currentUser?.name || 'Pengguna'}
+        onClose={() => setIsAvatarPickerOpen(false)}
+        onSelectFileForCrop={handleSelectFileForCrop}
+        onApplyAvatar={handleApplyAvatarFromModal}
+      />
 
       {pendingCropFile && (
         <ProfilePhotoCropModal

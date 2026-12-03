@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import { dbService, SafeUser } from '../db.js';
 import { realtimeBroker, sanitizeUserForViewer } from '../realtime.js';
-import { isAdminRole, normalizeRtCode } from '../rbac.js';
+import { isAdminRole, isKetuaRtRole, normalizeRtCode } from '../rbac.js';
 import { supabaseMirror } from '../services/supabaseMirror.js';
 
 const authRouter = Router();
@@ -385,6 +385,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
         rtNumber: safeUser.rt_number,
         avatarUrl: safeUser.avatar_url,
         status: safeUser.status || 'active',
+        mustChangePassword: Boolean(safeUser.must_change_password),
         createdAt: safeUser.created_at,
       },
     });
@@ -454,6 +455,7 @@ authRouter.post('/quick-switch', async (req: Request, res: Response) => {
         rtNumber: userRow.rt_number,
         avatarUrl: userRow.avatar_url,
         status: userRow.status || 'active',
+        mustChangePassword: Boolean(userRow.must_change_password),
         createdAt: userRow.created_at,
       },
     });
@@ -476,7 +478,13 @@ authRouter.put('/profile', async (req: Request, res: Response) => {
       return res.status(400).json({ success: false, message: 'Nama lengkap minimal 2 karakter.' });
     }
 
-    const nextRt = rtNumber !== undefined ? normalizeRtCode(String(rtNumber)) : currentUser.rtNumber;
+    const requestedRt = rtNumber !== undefined ? normalizeRtCode(String(rtNumber)) : currentUser.rtNumber;
+    const nextRt =
+      isKetuaRtRole(currentUser.role) &&
+      currentUser.rtNumber &&
+      normalizeRtCode(currentUser.rtNumber) !== 'SEMUA RT'
+        ? currentUser.rtNumber
+        : requestedRt;
     const nextPhone = phone !== undefined ? String(phone).trim() : currentUser.phone;
     const nextAvatar = avatarUrl !== undefined ? avatarUrl : currentUser.avatarUrl;
 
@@ -487,6 +495,7 @@ authRouter.put('/profile', async (req: Request, res: Response) => {
         phone: nextPhone,
         rtNumber: nextRt,
         avatarUrl: nextAvatar,
+        mustChangePassword: currentUser.mustChangePassword,
         updatedAt: new Date().toISOString(),
       };
       const sbSync = await supabaseMirror.syncProfile(updatedUser);
@@ -559,6 +568,13 @@ authRouter.put('/change-password', async (req: Request, res: Response) => {
       });
     }
 
+    if (String(newPassword) === String(currentPassword)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Kata sandi baru tidak boleh sama dengan kata sandi saat ini.',
+      });
+    }
+
     if (supabaseMirror.isEnabled()) {
       const verifyCurrent = await supabaseMirror.signInWithPassword(currentUser.email, String(currentPassword));
       if (!verifyCurrent.ok) {
@@ -570,7 +586,10 @@ authRouter.put('/change-password', async (req: Request, res: Response) => {
         });
       }
 
-      const sbPwd = await supabaseMirror.updateAuthUser(currentUser.id, { password: String(newPassword) });
+      const sbPwd = await supabaseMirror.updateAuthUser(currentUser.id, {
+        password: String(newPassword),
+        mustChangePassword: false,
+      });
       if (!sbPwd.ok) {
         return res.status(502).json({
           success: false,
@@ -581,13 +600,15 @@ authRouter.put('/change-password', async (req: Request, res: Response) => {
       if (dbService.isPersistentLocalSqlite()) {
         try {
           const newHash = bcrypt.hashSync(String(newPassword), 8);
-          dbService.updateUserPassword(currentUser.id, newHash);
+          dbService.updateUserPassword(currentUser.id, newHash, false);
         } catch {}
       }
 
+      const updatedUser: SafeUser = { ...currentUser, mustChangePassword: false };
       return res.json({
         success: true,
         message: 'Kata sandi Anda berhasil diperbarui! Silakan gunakan kata sandi baru untuk login berikutnya.',
+        user: updatedUser,
       });
     }
 
@@ -605,11 +626,13 @@ authRouter.put('/change-password', async (req: Request, res: Response) => {
     }
 
     const newHash = bcrypt.hashSync(String(newPassword), 8);
-    dbService.updateUserPassword(currentUser.id, newHash);
+    dbService.updateUserPassword(currentUser.id, newHash, false);
 
+    const updatedUser: SafeUser = { ...currentUser, mustChangePassword: false };
     return res.json({
       success: true,
       message: 'Kata sandi Anda berhasil diperbarui! Silakan gunakan kata sandi baru untuk login berikutnya.',
+      user: updatedUser,
     });
   } catch (error: any) {
     console.error('[Auth Change Password Error]:', error);

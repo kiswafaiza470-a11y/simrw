@@ -43,7 +43,7 @@ export const AvatarBadge: React.FC<AvatarBadgeProps> = ({
         src={trimmedSrc}
         alt={name}
         onError={() => setImgFailed(true)}
-        className={`${sizeClass} ${roundedClass} ${ringClass} object-cover shrink-0 bg-[#EFF6FF] dark:bg-slate-800 ${className}`}
+        className={`${sizeClass} ${roundedClass} ${ringClass} object-cover object-top shrink-0 bg-white dark:bg-slate-800 ${className}`}
       />
     );
   }

@@ -387,10 +387,18 @@ export const supabaseMirror = {
     }
   },
 
+  attachAuthMetadataToProfile(profile: SafeUser, authUser?: any): SafeUser {
+    const mustChangePassword = Boolean(authUser?.user_metadata?.must_change_password);
+    return {
+      ...profile,
+      mustChangePassword,
+    };
+  },
+
   async ensureProfileForAuthUser(authUser: any): Promise<SafeUser | null> {
     if (!authUser?.id) return null;
     const existing = await this.getProfileById(authUser.id);
-    if (existing) return existing;
+    if (existing) return this.attachAuthMetadataToProfile(existing, authUser);
 
     const meta = authUser.user_metadata || {};
     const appMeta = authUser.app_metadata || {};
@@ -421,9 +429,10 @@ export const supabaseMirror = {
     );
 
     if (upRes.mirrored && upRes.data) {
-      return formatProfileRow(upRes.data);
+      return this.attachAuthMetadataToProfile(formatProfileRow(upRes.data), authUser);
     }
-    return this.getProfileById(authUser.id);
+    const fetched = await this.getProfileById(authUser.id);
+    return fetched ? this.attachAuthMetadataToProfile(fetched, authUser) : null;
   },
 
   /**
@@ -440,6 +449,7 @@ export const supabaseMirror = {
     rtNumber: string;
     status?: 'active' | 'inactive';
     avatarUrl?: string;
+    mustChangePassword?: boolean;
   }): Promise<SupabaseAuthCreateResult> {
     const cfg = getSupabaseServerConfig();
     if (!cfg.enabled) {
@@ -475,6 +485,7 @@ export const supabaseMirror = {
             phone: params.phone || '',
             rt_number: params.rtNumber || 'RT 01',
             rt: params.rtNumber || 'RT 01',
+            must_change_password: Boolean(params.mustChangePassword),
           },
           app_metadata: {
             role: params.role,
@@ -548,7 +559,7 @@ export const supabaseMirror = {
         enabled: true,
         ok: true,
         authUserId: createdAuthId,
-        profile: verifiedProfile,
+        profile: this.attachAuthMetadataToProfile(verifiedProfile, authBody?.user || authBody),
       };
     } catch (err: any) {
       if (createdAuthId) {
@@ -598,7 +609,7 @@ export const supabaseMirror = {
 
   async updateAuthUser(
     userId: string,
-    patch: { email?: string; password?: string; role?: string; name?: string }
+    patch: { email?: string; password?: string; role?: string; name?: string; mustChangePassword?: boolean }
   ): Promise<{ ok: boolean; error?: string }> {
     const cfg = getSupabaseServerConfig();
     if (!cfg.enabled || !isUuid(userId)) return { ok: true };
@@ -608,7 +619,30 @@ export const supabaseMirror = {
       if (patch.email) body.email = patch.email.toLowerCase();
       if (patch.password) body.password = patch.password;
       if (patch.role) body.app_metadata = { role: patch.role };
-      if (patch.name) body.user_metadata = { name: patch.name, nama_lengkap: patch.name };
+
+      if (patch.name !== undefined || patch.mustChangePassword !== undefined) {
+        let existingMeta: Record<string, any> = {};
+        try {
+          const getRes = await fetch(`${cfg.url}/auth/v1/admin/users/${encodeURIComponent(userId)}`, {
+            method: 'GET',
+            headers: getServiceHeaders(),
+          });
+          if (getRes.ok) {
+            const curUser: any = await getRes.json().catch(() => null);
+            if (curUser?.user_metadata && typeof curUser.user_metadata === 'object') {
+              existingMeta = curUser.user_metadata;
+            }
+          }
+        } catch {}
+
+        body.user_metadata = {
+          ...existingMeta,
+          ...(patch.name !== undefined ? { name: patch.name, nama_lengkap: patch.name } : {}),
+          ...(patch.mustChangePassword !== undefined
+            ? { must_change_password: patch.mustChangePassword }
+            : {}),
+        };
+      }
 
       if (Object.keys(body).length === 0) return { ok: true };
 

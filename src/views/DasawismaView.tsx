@@ -31,6 +31,8 @@ import {
 
 export const DasawismaView: React.FC = () => {
   const {
+    currentUser,
+    isKetuaRT,
     dasawismaList,
     addDasawisma,
     updateDasawisma,
@@ -40,6 +42,11 @@ export const DasawismaView: React.FC = () => {
     sendWhatsAppMessage,
     broadcastWhatsApp,
   } = useRW();
+
+  const lockedRt =
+    isKetuaRT && currentUser?.rtNumber && currentUser.rtNumber !== 'Semua RT'
+      ? currentUser.rtNumber
+      : null;
 
   const [filterRT, setFilterRT] = useState('Semua');
   const [sortBy, setSortBy] = useState<'rt_asc' | 'jiwa_desc' | 'stunting_desc'>('rt_asc');
@@ -67,8 +74,10 @@ export const DasawismaView: React.FC = () => {
     type: 'single',
   });
 
-  // List of RT 01 to RT 17
-  const allRTs = Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
+  // List of RT 01 to RT 17 (scoped for Ketua RT)
+  const allRTs = lockedRt
+    ? [lockedRt]
+    : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -105,10 +114,12 @@ export const DasawismaView: React.FC = () => {
   const totalLansia = dasawismaList.reduce((acc, c) => acc + c.jumlahLansia, 0);
   const totalBumil = dasawismaList.reduce((acc, c) => acc + c.jumlahIbuHamil, 0);
 
-  const rtFilterOptions: DropdownOption[] = [
-    { value: 'Semua', label: 'Semua Wilayah RT (01–17)' },
-    ...allRTs.map((rt) => ({ value: rt, label: rt })),
-  ];
+  const rtFilterOptions: DropdownOption[] = lockedRt
+    ? [{ value: 'Semua', label: lockedRt }]
+    : [
+        { value: 'Semua', label: 'Semua Wilayah RT (01–17)' },
+        ...allRTs.map((rt) => ({ value: rt, label: rt })),
+      ];
 
   const sortOptions: DropdownOption[] = [
     { value: 'rt_asc', label: 'Wilayah RT (01–17)' },
@@ -176,7 +187,7 @@ export const DasawismaView: React.FC = () => {
     setEditingId(null);
     setFormData({
       namaKelompok: '',
-      rt: 'RT 01',
+      rt: lockedRt || 'RT 01',
       ketuaDasawisma: '',
       noHpKetua: '',
       jumlahKK: 20,
@@ -625,8 +636,9 @@ export const DasawismaView: React.FC = () => {
                   </label>
                   <select
                     value={formData.rt}
+                    disabled={Boolean(lockedRt)}
                     onChange={(e) => setFormData({ ...formData, rt: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-purple-600 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>

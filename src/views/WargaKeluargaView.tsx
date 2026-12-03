@@ -36,6 +36,7 @@ export const WargaKeluargaView: React.FC<WargaKeluargaViewProps> = ({ mode }) =>
     currentUser,
     isAdmin,
     isPengurusRW,
+    isKetuaRT,
     isWarga,
     wargaList,
     keluargaList,
@@ -49,6 +50,10 @@ export const WargaKeluargaView: React.FC<WargaKeluargaViewProps> = ({ mode }) =>
   } = useRW();
 
   const isStaff = isAdmin || isPengurusRW;
+  const lockedRt =
+    isKetuaRT && currentUser?.rtNumber && currentUser.rtNumber !== 'Semua RT'
+      ? currentUser.rtNumber
+      : null;
 
   const [search, setSearch] = useState('');
   const [rtFilter, setRtFilter] = useState('all');
@@ -56,13 +61,15 @@ export const WargaKeluargaView: React.FC<WargaKeluargaViewProps> = ({ mode }) =>
   const [wargaPage, setWargaPage] = useState(1);
   const [kkPage, setKkPage] = useState(1);
 
-  const rtFilterOptions: DropdownOption[] = [
-    { value: 'all', label: 'Semua Wilayah RT' },
-    ...Array.from({ length: 17 }, (_, i) => {
-      const rt = `RT ${String(i + 1).padStart(2, '0')}`;
-      return { value: rt, label: rt };
-    }),
-  ];
+  const rtFilterOptions: DropdownOption[] = lockedRt
+    ? [{ value: 'all', label: lockedRt }]
+    : [
+        { value: 'all', label: 'Semua Wilayah RT' },
+        ...Array.from({ length: 17 }, (_, i) => {
+          const rt = `RT ${String(i + 1).padStart(2, '0')}`;
+          return { value: rt, label: rt };
+        }),
+      ];
 
   const wargaSortOptions: DropdownOption[] = [
     { value: 'name_asc', label: 'Nama Warga (A–Z)' },
@@ -167,7 +174,7 @@ export const WargaKeluargaView: React.FC<WargaKeluargaViewProps> = ({ mode }) =>
         noKK: '',
         namaLengkap: '',
         jenisKelamin: 'Laki-laki',
-        rt: 'RT 01',
+        rt: lockedRt || 'RT 01',
         alamat: '',
         noHp: '',
         pekerjaan: '',
@@ -431,8 +438,13 @@ export const WargaKeluargaView: React.FC<WargaKeluargaViewProps> = ({ mode }) =>
                   </div>
                   <div>
                     <label className="block font-bold mb-1">Wilayah RT</label>
-                    <select value={wargaForm.rt} onChange={(e) => setWargaForm({ ...wargaForm, rt: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800">
-                      {Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`).map((rt) => (
+                    <select
+                      value={wargaForm.rt}
+                      disabled={Boolean(lockedRt)}
+                      onChange={(e) => setWargaForm({ ...wargaForm, rt: e.target.value })}
+                      className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-70 disabled:cursor-not-allowed"
+                    >
+                      {(lockedRt ? [lockedRt] : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`)).map((rt) => (
                         <option key={rt} value={rt}>{rt}</option>
                       ))}
                     </select>

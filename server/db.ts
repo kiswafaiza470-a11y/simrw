@@ -101,6 +101,7 @@ function createMemoryFallbackStore(): MemoryStoreState {
     rt_number: u.rtNumber || 'RT 01',
     avatar_url: u.avatarUrl || '',
     status: 'active',
+    must_change_password: 0,
     created_at: now,
     updated_at: now,
   }));
@@ -194,6 +195,7 @@ function initSchema() {
       rt_number TEXT NOT NULL,
       avatar_url TEXT,
       status TEXT DEFAULT 'active',
+      must_change_password INTEGER DEFAULT 0,
       created_at TEXT NOT NULL,
       updated_at TEXT
     );
@@ -422,6 +424,9 @@ function initSchema() {
   try {
     db.exec(`ALTER TABLE users ADD COLUMN updated_at TEXT`);
   } catch {}
+  try {
+    db.exec(`ALTER TABLE users ADD COLUMN must_change_password INTEGER DEFAULT 0`);
+  } catch {}
 }
 
 // Seed initial database data when local SQLite is active
@@ -507,6 +512,19 @@ function seedInitialData() {
   seedEntity('pengaduan', INITIAL_PENGADUAN);
   seedEntity('pengumuman', INITIAL_PENGUMUMAN);
   seedEntity('kegiatan', INITIAL_KEGIATAN);
+
+  const rt17MigApplied = db.prepare('SELECT key FROM _migrations WHERE key = ?').get('rt_units_17_v1');
+  if (!rt17MigApplied) {
+    const now = new Date().toISOString();
+    const insertRtStmt = db.prepare(`
+      INSERT OR IGNORE INTO rt_units (id, data_json, created_by, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?)
+    `);
+    for (const unit of INITIAL_RT_UNITS) {
+      insertRtStmt.run(unit.id, JSON.stringify(unit), 'system-seed', now, now);
+    }
+    db.prepare('INSERT INTO _migrations (key, applied_at) VALUES (?, ?)').run('rt_units_17_v1', now);
+  }
 
   const lapRow = db.prepare('SELECT COUNT(*) as count FROM laporan_config').get() as { count: number };
   if (lapRow.count === 0) {
@@ -671,6 +689,7 @@ export interface SafeUser {
   rtNumber: string;
   avatarUrl?: string;
   status: 'active' | 'inactive';
+  mustChangePassword?: boolean;
   createdAt: string;
   updatedAt?: string;
 }
@@ -686,6 +705,7 @@ export function formatSafeUser(row: any): SafeUser {
     rtNumber: row.rt_number || 'RT 01',
     avatarUrl: row.avatar_url,
     status: row.status === 'inactive' ? 'inactive' : 'active',
+    mustChangePassword: Boolean(row.must_change_password),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -758,6 +778,7 @@ export const dbService = {
     rtNumber: string;
     status?: 'active' | 'inactive';
     avatarUrl?: string;
+    mustChangePassword?: boolean;
   }): SafeUser {
     const id = params.id && String(params.id).trim()
       ? String(params.id).trim()
@@ -765,6 +786,7 @@ export const dbService = {
     const passwordHash = bcrypt.hashSync(params.password, 8);
     const createdAt = new Date().toISOString();
     const status = params.status || 'active';
+    const mustChange = params.mustChangePassword ? 1 : 0;
 
     if (!db) {
       const row = {
@@ -778,6 +800,7 @@ export const dbService = {
         rt_number: params.rtNumber || 'RT 01',
         avatar_url: params.avatarUrl || '',
         status,
+        must_change_password: mustChange,
         created_at: createdAt,
         updated_at: createdAt,
       };
@@ -786,8 +809,8 @@ export const dbService = {
     }
 
     db.prepare(`
-      INSERT INTO users (id, name, email, password_hash, role, role_title, phone, rt_number, avatar_url, status, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO users (id, name, email, password_hash, role, role_title, phone, rt_number, avatar_url, status, must_change_password, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       id,
       params.name,
@@ -799,6 +822,7 @@ export const dbService = {
       params.rtNumber || 'RT 01',
       params.avatarUrl || '',
       status,
+      mustChange,
       createdAt,
       createdAt
     );
@@ -811,6 +835,10 @@ export const dbService = {
     const existingById = this.getUserById(user.id);
     const existingByEmail = this.getUserByEmail(user.email);
     const existing = existingById || existingByEmail;
+    const mustChangeVal =
+      user.mustChangePassword !== undefined
+        ? (user.mustChangePassword ? 1 : 0)
+        : Number(existing?.must_change_password || 0);
 
     if (!db) {
       if (existing) {
@@ -823,6 +851,7 @@ export const dbService = {
         existing.rt_number = user.rtNumber || 'RT 01';
         existing.avatar_url = user.avatarUrl || '';
         existing.status = user.status || 'active';
+        existing.must_change_password = mustChangeVal;
         existing.updated_at = user.updatedAt || new Date().toISOString();
         if (rawPassword) existing.password_hash = bcrypt.hashSync(rawPassword, 8);
         return formatSafeUser(existing);
@@ -838,6 +867,7 @@ export const dbService = {
         rt_number: user.rtNumber || 'RT 01',
         avatar_url: user.avatarUrl || '',
         status: user.status || 'active',
+        must_change_password: mustChangeVal,
         created_at: user.createdAt || new Date().toISOString(),
         updated_at: user.updatedAt || new Date().toISOString(),
       };
@@ -850,7 +880,7 @@ export const dbService = {
       const passwordHash = rawPassword ? bcrypt.hashSync(rawPassword, 8) : existing.password_hash;
       db.prepare(`
         UPDATE users
-        SET name = ?, email = ?, password_hash = ?, role = ?, role_title = ?, phone = ?, rt_number = ?, avatar_url = ?, status = ?, updated_at = ?
+        SET name = ?, email = ?, password_hash = ?, role = ?, role_title = ?, phone = ?, rt_number = ?, avatar_url = ?, status = ?, must_change_password = ?, updated_at = ?
         WHERE id = ?
       `).run(
         user.name,
@@ -862,6 +892,7 @@ export const dbService = {
         user.rtNumber || 'RT 01',
         user.avatarUrl || '',
         user.status || 'active',
+        mustChangeVal,
         now,
         existing.id
       );
@@ -873,8 +904,8 @@ export const dbService = {
       : bcrypt.hashSync(`${user.id}-${Date.now()}`, 8);
 
     db.prepare(`
-      INSERT INTO users (id, name, email, password_hash, role, role_title, phone, rt_number, avatar_url, status, created_at, updated_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO users (id, name, email, password_hash, role, role_title, phone, rt_number, avatar_url, status, must_change_password, created_at, updated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
       user.id,
       user.name,
@@ -886,6 +917,7 @@ export const dbService = {
       user.rtNumber || 'RT 01',
       user.avatarUrl || '',
       user.status || 'active',
+      mustChangeVal,
       user.createdAt || now,
       now
     );
@@ -922,22 +954,24 @@ export const dbService = {
     return formatSafeUser(updated);
   },
 
-  updateUserPassword(userId: string, newPasswordHash: string): boolean {
+  updateUserPassword(userId: string, newPasswordHash: string, mustChangePassword = false): boolean {
     const user = this.getUserById(userId);
     if (!user) return false;
     const updatedAt = new Date().toISOString();
+    const mustChangeVal = mustChangePassword ? 1 : 0;
 
     if (!db) {
       user.password_hash = newPasswordHash;
+      user.must_change_password = mustChangeVal;
       user.updated_at = updatedAt;
       return true;
     }
 
     db.prepare(`
       UPDATE users
-      SET password_hash = ?, updated_at = ?
+      SET password_hash = ?, must_change_password = ?, updated_at = ?
       WHERE id = ?
-    `).run(newPasswordHash, updatedAt, userId);
+    `).run(newPasswordHash, mustChangeVal, updatedAt, userId);
 
     return true;
   },
@@ -952,6 +986,7 @@ export const dbService = {
     status?: 'active' | 'inactive';
     avatarUrl?: string;
     password?: string;
+    mustChangePassword?: boolean;
   }): SafeUser | null {
     const user = this.getUserById(userId);
     if (!user) return null;
@@ -965,6 +1000,10 @@ export const dbService = {
     const status = data.status !== undefined ? data.status : (user.status || 'active');
     const avatarUrl = data.avatarUrl !== undefined ? data.avatarUrl : user.avatar_url;
     const passwordHash = data.password ? bcrypt.hashSync(data.password, 8) : user.password_hash;
+    const mustChange =
+      data.mustChangePassword !== undefined
+        ? (data.mustChangePassword ? 1 : 0)
+        : Number(user.must_change_password || 0);
     const updatedAt = new Date().toISOString();
 
     if (!db) {
@@ -978,6 +1017,7 @@ export const dbService = {
         rt_number: rtNumber,
         status,
         avatar_url: avatarUrl,
+        must_change_password: mustChange,
         updated_at: updatedAt,
       });
       return formatSafeUser(user);
@@ -985,9 +1025,9 @@ export const dbService = {
 
     db.prepare(`
       UPDATE users
-      SET name = ?, email = ?, password_hash = ?, role = ?, role_title = ?, phone = ?, rt_number = ?, avatar_url = ?, status = ?, updated_at = ?
+      SET name = ?, email = ?, password_hash = ?, role = ?, role_title = ?, phone = ?, rt_number = ?, avatar_url = ?, status = ?, must_change_password = ?, updated_at = ?
       WHERE id = ?
-    `).run(name, email, passwordHash, role, roleTitle, phone, rtNumber, avatarUrl, status, updatedAt, userId);
+    `).run(name, email, passwordHash, role, roleTitle, phone, rtNumber, avatarUrl, status, mustChange, updatedAt, userId);
 
     const updated = this.getUserById(userId);
     return formatSafeUser(updated);

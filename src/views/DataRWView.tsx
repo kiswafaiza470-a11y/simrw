@@ -38,9 +38,11 @@ export const DataRWView: React.FC = () => {
     deleteRTUnit,
     isAdmin,
     isPengurusRW,
+    isKetuaRT,
     showToast,
   } = useRW();
   const canEdit = isAdmin || isPengurusRW;
+  const canAddOrDelete = canEdit && !isKetuaRT;
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'Aktif' | 'Dalam Pembinaan'>('all');
@@ -168,7 +170,7 @@ export const DataRWView: React.FC = () => {
           </div>
         </div>
 
-        {canEdit && (
+        {canAddOrDelete && (
           <button
             onClick={(e) => {
               spawnBubbleRipple(e);
@@ -324,14 +326,16 @@ export const DataRWView: React.FC = () => {
                     <Edit2 className="w-3.5 h-3.5" />
                     <span>Edit</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleteTarget(item)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 transition-colors cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Hapus</span>
-                  </button>
+                  {canAddOrDelete && (
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(item)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Hapus</span>
+                    </button>
+                  )}
                 </>
               )}
             </div>
@@ -365,9 +369,10 @@ export const DataRWView: React.FC = () => {
                   <input
                     type="text"
                     required
+                    disabled={isKetuaRT}
                     value={form.nomorRT}
                     onChange={(e) => setForm({ ...form, nomorRT: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>

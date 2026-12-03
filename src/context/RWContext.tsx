@@ -1074,6 +1074,7 @@ export const RWProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   ): boolean => {
     if (!currentUser) return false;
     if (module === 'users') return canManageUsers;
+    if (module === 'aset' && isKetuaRT) return false;
 
     const group = resolveRoleGroup(currentUser.role);
     if (group === 'admin' || group === 'pengurus_rw') return true;
@@ -1103,6 +1104,12 @@ export const RWProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const changeUserPassword = async (data: { currentPassword?: string; oldPassword?: string; newPassword: string }) => {
     const res = await apiService.changePassword(data);
     if (res.success) {
+      const nextUser = res.user || (currentUser ? { ...currentUser, mustChangePassword: false } : null);
+      if (nextUser) {
+        setCurrentUser(nextUser);
+        setStoredItem('user', nextUser);
+        setAllUsers((prev) => prev.map((u) => (u.id === nextUser.id ? nextUser : u)));
+      }
       showToast('Kata sandi berhasil diperbarui!', 'success');
       return { success: true, message: res.message };
     }

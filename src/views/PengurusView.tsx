@@ -35,6 +35,8 @@ import {
 
 export const PengurusView: React.FC = () => {
   const {
+    currentUser,
+    isKetuaRT,
     pengurusList,
     addPengurus,
     updatePengurus,
@@ -43,6 +45,11 @@ export const PengurusView: React.FC = () => {
     canManageModule,
     sendWhatsAppMessage,
   } = useRW();
+
+  const lockedRt =
+    isKetuaRT && currentUser?.rtNumber && currentUser.rtNumber !== 'Semua RT'
+      ? currentUser.rtNumber
+      : null;
 
   const [searchTerm, setSearchTerm] = useState('');
   const [filterRT, setFilterRT] = useState('Semua');
@@ -92,8 +99,10 @@ export const PengurusView: React.FC = () => {
 
   const canEdit = canManageModule('pengurus');
 
-  // List of RT 01 to RT 17
-  const allRTs = Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
+  // List of RT 01 to RT 17 (scoped to assigned RT for Ketua RT)
+  const allRTs = lockedRt
+    ? [lockedRt]
+    : Array.from({ length: 17 }, (_, i) => `RT ${String(i + 1).padStart(2, '0')}`);
 
   const roleOptions = [
     { label: 'Jumantik', defaultTitle: 'Kader Jumantik RW / Koordinator', desc: 'Pemantauan jentik, ABJ, dan PSN 3M Plus' },
@@ -109,10 +118,12 @@ export const PengurusView: React.FC = () => {
     { label: 'Lainnya', defaultTitle: 'Pengurus Seksi', desc: 'Jabatan atau penugasan khusus' },
   ];
 
-  const rtFilterOptions: DropdownOption[] = [
-    { value: 'Semua', label: 'Semua RT (RT 01 – RT 17)' },
-    ...allRTs.map((rt) => ({ value: rt, label: rt })),
-  ];
+  const rtFilterOptions: DropdownOption[] = lockedRt
+    ? [{ value: 'Semua', label: lockedRt }]
+    : [
+        { value: 'Semua', label: 'Semua RT (RT 01 – RT 17)' },
+        ...allRTs.map((rt) => ({ value: rt, label: rt })),
+      ];
 
   const statusFilterOptions: DropdownOption[] = [
     { value: 'Semua', label: 'Semua Status' },
@@ -190,7 +201,7 @@ export const PengurusView: React.FC = () => {
       nama: '',
       jabatan: 'Kader Jumantik RW / Koordinator',
       roleType: 'Jumantik',
-      rt: 'RT 01',
+      rt: lockedRt || 'RT 01',
       noHp: '',
       email: '',
       periode: '2024 - 2027',
@@ -596,8 +607,9 @@ export const PengurusView: React.FC = () => {
                   <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Wilayah RT</label>
                   <select
                     value={formData.rt}
+                    disabled={Boolean(lockedRt)}
                     onChange={(e) => setFormData({ ...formData, rt: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>{rt}</option>

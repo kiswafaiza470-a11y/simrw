@@ -14,6 +14,7 @@ import {
   getRecordRt,
   isAdminRole,
   isKetuaRtRole,
+  isRwWideRtTag,
   isStaffRole,
   normalizeRtCode,
   RT_SCOPED_TABLES,
@@ -141,22 +142,71 @@ function checkEntityWritePermission(
   }
 
   if (group === 'pengurus_rw') {
-    if (isKetuaRtRole(user.role) && RT_SCOPED_TABLES.has(tableName)) {
+    if (isKetuaRtRole(user.role)) {
       const userRtNorm = normalizeRtCode(user.rtNumber);
       if (userRtNorm && userRtNorm !== 'SEMUA RT') {
-        const effectiveRt = targetRt || (existingRecord ? getRecordRt(existingRecord) : '');
-        if (action !== 'create' && !effectiveRt) {
+        if (RT_SCOPED_TABLES.has(tableName)) {
+          if (action !== 'create') {
+            const existingRt = existingRecord ? getRecordRt(existingRecord) : null;
+            if (!existingRt || !canKetuaRtAccessRt(user, existingRt)) {
+              return {
+                allowed: false,
+                status: 403,
+                message: `Akses ditolak. Ketua ${user.rtNumber} hanya dapat mengubah data milik wilayah ${user.rtNumber}.`,
+              };
+            }
+          }
+          if (targetRt && !canKetuaRtAccessRt(user, targetRt)) {
+            return {
+              allowed: false,
+              status: 403,
+              message: `Akses ditolak. Ketua ${user.rtNumber} tidak dapat mengubah data milik ${targetRt}.`,
+            };
+          }
+        } else if (tableName === 'pengumuman' || tableName === 'kegiatan') {
+          if (action !== 'create') {
+            const ownerId = existingRecord ? getRecordOwnerId(existingRecord) : null;
+            const existingRt = existingRecord ? getRecordRt(existingRecord) : null;
+            const isOwnRecord = Boolean(ownerId && ownerId === user.id);
+            const isOwnRtTag = Boolean(existingRt && !isRwWideRtTag(existingRt) && canKetuaRtAccessRt(user, existingRt));
+            if (!isOwnRecord && !isOwnRtTag) {
+              return {
+                allowed: false,
+                status: 403,
+                message: `Akses ditolak. Ketua ${user.rtNumber} hanya dapat mengubah informasi wilayah ${user.rtNumber}.`,
+              };
+            }
+          }
+          if (targetRt && !isRwWideRtTag(targetRt) && !canKetuaRtAccessRt(user, targetRt)) {
+            return {
+              allowed: false,
+              status: 403,
+              message: `Akses ditolak. Ketua ${user.rtNumber} tidak dapat membuat atau memindahkan informasi ke ${targetRt}.`,
+            };
+          }
+        } else if (tableName === 'pengurus' || tableName === 'evaluasi') {
+          if (action !== 'create') {
+            const existingRt = existingRecord ? getRecordRt(existingRecord) : null;
+            if (!existingRt || !canKetuaRtAccessRt(user, existingRt)) {
+              return {
+                allowed: false,
+                status: 403,
+                message: `Akses ditolak. Ketua ${user.rtNumber} hanya dapat mengubah data wilayah ${user.rtNumber}.`,
+              };
+            }
+          }
+          if (targetRt && !canKetuaRtAccessRt(user, targetRt)) {
+            return {
+              allowed: false,
+              status: 403,
+              message: `Akses ditolak. Ketua ${user.rtNumber} tidak dapat mengubah data milik ${targetRt}.`,
+            };
+          }
+        } else if (tableName === 'aset') {
           return {
             allowed: false,
             status: 403,
-            message: `Akses ditolak. Ketua ${user.rtNumber} hanya dapat mengubah data milik wilayah ${user.rtNumber}.`,
-          };
-        }
-        if (effectiveRt && !canKetuaRtAccessRt(user, effectiveRt)) {
-          return {
-            allowed: false,
-            status: 403,
-            message: `Akses ditolak. Ketua ${user.rtNumber} tidak dapat mengubah data milik ${effectiveRt}.`,
+            message: 'Akses ditolak. Inventaris master aset RW dikelola oleh Ketua RW dan Pengurus RW.',
           };
         }
       }
@@ -654,8 +704,8 @@ router.get('/initial-state', async (req: Request, res: Response) => {
       : req.protocol || 'http';
     const paymentGatewayStatus = getGatewayStatus(`${proto}://${req.get('host') || 'localhost:3000'}`);
     const pengaduan = filterRecordsForViewer(currentUser, 'pengaduan', dbService.getAll('pengaduan'));
-    const pengumuman = dbService.getAll('pengumuman');
-    const kegiatan = dbService.getAll('kegiatan');
+    const pengumuman = filterRecordsForViewer(currentUser, 'pengumuman', dbService.getAll('pengumuman'));
+    const kegiatan = filterRecordsForViewer(currentUser, 'kegiatan', dbService.getAll('kegiatan'));
 
     const laporanConfig = dbService.getLaporanConfig();
     const fullSettings = dbService.getSystemSettings();
@@ -780,7 +830,7 @@ ENTITY_TABLES.forEach((tableName) => {
       const perm = checkEntityWritePermission(
         currentUser,
         tableName,
-        req.body?.rt || req.body?.rtPeminjam || req.body?.rtNumber || req.body?.nomorRT,
+        req.body?.rt || req.body?.rtPeminjam || req.body?.rtNumber || req.body?.nomorRT || req.body?.rtTerkait,
         'create'
       );
       if (!perm.allowed) {
@@ -791,19 +841,29 @@ ENTITY_TABLES.forEach((tableName) => {
       const createdBy = `${currentUser.name} (${currentUser.roleTitle})`;
       const payload = { ...req.body };
 
-      // Force RT scope for Ketua RT when creating RT-scoped data without explicit RT
+      // Force RT scope for Ketua RT when creating RT-scoped or RT-tagged data
       if (
         isKetuaRtRole(currentUser.role) &&
-        RT_SCOPED_TABLES.has(tableName) &&
         currentUser.rtNumber &&
         normalizeRtCode(currentUser.rtNumber) !== 'SEMUA RT'
       ) {
-        if (tableName === 'rt_units') {
-          payload.nomorRT = currentUser.rtNumber;
-        } else if (tableName === 'peminjaman') {
-          payload.rtPeminjam = currentUser.rtNumber;
-        } else {
+        if (RT_SCOPED_TABLES.has(tableName)) {
+          if (tableName === 'rt_units') {
+            payload.nomorRT = currentUser.rtNumber;
+          } else if (tableName === 'peminjaman') {
+            payload.rtPeminjam = currentUser.rtNumber;
+          } else {
+            payload.rt = currentUser.rtNumber;
+          }
+        } else if (tableName === 'pengumuman') {
           payload.rt = currentUser.rtNumber;
+          payload.createdByUserId = currentUser.id;
+        } else if (tableName === 'kegiatan') {
+          payload.rtTerkait = currentUser.rtNumber;
+          payload.createdByUserId = currentUser.id;
+        } else if (tableName === 'pengurus' || tableName === 'evaluasi') {
+          payload.rt = currentUser.rtNumber;
+          payload.createdByUserId = currentUser.id;
         }
       }
 
@@ -895,7 +955,7 @@ ENTITY_TABLES.forEach((tableName) => {
       const perm = checkEntityWritePermission(
         currentUser,
         tableName,
-        req.body?.rt || req.body?.rtPeminjam || req.body?.rtNumber || req.body?.nomorRT || getRecordRt(existing) || undefined,
+        req.body?.rt || req.body?.rtPeminjam || req.body?.rtNumber || req.body?.nomorRT || req.body?.rtTerkait,
         'update',
         existing
       );
@@ -905,6 +965,25 @@ ENTITY_TABLES.forEach((tableName) => {
 
       const group = resolveRoleGroup(currentUser.role);
       const patch = { ...req.body };
+
+      // Lock RT field on updates by Ketua RT so records cannot be moved to another RT
+      if (
+        isKetuaRtRole(currentUser.role) &&
+        currentUser.rtNumber &&
+        normalizeRtCode(currentUser.rtNumber) !== 'SEMUA RT'
+      ) {
+        if (RT_SCOPED_TABLES.has(tableName)) {
+          if (tableName === 'rt_units') patch.nomorRT = currentUser.rtNumber;
+          else if (tableName === 'peminjaman') patch.rtPeminjam = currentUser.rtNumber;
+          else patch.rt = currentUser.rtNumber;
+        } else if (tableName === 'pengumuman') {
+          patch.rt = currentUser.rtNumber;
+        } else if (tableName === 'kegiatan') {
+          patch.rtTerkait = currentUser.rtNumber;
+        } else if (tableName === 'pengurus' || tableName === 'evaluasi') {
+          patch.rt = currentUser.rtNumber;
+        }
+      }
 
       // Guard citizen-only update rules (prevent status self-approval / payment self-lunas)
       if (group === 'warga') {
@@ -1379,9 +1458,16 @@ router.get('/laporan/html-print', (req: Request, res: Response) => {
 
   try {
     const cfg = dbService.getLaporanConfig();
-    const dasawisma = dbService.getAll('dasawisma');
-    const jumantik = dbService.getAll('jumantik');
-    const pengurus = dbService.getAll('pengurus');
+    const isKetuaRT = isKetuaRtRole(currentUser.role);
+    const viewerRt = normalizeRtCode(currentUser.rtNumber);
+    const scopeRt = isKetuaRT && viewerRt && viewerRt !== 'SEMUA RT' ? viewerRt : null;
+
+    const dasawisma = filterRecordsForViewer(currentUser, 'dasawisma', dbService.getAll('dasawisma'));
+    const jumantik = filterRecordsForViewer(currentUser, 'jumantik', dbService.getAll('jumantik'));
+    const pengurusRaw = dbService.getAll('pengurus');
+    const pengurus = scopeRt
+      ? pengurusRaw.filter((p: any) => normalizeRtCode(p?.rt) === scopeRt)
+      : pengurusRaw;
 
     const totalKK = dasawisma.reduce((acc: number, d: any) => acc + (d.jumlahKK || 0), 0);
     const totalJiwa = dasawisma.reduce((acc: number, d: any) => acc + (d.jumlahJiwa || 0), 0);
@@ -1465,10 +1551,20 @@ router.get('/dashboard/analytics', async (req: Request, res: Response) => {
     });
   }
   try {
-    const analytics = computeDashboardAnalytics();
+    const analytics = computeDashboardAnalytics(currentUser);
     if (supabaseMirror.isEnabled()) {
-      const sbUsers = await supabaseMirror.getAllProfiles();
-      if (sbUsers.length > 0) {
+      const sbUsersRaw = await supabaseMirror.getAllProfiles();
+      const scopeRt =
+        isKetuaRtRole(currentUser.role) &&
+        currentUser.rtNumber &&
+        normalizeRtCode(currentUser.rtNumber) !== 'SEMUA RT'
+          ? normalizeRtCode(currentUser.rtNumber)
+          : null;
+      const sbUsers = scopeRt
+        ? sbUsersRaw.filter((u) => normalizeRtCode(u.rtNumber) === scopeRt)
+        : sbUsersRaw;
+
+      if (sbUsersRaw.length > 0) {
         analytics.usersByRole = sbUsers.reduce(
           (acc, u) => {
             const r = String(u.role || '').toLowerCase();
