@@ -773,9 +773,9 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header Banner */}
-      <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             {mode === 'riwayat-pembayaran' ? (
               <Receipt className="w-5 h-5 sm:w-6 sm:h-6" />
             ) : (
@@ -807,7 +807,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
               spawnBubbleRipple(e);
               setIsCreateModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md cursor-pointer shrink-0 bubble-interactive-btn"
+            className="sim-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md cursor-pointer shrink-0 bubble-interactive-btn"
           >
             <Plus className="w-4 h-4" />
             <span>Buat Tagihan Iuran</span>
@@ -840,36 +840,36 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
           <div className="bubble-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800">
             <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Total Tagihan</p>
             <p className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">{staffStats.totalBills}</p>
-            <p className="text-[10px] text-slate-400 mt-0.5">Tagihan terbit</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Tagihan terbit</p>
           </div>
           <div className="bubble-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800">
             <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Warga Sudah Bayar</p>
             <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">{staffStats.paidCount}</p>
-            <p className="text-[10px] text-slate-400 mt-0.5">{staffStats.paidResidents} akun warga</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{staffStats.paidResidents} akun warga</p>
           </div>
           <div className="bubble-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800">
             <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Warga Belum Bayar</p>
             <p className="text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">{staffStats.unpaidCount}</p>
-            <p className="text-[10px] text-slate-400 mt-0.5">{staffStats.unpaidResidents} akun warga</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{staffStats.unpaidResidents} akun warga</p>
           </div>
           <div className="bubble-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800">
             <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Transaksi Pending</p>
             <p className="text-2xl font-black text-[#1D4ED8] dark:text-cyan-400 mt-1">{staffStats.pendingCount}</p>
-            <p className="text-[10px] text-slate-400 mt-0.5">Menunggu pelunasan</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Menunggu pelunasan</p>
           </div>
           <div className="bubble-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800">
             <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Pembayaran Berhasil</p>
             <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
               {Math.max(staffStats.txSuccessCount, staffStats.paidCount)}
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5">Terverifikasi sistem</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Terverifikasi sistem</p>
           </div>
           <div className="bubble-card p-4 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 col-span-2 sm:col-span-1">
             <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Nominal Pembayaran Simulasi</p>
             <p className="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1 truncate">
               {formatCurrency(staffStats.totalVerifiedRevenue)}
             </p>
-            <p className="text-[10px] text-slate-400 mt-0.5">Total kas iuran lunas (simulasi)</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Total kas iuran lunas (simulasi)</p>
           </div>
         </div>
       ) : (
@@ -966,7 +966,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
       </div>
 
       {/* Filter Toolbar */}
-      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800">
+      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800">
         <div className={`grid grid-cols-1 sm:grid-cols-2 ${isStaff ? 'lg:grid-cols-7' : 'lg:grid-cols-6'} gap-3`}>
           <ModernSearchInput
             value={search ?? ''}
@@ -1040,7 +1040,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
 
       {/* MAIN TABLE SECTION */}
       {isStaff && staffTab === 'transactions' ? (
-        <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[980px] text-left text-xs border-collapse">
               <thead>
@@ -1089,10 +1089,10 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                     <td className="py-3 px-4">
                       <div className="flex items-center justify-center gap-1.5">
                         {tx.status !== 'Berhasil' && tx.gatewayProvider !== 'simulasi' && (
-                          <span className="text-[10px] font-semibold text-slate-400">Arsip historis</span>
+                          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Arsip historis</span>
                         )}
                         {tx.status !== 'Berhasil' && tx.gatewayProvider === 'simulasi' && (
-                          <span className="text-[10px] font-semibold text-slate-400">Menunggu warga</span>
+                          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Menunggu warga</span>
                         )}
                         {tx.status === 'Berhasil' && (
                           <>
@@ -1100,7 +1100,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                               type="button"
                               disabled={loadingReceiptBillId === tx.billId}
                               onClick={() => handleOpenReceiptModal(tx.billId)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] border border-[#DBEAFE] font-bold text-[11px] hover:bg-[#DBEAFE] cursor-pointer disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 font-bold text-[11px] hover:bg-[#DBEAFE] dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50"
                               title="Lihat tampilan kwitansi A4"
                             >
                               <Eye className="w-3 h-3" />
@@ -1110,7 +1110,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                               type="button"
                               disabled={downloadingBillId === tx.billId}
                               onClick={() => handleDownloadReceipt(tx.billId)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] hover:bg-emerald-100 cursor-pointer disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-[11px] hover:bg-emerald-100 dark:hover:bg-emerald-900/60 cursor-pointer disabled:opacity-50"
                             >
                               <Download className="w-3 h-3" />
                               <span>PDF</span>
@@ -1143,7 +1143,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
           </div>
         </div>
       ) : (
-        <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[920px] text-left text-xs border-collapse">
               <thead>
@@ -1202,7 +1202,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             ? `${item.metodePembayaran}${item.channelPembayaran ? ` (${item.channelPembayaran.toUpperCase()})` : ''}`
                             : '-'}
                         </p>
-                        <p className="text-[10px] font-mono text-slate-400">
+                        <p className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
                           {item.referensiBayar || item.gatewayTransactionId || '-'}
                         </p>
                       </td>
@@ -1213,7 +1213,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             <button
                               type="button"
                               onClick={() => openCheckoutForBill(item)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-[11px] hover:bg-[#1E3A8A] cursor-pointer shadow-2xs"
+                              className="sim-btn-primary inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#1D4ED8] text-white font-bold text-[11px] hover:bg-[#1E3A8A] cursor-pointer shadow-2xs"
                             >
                               <Wallet className="w-3.5 h-3.5" />
                               <span>{status === 'Menunggu Pembayaran' ? 'Lanjutkan Simulasi' : 'Bayar Sekarang'}</span>
@@ -1226,7 +1226,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                                 type="button"
                                 disabled={loadingReceiptBillId === item.id}
                                 onClick={() => handleOpenReceiptModal(item.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] border border-[#DBEAFE] font-bold text-[11px] hover:bg-[#DBEAFE] cursor-pointer disabled:opacity-50"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 font-bold text-[11px] hover:bg-[#DBEAFE] dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50"
                                 title="Lihat tampilan kwitansi resmi"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -1236,7 +1236,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                                 type="button"
                                 disabled={downloadingBillId === item.id}
                                 onClick={() => handleDownloadReceipt(item.id)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] hover:bg-emerald-100 cursor-pointer disabled:opacity-50"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-[11px] hover:bg-emerald-100 dark:hover:bg-emerald-900/60 cursor-pointer disabled:opacity-50"
                               >
                                 <Download className="w-3.5 h-3.5" />
                                 <span>Bukti PDF</span>
@@ -1249,7 +1249,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                               <button
                                 type="button"
                                 onClick={() => openEditModal(item)}
-                                className="p-1.5 rounded-lg text-[#1D4ED8] hover:bg-[#EFF6FF] cursor-pointer"
+                                className="p-1.5 rounded-lg text-[#1D4ED8] dark:text-sky-400 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 cursor-pointer"
                                 title="Edit Tagihan"
                               >
                                 <Edit3 className="w-4 h-4" />
@@ -1260,7 +1260,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                                   setCancelTargetBill(item);
                                   setCancelReason('Tagihan disesuaikan / dibatalkan pengurus RW');
                                 }}
-                                className="p-1.5 rounded-lg text-amber-600 hover:bg-amber-50 cursor-pointer"
+                                className="p-1.5 rounded-lg text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 cursor-pointer"
                                 title="Batalkan Tagihan"
                               >
                                 <Ban className="w-4 h-4" />
@@ -1272,7 +1272,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             <button
                               type="button"
                               onClick={() => deletePembayaranIuran(item.id)}
-                              className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 cursor-pointer"
+                              className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 cursor-pointer"
                               title="Hapus Tagihan"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1285,7 +1285,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                 })}
                 {paginatedBills.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="py-10 text-center text-slate-400">
+                    <td colSpan={7} className="py-10 text-center text-slate-500 dark:text-slate-400">
                       {isWarga && wargaTab === 'active'
                         ? 'Tidak ada tagihan aktif yang perlu dibayar saat ini.'
                         : 'Tidak ada data tagihan atau pembayaran yang sesuai filter.'}
@@ -1300,12 +1300,12 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
 
       {/* Warga Transaction History Table (if user opens history tab) */}
       {isWarga && wargaTab === 'history' && filteredTransactions.length > 0 && (
-        <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="px-5 py-3.5 border-b border-[#DBEAFE] dark:border-slate-800 flex items-center justify-between">
             <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
               Riwayat Transaksi Pembayaran Simulasi Saya
             </h2>
-            <span className="text-[11px] font-bold text-[#1D4ED8]">{filteredTransactions.length} Transaksi</span>
+            <span className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400">{filteredTransactions.length} Transaksi</span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[780px] text-left text-xs border-collapse">
@@ -1330,11 +1330,11 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                       <p className="font-semibold text-slate-800 dark:text-slate-200">{tx.judulTagihan}</p>
                       <p className="text-[10px] text-slate-500">{tx.kategori} • {tx.periode}</p>
                     </td>
-                    <td className="py-2.5 px-4">
+                    <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">
                       {tx.paymentMethod} ({tx.paymentChannel.toUpperCase()}) • {tx.gatewayProvider === 'simulasi' ? 'Simulasi' : tx.gatewayProvider}
                     </td>
-                    <td className="py-2.5 px-4 font-black">{formatCurrency(tx.nominal)}</td>
-                    <td className="py-2.5 px-4 text-[11px]">{formatDateTimeId(tx.paidAt || tx.createdAt)}</td>
+                    <td className="py-2.5 px-4 font-black text-slate-900 dark:text-slate-100">{formatCurrency(tx.nominal)}</td>
+                    <td className="py-2.5 px-4 text-[11px] text-slate-600 dark:text-slate-300">{formatDateTimeId(tx.paidAt || tx.createdAt)}</td>
                     <td className="py-2.5 px-4">{getTxStatusBadge(tx.status)}</td>
                     <td className="py-2.5 px-4 text-center">
                       {tx.status === 'Berhasil' ? (
@@ -1343,7 +1343,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             type="button"
                             disabled={loadingReceiptBillId === tx.billId}
                             onClick={() => handleOpenReceiptModal(tx.billId)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] border border-[#DBEAFE] font-bold text-[11px] hover:bg-[#DBEAFE] cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 font-bold text-[11px] hover:bg-[#DBEAFE] dark:hover:bg-slate-700 cursor-pointer disabled:opacity-50"
                           >
                             <Eye className="w-3 h-3" />
                             <span>Kwitansi</span>
@@ -1352,7 +1352,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             type="button"
                             disabled={downloadingBillId === tx.billId}
                             onClick={() => handleDownloadReceipt(tx.billId)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[11px] hover:bg-emerald-100 cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold text-[11px] hover:bg-emerald-100 dark:hover:bg-emerald-900/60 cursor-pointer disabled:opacity-50"
                           >
                             <Download className="w-3 h-3" />
                             <span>Unduh PDF</span>
@@ -1363,7 +1363,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                           type="button"
                           disabled={confirmingTxId === tx.id}
                           onClick={() => handleConfirmSimulation(tx.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] border border-[#DBEAFE] font-bold text-[11px] cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 font-bold text-[11px] cursor-pointer"
                         >
                           <CheckCircle2 className="w-3 h-3" />
                           <span>Konfirmasi Simulasi</span>
@@ -1394,8 +1394,8 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
          =================================================================== */}
       {checkoutBill && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg my-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto my-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl">
+            <div className="px-5 py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <CreditCard className="w-5 h-5" />
                 <div>
@@ -1505,7 +1505,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                       type="button"
                       disabled={loadingReceiptBillId === checkoutBill.id}
                       onClick={() => handleOpenReceiptModal(checkoutBill.id)}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#BFDBFE] dark:border-slate-700 text-[#1D4ED8] dark:text-cyan-300 font-bold hover:bg-[#EFF6FF] cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-[#BFDBFE] dark:border-slate-700 text-[#1D4ED8] dark:text-cyan-300 font-bold hover:bg-[#EFF6FF] dark:hover:bg-slate-700 cursor-pointer disabled:opacity-60"
                     >
                       <Eye className="w-4 h-4" />
                       <span>Lihat Kwitansi Resmi</span>
@@ -1626,7 +1626,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                           </p>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#BFDBFE] dark:border-slate-700">
                             SIMULASI
                           </span>
                           {getTxStatusBadge(activeTransaction.status)}
@@ -1637,7 +1637,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                         <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 space-y-2">
                           <div className="flex items-center justify-between gap-3">
                             <div>
-                              <p className="text-[10px] font-bold text-slate-500 uppercase">
+                              <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
                                 Virtual Account {activeTransaction.vaBank || activeTransaction.paymentChannel} (Simulasi)
                               </p>
                               <p className="text-lg font-mono font-black text-[#1D4ED8] dark:text-cyan-400 tracking-wide mt-0.5">
@@ -1647,13 +1647,13 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             <button
                               type="button"
                               onClick={() => handleCopyText(activeTransaction.vaNumber!, 'va-copy')}
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 font-bold cursor-pointer"
                             >
                               {copiedKey === 'va-copy' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                               <span>Salin</span>
                             </button>
                           </div>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
                             Nomor Virtual Account di atas adalah nomor simulasi. Tidak perlu melakukan transfer bank sungguhan — tekan <strong>Konfirmasi Pembayaran Simulasi</strong> di bawah.
                           </p>
                         </div>
@@ -1663,7 +1663,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                         <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 space-y-2">
                           <div className="flex items-center justify-between gap-3">
                             <div>
-                              <p className="text-[10px] font-bold text-slate-500 uppercase">
+                              <p className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase">
                                 E-Wallet {activeTransaction.paymentChannel.toUpperCase()} (Simulasi)
                               </p>
                               <p className="text-base font-mono font-black text-[#1D4ED8] dark:text-cyan-400 mt-0.5">
@@ -1678,20 +1678,20 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                                   'ew-copy'
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] font-bold cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 font-bold cursor-pointer"
                             >
                               {copiedKey === 'ew-copy' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                               <span>Salin Kode</span>
                             </button>
                           </div>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
                             Kode E-Wallet di atas adalah simulasi. Tekan <strong>Konfirmasi Pembayaran Simulasi</strong> untuk mensimulasikan persetujuan pembayaran.
                           </p>
                         </div>
                       )}
 
                       {activeTransaction.expiresAt && (
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
                           Batas waktu simulasi: <strong>{formatDateTimeId(activeTransaction.expiresAt)}</strong>
                         </p>
                       )}
@@ -1702,7 +1702,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                     <button
                       type="button"
                       onClick={() => setActiveTransaction(null)}
-                      className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer"
                     >
                       Ganti Metode
                     </button>
@@ -1750,7 +1750,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                             className={`p-3 rounded-2xl border text-center flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                               active
                                 ? 'border-[#1D4ED8] bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-cyan-400 font-extrabold shadow-2xs'
-                                : 'border-slate-200 dark:border-slate-700 hover:border-[#3B82F6]'
+                                : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-[#3B82F6] dark:hover:bg-slate-800/70'
                             }`}
                           >
                             <Icon className="w-5 h-5" />
@@ -1796,7 +1796,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                               />
                               <div>
                                 <p className="font-bold text-slate-900 dark:text-slate-100">{ch.label}</p>
-                                <p className="text-[10px] text-slate-500">{ch.description}</p>
+                                <p className="text-[10px] text-slate-500 dark:text-slate-400">{ch.description}</p>
                               </div>
                             </div>
                           </label>
@@ -1809,7 +1809,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                     <button
                       type="button"
                       onClick={() => setCheckoutBill(null)}
-                      className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold cursor-pointer"
+                      className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer"
                     >
                       Tutup
                     </button>
@@ -1839,8 +1839,8 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
          =================================================================== */}
       {isCreateModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg my-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto my-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl">
+            <div className="px-5 py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5" />
                 <h3 className="font-bold text-sm">Terbitkan Tagihan Iuran Digital Warga</h3>
@@ -1853,14 +1853,14 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSubmitCreateBatch} className="p-5 space-y-3.5 text-xs">
+            <form onSubmit={handleSubmitCreateBatch} className="p-5 space-y-3.5 text-xs text-slate-800 dark:text-slate-100">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold mb-1">Kategori Iuran *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Kategori Iuran *</label>
                   <select
                     value={createForm.kategori ?? 'Iuran Kebersihan'}
                     onChange={(e) => setCreateForm({ ...createForm, kategori: e.target.value as PembayaranKategori })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   >
                     {DUES_CATEGORIES.map((kat) => (
                       <option key={kat} value={kat}>
@@ -1870,56 +1870,56 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                   </select>
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Nominal (Rp) *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Nominal (Rp) *</label>
                   <input
                     type="number"
                     min={1000}
                     required
                     value={createForm.nominal ?? 0}
                     onChange={(e) => setCreateForm({ ...createForm, nominal: Number(e.target.value) || 0 })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold mb-1">Nama Tagihan *</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Nama Tagihan *</label>
                 <input
                   type="text"
                   required
                   value={createForm.judulTagihan ?? ''}
                   onChange={(e) => setCreateForm({ ...createForm, judulTagihan: e.target.value })}
                   placeholder="Contoh: Iuran Kebersihan Lingkungan"
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold mb-1">Periode Pembayaran *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Periode Pembayaran *</label>
                   <input
                     type="text"
                     required
                     value={createForm.periode ?? ''}
                     onChange={(e) => setCreateForm({ ...createForm, periode: e.target.value })}
                     placeholder="Contoh: Oktober 2026"
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Tanggal Jatuh Tempo *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Tanggal Jatuh Tempo *</label>
                   <input
                     type="date"
                     required
                     value={createForm.tanggalJatuhTempo ?? ''}
                     onChange={(e) => setCreateForm({ ...createForm, tanggalJatuhTempo: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-bold mb-1">Target Penerima Tagihan *</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Target Penerima Tagihan *</label>
                 <div className={`grid gap-2 ${scopedRt ? 'grid-cols-2' : 'grid-cols-3'}`}>
                   {[
                     ...(!scopedRt ? [{ id: 'all_warga', label: 'Semua Warga' }] : []),
@@ -1933,7 +1933,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                       className={`py-2 px-2.5 rounded-xl border font-bold cursor-pointer ${
                         createForm.targetMode === opt.id
                           ? 'border-[#1D4ED8] bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-cyan-400'
-                          : 'border-slate-200 dark:border-slate-700'
+                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                     >
                       {opt.label}
@@ -1944,12 +1944,12 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
 
               {createForm.targetMode === 'rt' && (
                 <div>
-                  <label className="block font-bold mb-1">Pilih RT Target</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Pilih RT Target</label>
                   <select
                     disabled={Boolean(scopedRt)}
                     value={scopedRt || (createForm.rtTarget ?? 'RT 01')}
                     onChange={(e) => setCreateForm({ ...createForm, rtTarget: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-75"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-75"
                   >
                     {(scopedRt ? [scopedRt] : RT_OPTIONS).map((rt) => (
                       <option key={rt} value={rt}>
@@ -1963,7 +1963,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
               {createForm.targetMode === 'users' && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="font-bold">Pilih Warga ({createForm.selectedUserIds.length} dipilih)</label>
+                    <label className="font-bold text-slate-700 dark:text-slate-200">Pilih Warga ({createForm.selectedUserIds.length} dipilih)</label>
                     <button
                       type="button"
                       onClick={() =>
@@ -1975,7 +1975,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                               : wargaUsers.map((u) => u.id),
                         })
                       }
-                      className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
                     >
                       {createForm.selectedUserIds.length === wargaUsers.length ? 'Kosongkan' : 'Pilih Semua'}
                     </button>
@@ -1985,7 +1985,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                     value={createForm.wargaSearch ?? ''}
                     onChange={(e) => setCreateForm({ ...createForm, wargaSearch: e.target.value })}
                     placeholder="Cari nama warga..."
-                    className="w-full px-3 py-1.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-1.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                   <div className="max-h-36 overflow-y-auto border border-[#DBEAFE] dark:border-slate-700 rounded-xl divide-y divide-slate-100 dark:divide-slate-800">
                     {wargaUsers
@@ -2014,9 +2014,9 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                                 }}
                                 className="accent-[#1D4ED8]"
                               />
-                              <span className="font-semibold">{u.name}</span>
+                              <span className="font-semibold text-slate-800 dark:text-slate-200">{u.name}</span>
                             </span>
-                            <span className="text-[10px] text-slate-400">{u.rtNumber}</span>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400">{u.rtNumber}</span>
                           </label>
                         );
                       })}
@@ -2025,13 +2025,13 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
               )}
 
               <div>
-                <label className="block font-bold mb-1">Catatan (Opsional)</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Catatan (Opsional)</label>
                 <input
                   type="text"
                   value={createForm.catatanPembayaran ?? ''}
                   onChange={(e) => setCreateForm({ ...createForm, catatanPembayaran: e.target.value })}
                   placeholder="Keterangan tambahan tagihan..."
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
 
@@ -2039,7 +2039,7 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer"
                 >
                   Batal
                 </button>
@@ -2060,21 +2060,21 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
           EDIT BILL MODAL (PENGURUS RW / ADMIN)
          =================================================================== */}
       {editTargetBill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto my-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl">
             <div className="px-5 py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Edit Tagihan ({editTargetBill.namaWarga})</h3>
               <button type="button" onClick={() => setEditTargetBill(null)} className="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSubmitEditBill} className="p-5 space-y-3 text-xs">
+            <form onSubmit={handleSubmitEditBill} className="p-5 space-y-3 text-xs text-slate-800 dark:text-slate-100">
               <div>
-                <label className="block font-bold mb-1">Kategori Iuran</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Kategori Iuran</label>
                 <select
                   value={editForm.kategori ?? 'Iuran Kebersihan'}
                   onChange={(e) => setEditForm({ ...editForm, kategori: e.target.value as PembayaranKategori })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 >
                   {DUES_CATEGORIES.map((kat) => (
                     <option key={kat} value={kat}>
@@ -2084,53 +2084,53 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
                 </select>
               </div>
               <div>
-                <label className="block font-bold mb-1">Judul Tagihan</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Judul Tagihan</label>
                 <input
                   type="text"
                   required
                   value={editForm.judulTagihan ?? ''}
                   onChange={(e) => setEditForm({ ...editForm, judulTagihan: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold mb-1">Periode</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Periode</label>
                   <input
                     type="text"
                     required
                     value={editForm.periode ?? ''}
                     onChange={(e) => setEditForm({ ...editForm, periode: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Nominal (Rp)</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Nominal (Rp)</label>
                   <input
                     type="number"
                     min={1000}
                     disabled={normalizeBillStatus(editTargetBill.status) === 'Menunggu Pembayaran'}
                     value={editForm.nominal ?? 0}
                     onChange={(e) => setEditForm({ ...editForm, nominal: Number(e.target.value) || 0 })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-60"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-60"
                   />
                 </div>
               </div>
               <div>
-                <label className="block font-bold mb-1">Tanggal Jatuh Tempo</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Tanggal Jatuh Tempo</label>
                 <input
                   type="date"
                   required
                   value={editForm.tanggalJatuhTempo ?? ''}
                   onChange={(e) => setEditForm({ ...editForm, tanggalJatuhTempo: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button type="button" onClick={() => setEditTargetBill(null)} className="px-4 py-2 rounded-xl border border-slate-200 font-semibold cursor-pointer">
+                <button type="button" onClick={() => setEditTargetBill(null)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer">
                   Batal
                 </button>
-                <button type="submit" disabled={savingEdit} className="px-5 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">
+                <button type="submit" disabled={savingEdit} className="sim-btn-primary px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold cursor-pointer">
                   {savingEdit ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
               </div>
@@ -2143,31 +2143,31 @@ export const PembayaranIuranView: React.FC<PembayaranIuranViewProps> = ({ mode }
           CANCEL BILL MODAL (PENGURUS RW / ADMIN)
          =================================================================== */}
       {cancelTargetBill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto my-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl">
             <div className="px-5 py-4 bg-amber-600 text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Batalkan Tagihan Iuran</h3>
               <button type="button" onClick={() => setCancelTargetBill(null)} className="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSubmitCancelBill} className="p-5 space-y-3 text-xs">
+            <form onSubmit={handleSubmitCancelBill} className="p-5 space-y-3 text-xs text-slate-800 dark:text-slate-100">
               <p className="text-slate-600 dark:text-slate-300">
                 Anda akan membatalkan tagihan <strong>{cancelTargetBill.judulTagihan}</strong> milik{' '}
                 <strong>{cancelTargetBill.namaWarga}</strong> ({formatCurrency(cancelTargetBill.nominal)}).
               </p>
               <div>
-                <label className="block font-bold mb-1">Alasan Pembatalan</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Alasan Pembatalan</label>
                 <input
                   type="text"
                   required
                   value={cancelReason ?? ''}
                   onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button type="button" onClick={() => setCancelTargetBill(null)} className="px-4 py-2 rounded-xl border border-slate-200 font-semibold cursor-pointer">
+                <button type="button" onClick={() => setCancelTargetBill(null)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer">
                   Kembali
                 </button>
                 <button type="submit" disabled={cancellingBill} className="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold cursor-pointer">

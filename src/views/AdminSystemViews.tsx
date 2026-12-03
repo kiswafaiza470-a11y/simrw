@@ -125,7 +125,7 @@ export const RoleManagementView: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-12 h-12 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div>
@@ -192,7 +192,7 @@ export const RoleManagementView: React.FC = () => {
       </div>
 
       {/* RBAC Matrix */}
-      <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-[#DBEAFE] dark:border-slate-800 bg-white/70 dark:bg-slate-900/70">
           <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Matriks Hak Akses Sistem 5 Role</h2>
         </div>
@@ -213,19 +213,19 @@ export const RoleManagementView: React.FC = () => {
                 <tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                   <td className="py-2.5 px-4 font-medium text-slate-800 dark:text-slate-200">{row.feature}</td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.admin ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-300 mx-auto" />}
+                    {row.admin ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-400 dark:text-slate-600 mx-auto" />}
                   </td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.ketua_rw ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-300 mx-auto" />}
+                    {row.ketua_rw ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-400 dark:text-slate-600 mx-auto" />}
                   </td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.pengurus ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-300 mx-auto" />}
+                    {row.pengurus ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-400 dark:text-slate-600 mx-auto" />}
                   </td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.ketua_rt ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-300 mx-auto" />}
+                    {row.ketua_rt ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-400 dark:text-slate-600 mx-auto" />}
                   </td>
                   <td className="py-2.5 px-3 text-center">
-                    {row.warga ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-300 mx-auto" />}
+                    {row.warga ? <CheckCircle2 className="w-4 h-4 text-emerald-600 mx-auto" /> : <XCircle className="w-4 h-4 text-slate-400 dark:text-slate-600 mx-auto" />}
                   </td>
                 </tr>
               ))}
@@ -235,7 +235,7 @@ export const RoleManagementView: React.FC = () => {
       </div>
 
       {/* Live Role Assignment */}
-      <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-[#DBEAFE] dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Penetapan Role Akun Pengguna</h2>
@@ -269,10 +269,10 @@ export const RoleManagementView: React.FC = () => {
                   <tr key={u.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                     <td className="py-3 px-4">
                       <p className="font-bold text-slate-900 dark:text-slate-100">{u.name}</p>
-                      <p className="text-[11px] font-mono text-slate-500">{u.email}</p>
+                      <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{u.email}</p>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6]">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400">
                         {getRoleDisplayLabel(u.role)}
                       </span>
                     </td>
@@ -281,7 +281,7 @@ export const RoleManagementView: React.FC = () => {
                     </td>
                     <td className="py-3 px-4">
                       {isSelf ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 font-semibold">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 font-semibold">
                           <Lock className="w-3.5 h-3.5" /> Akun Sendiri (Terkunci)
                         </span>
                       ) : (
@@ -393,7 +393,7 @@ export const ActivityLogsView: React.FC = () => {
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-12 h-12 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             <Activity className="w-6 h-6" />
           </div>
           <div>
@@ -409,14 +409,14 @@ export const ActivityLogsView: React.FC = () => {
         <button
           onClick={handleRefresh}
           disabled={isRefreshing}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6] text-xs font-bold border border-[#DBEAFE] dark:border-slate-700 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 text-xs font-bold border border-[#DBEAFE] dark:border-slate-700 cursor-pointer"
         >
           <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
           <span>Muat Ulang Log</span>
         </button>
       </div>
 
-      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800">
+      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <ModernSearchInput
             value={search}
@@ -473,7 +473,7 @@ export const ActivityLogsView: React.FC = () => {
         />
       </div>
 
-      <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-900">
+      <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden bg-white dark:bg-slate-900">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-xs">
             <thead>
@@ -505,12 +505,12 @@ export const ActivityLogsView: React.FC = () => {
               ) : (
                 paginatedLogs.map((log) => (
                   <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="py-3 px-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+                    <td className="py-3 px-4 font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
                       {new Date(log.timestamp).toLocaleString('id-ID')}
                     </td>
                     <td className="py-3 px-4 font-bold text-slate-900 dark:text-slate-100">{log.actorName}</td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6]">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400">
                         {log.actorRole}
                       </span>
                     </td>
@@ -563,7 +563,7 @@ export const SystemSettingsView: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-12">
       <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs flex items-center gap-3.5">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+        <div className="w-12 h-12 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
           <Settings className="w-6 h-6" />
         </div>
         <div>
@@ -577,7 +577,7 @@ export const SystemSettingsView: React.FC = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="bubble-glass p-5 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-5 bg-white/90 dark:bg-slate-900/90">
+      <form onSubmit={handleSubmit} className="bubble-glass p-5 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-5 bg-white/90 dark:bg-slate-900/90">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Nama Aplikasi</label>
@@ -638,7 +638,7 @@ export const SystemSettingsView: React.FC = () => {
         </div>
 
         <div className="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8] dark:text-[#3B82F6]">
+          <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#1D4ED8] dark:text-sky-400">
             Kontrol Kebijakan & Layanan
           </h3>
           {[
@@ -669,7 +669,7 @@ export const SystemSettingsView: React.FC = () => {
             type="submit"
             disabled={isSaving}
             onClick={(e) => spawnBubbleRipple(e)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 cursor-pointer disabled:opacity-50 bubble-interactive-btn"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 cursor-pointer disabled:opacity-50 bubble-interactive-btn"
           >
             <Save className="w-4 h-4" />
             <span>{isSaving ? 'Menyimpan...' : 'Simpan Pengaturan Sistem'}</span>

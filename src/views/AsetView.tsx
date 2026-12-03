@@ -381,11 +381,11 @@ export const AsetView: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] tracking-tight flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-sky-400 tracking-tight flex items-center gap-2">
             <span>Manajemen Aset & Inventaris Desa / Rukun Warga</span>
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(102,163,191,0.6)] animate-pulse" />
           </h2>
-          <p className="text-xs sm:text-sm text-[#3B82F6]">
+          <p className="text-xs sm:text-sm text-[#3B82F6] dark:text-slate-300">
             Katalog barang milik warga (tenda, kursi, sound system, mesin kebersihan) dan transparansi peminjaman
           </p>
         </div>
@@ -397,7 +397,7 @@ export const AsetView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleOpenAddAset();
               }}
-              className="bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all"
+              className="sim-btn-primary bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Tambah Inventaris Baru
@@ -408,66 +408,66 @@ export const AsetView: React.FC = () => {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
+          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 dark:from-sky-500/10 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3B82F6]">Total Unit Aset</span>
-            <div className="w-8 h-8 rounded-full bg-[#BFD8C0]/30 flex items-center justify-center shrink-0">
-              <Package className="w-4 h-4 text-[#1D4ED8]" />
+            <span className="text-xs font-bold text-[#1E40AF] dark:text-sky-400">Total Unit Aset</span>
+            <div className="w-8 h-8 rounded-full bg-[#DBEAFE] dark:bg-slate-800 flex items-center justify-center shrink-0">
+              <Package className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
             </div>
           </div>
-          <p className="text-2xl font-black text-[#1D4ED8]">{totalAset} Unit</p>
-          <p className="text-[11px] text-[#3B82F6]">Tersebar di balai warga & pos</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-slate-100">{totalAset} Unit</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Tersebar di balai warga & pos</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
+          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 dark:from-sky-500/10 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3B82F6]">Aset Tersedia (Ready)</span>
-            <div className="w-8 h-8 rounded-full bg-[#BFD8C0]/30 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-4 h-4 text-[#1D4ED8]" />
+            <span className="text-xs font-bold text-[#1E40AF] dark:text-sky-400">Aset Tersedia (Ready)</span>
+            <div className="w-8 h-8 rounded-full bg-[#DBEAFE] dark:bg-slate-800 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
             </div>
           </div>
-          <p className="text-2xl font-black text-[#1D4ED8]">{totalTersedia} Unit</p>
-          <p className="text-[11px] text-[#1D4ED8] font-semibold">Siap dipinjam warga</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-slate-100">{totalTersedia} Unit</p>
+          <p className="text-[11px] text-[#1D4ED8] dark:text-emerald-400 font-semibold">Siap dipinjam warga</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
+          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 dark:from-sky-500/10 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3B82F6]">Sedang Dipinjam</span>
-            <div className="w-8 h-8 rounded-full bg-[#BFD8C0]/30 flex items-center justify-center shrink-0">
-              <Clock className="w-4 h-4 text-[#1D4ED8]" />
+            <span className="text-xs font-bold text-[#1E40AF] dark:text-sky-400">Sedang Dipinjam</span>
+            <div className="w-8 h-8 rounded-full bg-[#DBEAFE] dark:bg-slate-800 flex items-center justify-center shrink-0">
+              <Clock className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
             </div>
           </div>
-          <p className="text-2xl font-black text-[#1D4ED8]">{totalDipinjam} Unit</p>
-          <p className="text-[11px] text-[#3B82F6]">Dalam masa penggunaan</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-slate-100">{totalDipinjam} Unit</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Dalam masa penggunaan</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
+          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 dark:from-sky-500/10 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3B82F6]">Antrean Persetujuan</span>
+            <span className="text-xs font-bold text-[#1E40AF] dark:text-sky-400">Antrean Persetujuan</span>
             {pendingRequests.length > 0 && (
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] shadow-[0_0_8px_rgba(51,104,160,0.8)] animate-ping shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] dark:bg-sky-400 shadow-[0_0_8px_rgba(51,104,160,0.8)] animate-ping shrink-0" />
             )}
           </div>
-          <p className="text-2xl font-black text-[#3B82F6]">{pendingRequests.length} Pengajuan</p>
-          <p className="text-[11px] text-[#3B82F6]">Menunggu verifikasi ketua/sekretaris</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-sky-400">{pendingRequests.length} Pengajuan</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Menunggu verifikasi ketua/sekretaris</p>
         </div>
       </div>
 
       {/* Bubble Pill Sub Tabs */}
-      <div className="bubble-glass p-1.5 rounded-2xl flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto gap-1.5 sm:gap-2 border border-white/60 dark:border-slate-700/50 shadow-xs backdrop-blur-md">
+      <div className="bubble-glass p-1.5 rounded-2xl flex flex-col sm:inline-flex sm:flex-row w-full sm:w-auto gap-1.5 sm:gap-2 border border-[#BFDBFE] dark:border-slate-700/50 shadow-xs backdrop-blur-md">
         <button
           onClick={(e) => {
             spawnBubbleRipple(e);
             setActiveSubTab('katalog');
           }}
-          className={`bubble-interactive-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`bubble-interactive-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeSubTab === 'katalog'
-              ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
-              : 'text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-white/60'
+              ? 'sim-btn-primary bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
+              : 'text-[#1D4ED8] dark:text-sky-300 hover:bg-white/70 dark:hover:bg-slate-800'
           }`}
         >
           <Package className="w-4 h-4" />
@@ -479,16 +479,20 @@ export const AsetView: React.FC = () => {
             spawnBubbleRipple(e);
             setActiveSubTab('peminjaman');
           }}
-          className={`bubble-interactive-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${
+          className={`bubble-interactive-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeSubTab === 'peminjaman'
-              ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
-              : 'text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-white/60'
+              ? 'sim-btn-primary bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
+              : 'text-[#1D4ED8] dark:text-sky-300 hover:bg-white/70 dark:hover:bg-slate-800'
           }`}
         >
           <FileCheck className="w-4 h-4" />
           <span>Daftar Peminjaman Warga ({peminjamanList.length})</span>
           {pendingRequests.length > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-white/30 text-white text-[10px] font-black shadow-xs">
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black shadow-xs ${
+              activeSubTab === 'peminjaman'
+                ? 'bg-white/25 text-white'
+                : 'bg-[#DBEAFE] dark:bg-slate-700 text-[#1D4ED8] dark:text-sky-300'
+            }`}>
               {pendingRequests.length}
             </span>
           )}
@@ -499,7 +503,7 @@ export const AsetView: React.FC = () => {
       {activeSubTab === 'katalog' && (
         <div className="space-y-4">
           {/* Filter Bar with Select All */}
-          <div className="relative z-20 bubble-glass-soft p-4 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-xs backdrop-blur-md">
+          <div className="relative z-20 bubble-glass-soft p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-xs backdrop-blur-md">
             <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
                 {canEditAset && filteredAset.length > 0 && (
@@ -560,18 +564,18 @@ export const AsetView: React.FC = () => {
 
           {/* Multi-delete Floating Action Bar for Aset */}
           {selectedAsetIds.length > 0 && canEditAset && (
-            <div className="bubble-glass p-3 px-4 rounded-2xl border border-white/60 dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 shadow-sm">
+            <div className="bubble-glass p-3 px-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold flex items-center justify-center shadow-[0_0_8px_rgba(51,104,160,0.5)]">
+                <span className="w-6 h-6 rounded-full bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold flex items-center justify-center shadow-[0_0_8px_rgba(51,104,160,0.5)]">
                   {selectedAsetIds.length}
                 </span>
-                <span className="text-xs font-bold text-[#1D4ED8]">Barang inventaris dipilih</span>
+                <span className="text-xs font-bold text-[#1D4ED8] dark:text-sky-300">Barang inventaris dipilih</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSelectedAsetIds([])}
-                  className="px-3 py-1.5 rounded-xl border border-[#DBEAFE]/80 bg-white/70 hover:bg-white text-xs font-semibold text-[#1D4ED8] transition-colors"
+                  className="px-3 py-1.5 rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 text-xs font-semibold text-[#1D4ED8] dark:text-slate-200 transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
@@ -580,7 +584,7 @@ export const AsetView: React.FC = () => {
                     spawnBubbleRipple(e);
                     handleDeleteSelectedAset();
                   }}
-                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors"
+                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Hapus Terpilih ({selectedAsetIds.length})
@@ -599,11 +603,11 @@ export const AsetView: React.FC = () => {
                   className={`bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between relative overflow-hidden group ${
                     isSelected
                       ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/30 shadow-md bg-white/95 dark:bg-slate-800/95'
-                      : 'border-white/60 dark:border-slate-700/50 shadow-sm hover:border-[#3B82F6]/40 hover:shadow-md'
+                      : 'border-[#BFDBFE] dark:border-slate-700/50 shadow-sm hover:border-[#3B82F6]/40 hover:shadow-md'
                   }`}
                 >
                   {/* Subtle specular bubble corner sheen */}
-                  <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/40 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
+                  <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/40 dark:bg-sky-500/10 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
 
                   <div className="space-y-3 relative z-10">
                     <div className="flex items-start justify-between gap-2">
@@ -612,62 +616,62 @@ export const AsetView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleToggleSelectAset(item.id)}
-                            className="mt-1 text-[#3B82F6] hover:text-[#1D4ED8] transition-colors"
+                            className="mt-1 text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
                           >
                             {isSelected ? (
-                              <CheckSquare className="w-4 h-4 text-[#1D4ED8]" />
+                              <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                             ) : (
                               <Square className="w-4 h-4" />
                             )}
                           </button>
                         )}
                         <div>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#BFD8C0]/30 text-[#1D4ED8] border border-[#BFD8C0]/50">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE]/70 dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 border border-[#BFDBFE]/60 dark:border-slate-700">
                             {item.kodeAset} • {item.kategori}
                           </span>
-                          <h3 className="font-extrabold text-base text-[#1D4ED8] mt-1 leading-snug">
+                          <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-slate-100 mt-1 leading-snug">
                             {item.namaBarang}
                           </h3>
                         </div>
                       </div>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.8 rounded-full shrink-0 ${
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 border ${
                           item.kondisi === 'Sangat Baik' || item.kondisi === 'Baik'
-                            ? 'bg-[#BFD8C0]/40 text-[#1E3A8A] border border-[#BFD8C0]'
-                            : 'bg-rose-100 text-rose-700 border border-rose-200'
+                            ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                            : 'bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
                         }`}
                       >
                         {item.kondisi}
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#3B82F6] bg-white/60 dark:bg-slate-800/60 p-2.5 rounded-xl border border-[#DBEAFE]/60">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-800/70 p-2.5 rounded-xl border border-[#DBEAFE]/60 dark:border-slate-700">
                       {item.deskripsi}
                     </p>
 
-                    <div className="space-y-1.5 text-xs text-[#3B82F6]">
+                    <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                       <div className="flex items-center justify-between">
                         <span>Lokasi Penyimpanan:</span>
-                        <strong className="text-[#1D4ED8]">{item.lokasiSimpan}</strong>
+                        <strong className="text-[#1D4ED8] dark:text-slate-200">{item.lokasiSimpan}</strong>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Penanggung Jawab:</span>
-                        <strong className="text-[#1D4ED8]">{item.penanggungJawab}</strong>
+                        <strong className="text-[#1D4ED8] dark:text-slate-200">{item.penanggungJawab}</strong>
                       </div>
                     </div>
 
                     {/* Stock Availability Indicator */}
-                    <div className="pt-2 border-t border-[#DBEAFE]/50 space-y-1">
+                    <div className="pt-2 border-t border-[#DBEAFE]/50 dark:border-slate-700/60 space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-[#3B82F6]">Ketersediaan Unit:</span>
-                        <span className="font-black text-[#1D4ED8]">
+                        <span className="text-slate-600 dark:text-slate-400">Ketersediaan Unit:</span>
+                        <span className="font-black text-[#1D4ED8] dark:text-sky-400">
                           {item.jumlahTersedia} dari {item.jumlahTotal} Ready
                         </span>
                       </div>
-                      <div className="w-full bg-[#BFD8C0]/20 rounded-full h-2 overflow-hidden">
+                      <div className="w-full bg-slate-200/70 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all ${
-                            item.jumlahTersedia > 0 ? 'bg-[#1D4ED8]' : 'bg-rose-500'
+                            item.jumlahTersedia > 0 ? 'bg-[#1D4ED8] dark:bg-sky-500' : 'bg-rose-500'
                           }`}
                           style={{
                             width: `${Math.round((item.jumlahTersedia / item.jumlahTotal) * 100)}%`,
@@ -678,14 +682,14 @@ export const AsetView: React.FC = () => {
                   </div>
 
                   {/* Bottom Action: Edit, Delete, Pinjam */}
-                  <div className="pt-4 mt-4 border-t border-[#DBEAFE]/50 flex flex-wrap items-center justify-between gap-2 relative z-10">
+                  <div className="pt-4 mt-4 border-t border-[#DBEAFE]/50 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 relative z-10">
                     <button
                       onClick={(e) => {
                         spawnBubbleRipple(e);
                         handleOpenPinjam(item);
                       }}
                       disabled={item.jumlahTersedia <= 0}
-                      className="bubble-interactive-btn flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] disabled:opacity-40 text-white text-xs font-bold shadow-xs transition-all text-center"
+                      className="sim-btn-primary bubble-interactive-btn flex-1 py-2 px-3 rounded-xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] disabled:opacity-40 text-white text-xs font-bold shadow-xs transition-all text-center cursor-pointer"
                     >
                       {item.jumlahTersedia > 0 ? 'Ajukan Pinjam Barang' : 'Stok Habis Dipinjam'}
                     </button>
@@ -697,7 +701,7 @@ export const AsetView: React.FC = () => {
                             spawnBubbleRipple(e);
                             handleOpenEditAset(item);
                           }}
-                          className="bubble-interactive-btn p-2 rounded-xl text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-white/70 transition-colors"
+                          className="bubble-interactive-btn p-2 rounded-xl text-[#1D4ED8] dark:text-sky-400 hover:bg-white/70 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                           title="Edit Aset"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -712,7 +716,7 @@ export const AsetView: React.FC = () => {
                               name: item.namaBarang,
                             })
                           }
-                          className="p-2 rounded-xl text-[#3B82F6] hover:text-[#3B82F6] hover:bg-[#EFF6FF] transition-colors"
+                          className="p-2 rounded-xl text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                           title="Hapus Satuan"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -741,7 +745,7 @@ export const AsetView: React.FC = () => {
       {activeSubTab === 'peminjaman' && (
         <div className="space-y-4">
           {/* Filter Bar Peminjaman */}
-          <div className="relative z-20 bubble-glass-soft p-4 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-xs backdrop-blur-md">
+          <div className="relative z-20 bubble-glass-soft p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-xs backdrop-blur-md">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <ModernSearchInput
                 value={pinjamSearch}
@@ -779,18 +783,18 @@ export const AsetView: React.FC = () => {
 
           {/* Multi-delete notification bar for Peminjaman */}
           {selectedPinjamIds.length > 0 && canEditAset && (
-            <div className="bubble-glass p-3 px-4 rounded-2xl border border-white/60 dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 shadow-sm">
+            <div className="bubble-glass p-3 px-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 shadow-sm">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold flex items-center justify-center shadow-[0_0_8px_rgba(51,104,160,0.5)]">
+                <span className="w-6 h-6 rounded-full bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold flex items-center justify-center shadow-[0_0_8px_rgba(51,104,160,0.5)]">
                   {selectedPinjamIds.length}
                 </span>
-                <span className="text-xs font-bold text-[#1D4ED8]">Data peminjaman dipilih</span>
+                <span className="text-xs font-bold text-[#1D4ED8] dark:text-sky-300">Data peminjaman dipilih</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSelectedPinjamIds([])}
-                  className="px-3 py-1.5 rounded-xl border border-[#DBEAFE]/80 bg-white/70 hover:bg-white text-xs font-semibold text-[#1D4ED8] transition-colors"
+                  className="px-3 py-1.5 rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 text-xs font-semibold text-[#1D4ED8] dark:text-slate-200 transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
@@ -799,7 +803,7 @@ export const AsetView: React.FC = () => {
                     spawnBubbleRipple(e);
                     handleDeleteSelectedPinjam();
                   }}
-                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors"
+                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Hapus Terpilih ({selectedPinjamIds.length})
@@ -808,20 +812,20 @@ export const AsetView: React.FC = () => {
             </div>
           )}
 
-          <div className="bubble-glass rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm overflow-hidden backdrop-blur-md">
+          <div className="bubble-glass rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm overflow-hidden backdrop-blur-md">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#3B82F6]/10 dark:bg-slate-800/50 border-b border-[#DBEAFE]/60 text-[11px] font-bold text-[#3B82F6] uppercase tracking-wider">
+                  <tr className="bg-[#3B82F6]/10 dark:bg-slate-800/80 border-b border-[#DBEAFE]/60 dark:border-slate-700 text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 uppercase tracking-wider">
                     {canEditAset && (
                       <th className="py-3 px-3 w-10 text-center">
                         <button
                           type="button"
                           onClick={handleSelectAllPinjam}
-                          className="text-[#3B82F6] hover:text-[#1D4ED8] transition-colors"
+                          className="text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
                         >
                           {peminjamanList.length > 0 && selectedPinjamIds.length === peminjamanList.length ? (
-                            <CheckSquare className="w-4 h-4 text-[#3B82F6]" />
+                            <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                           ) : (
                             <Square className="w-4 h-4" />
                           )}
@@ -836,7 +840,7 @@ export const AsetView: React.FC = () => {
                     <th className="py-3 px-4 text-right">Aksi & Konfirmasi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                   {paginatedPinjam.length === 0 ? (
                     <tr>
                       <td colSpan={canEditAset ? 7 : 6} className="p-4">
@@ -850,7 +854,7 @@ export const AsetView: React.FC = () => {
                             }}
                           />
                         ) : (
-                          <div className="text-center py-8 text-[#3B82F6]">
+                          <div className="text-center py-8 text-[#3B82F6] dark:text-slate-400">
                             Belum ada riwayat peminjaman aset.
                           </div>
                         )}
@@ -862,8 +866,8 @@ export const AsetView: React.FC = () => {
                       return (
                         <tr
                           key={loan.id}
-                          className={`hover:bg-[#EFF6FF] transition-colors ${
-                            isSelected ? 'bg-[#EFF6FF]' : ''
+                          className={`hover:bg-[#EFF6FF] dark:hover:bg-slate-800/50 transition-colors ${
+                            isSelected ? 'bg-[#EFF6FF] dark:bg-slate-800/70' : ''
                           }`}
                         >
                           {canEditAset && (
@@ -871,10 +875,10 @@ export const AsetView: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleToggleSelectPinjam(loan.id)}
-                                className="text-[#3B82F6] hover:text-[#3B82F6]"
+                                className="text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 cursor-pointer"
                               >
                                 {isSelected ? (
-                                  <CheckSquare className="w-4 h-4 text-[#3B82F6]" />
+                                  <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                                 ) : (
                                   <Square className="w-4 h-4" />
                                 )}
@@ -883,38 +887,38 @@ export const AsetView: React.FC = () => {
                           )}
 
                           <td className="py-3.5 px-4 whitespace-nowrap">
-                            <p className="font-bold text-[#1D4ED8]">{loan.namaPeminjam}</p>
-                            <p className="text-[11px] text-[#3B82F6]">{loan.rtPeminjam} • {loan.noHpPeminjam}</p>
+                            <p className="font-bold text-[#1D4ED8] dark:text-slate-100">{loan.namaPeminjam}</p>
+                            <p className="text-[11px] text-[#3B82F6] dark:text-slate-400">{loan.rtPeminjam} • {loan.noHpPeminjam}</p>
                           </td>
 
                           <td className="py-3.5 px-4">
-                            <span className="font-bold text-[#1D4ED8]">{loan.namaAset}</span>
-                            <p className="text-[11px] text-[#1D4ED8] font-semibold">{loan.jumlahPinjam} Unit</p>
+                            <span className="font-bold text-[#1D4ED8] dark:text-slate-100">{loan.namaAset}</span>
+                            <p className="text-[11px] text-[#1D4ED8] dark:text-sky-400 font-semibold">{loan.jumlahPinjam} Unit</p>
                           </td>
 
                           <td className="py-3.5 px-4 whitespace-nowrap">
-                            <p className="font-semibold text-[#1D4ED8]">{loan.tanggalPinjam}</p>
-                            <p className="text-[11px] text-[#3B82F6]">s/d {loan.tanggalKembali}</p>
+                            <p className="font-semibold text-[#1D4ED8] dark:text-slate-200">{loan.tanggalPinjam}</p>
+                            <p className="text-[11px] text-[#3B82F6] dark:text-slate-400">s/d {loan.tanggalKembali}</p>
                           </td>
 
-                          <td className="py-3.5 px-4 max-w-xs text-[#1D4ED8]">
+                          <td className="py-3.5 px-4 max-w-xs text-slate-700 dark:text-slate-200">
                             <p className="line-clamp-2">{loan.keperluanKegiatan}</p>
                             {loan.catatanPersetujuan && (
-                              <p className="text-[10px] text-[#1D4ED8] font-medium mt-0.5">
+                              <p className="text-[10px] text-[#1D4ED8] dark:text-sky-400 font-medium mt-0.5">
                                 Catatan: {loan.catatanPersetujuan}
                               </p>
                             )}
                           </td>
 
                           <td className="py-3.5 px-4 whitespace-nowrap">
-                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border ${
                               loan.statusPeminjaman === 'Disetujui'
-                                ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                                 : loan.statusPeminjaman === 'Menunggu Persetujuan'
-                                ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
                                 : loan.statusPeminjaman === 'Dikembalikan'
-                                ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-                                : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                                ? 'bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 border-[#DBEAFE] dark:border-slate-700'
+                                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
                             }`}>
                               {loan.statusPeminjaman}
                             </span>
@@ -928,10 +932,10 @@ export const AsetView: React.FC = () => {
                                 const text = `Halo Bapak/Ibu ${loan.namaPeminjam}, mengenai permohonan pinjam aset *${loan.namaAset} (${loan.jumlahPinjam} unit)* untuk tanggal ${loan.tanggalPinjam}: status saat ini *${loan.statusPeminjaman}*.`;
                                 sendWhatsAppMessage(loan.noHpPeminjam, text);
                               }}
-                              className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] hover:bg-white/80 transition-colors"
+                              className="bubble-interactive-btn p-1.5 rounded-xl text-[#1D4ED8] dark:text-sky-400 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                               title="WhatsApp Peminjam"
                             >
-                              <MessageCircle className="w-4 h-4 fill-[#1D4ED8]" />
+                              <MessageCircle className="w-4 h-4 fill-[#1D4ED8] dark:fill-sky-400" />
                             </button>
 
                             {/* Approval buttons for Admin */}
@@ -942,7 +946,7 @@ export const AsetView: React.FC = () => {
                                     spawnBubbleRipple(e);
                                     updateStatusPeminjaman(loan.id, 'Disetujui', 'Disetujui pengurus RW');
                                   }}
-                                  className="bubble-interactive-btn px-2.5 py-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-[11px] font-bold shadow-xs transition-all"
+                                  className="bubble-interactive-btn px-2.5 py-1 rounded-xl bg-emerald-600 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-[11px] font-bold shadow-xs transition-all cursor-pointer"
                                   title="Setujui Peminjaman"
                                 >
                                   Setujui
@@ -952,7 +956,7 @@ export const AsetView: React.FC = () => {
                                     spawnBubbleRipple(e);
                                     updateStatusPeminjaman(loan.id, 'Ditolak', 'Jadwal bentrok atau perbaikan');
                                   }}
-                                  className="bubble-interactive-btn px-2 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition-all"
+                                  className="bubble-interactive-btn px-2 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-semibold transition-all cursor-pointer"
                                   title="Tolak"
                                 >
                                   Tolak
@@ -966,7 +970,7 @@ export const AsetView: React.FC = () => {
                                   spawnBubbleRipple(e);
                                   updateStatusPeminjaman(loan.id, 'Dikembalikan', 'Barang kembali dalam kondisi baik');
                                 }}
-                                className="bubble-interactive-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-[11px] font-bold shadow-xs transition-all"
+                                className="bubble-interactive-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-[11px] font-bold shadow-xs transition-all cursor-pointer"
                                 title="Tandai Sudah Dikembalikan"
                               >
                                 <RotateCcw className="w-3 h-3" />
@@ -982,7 +986,7 @@ export const AsetView: React.FC = () => {
                                     spawnBubbleRipple(e);
                                     handleOpenEditPinjam(loan);
                                   }}
-                                  className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-white/80 transition-colors"
+                                  className="bubble-interactive-btn p-1.5 rounded-xl text-[#1D4ED8] dark:text-sky-400 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                   title="Edit Status / Catatan Peminjaman"
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
@@ -998,7 +1002,7 @@ export const AsetView: React.FC = () => {
                                       name: `${loan.namaAset} (${loan.namaPeminjam})`,
                                     });
                                   }}
-                                  className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] hover:text-rose-600 hover:bg-white/80 transition-colors"
+                                  className="bubble-interactive-btn p-1.5 rounded-xl text-rose-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
                                   title="Hapus Satuan"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1030,8 +1034,8 @@ export const AsetView: React.FC = () => {
       {/* MODAL 1: ADD / EDIT INVENTARIS ASET */}
       {isAsetModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-md p-3 sm:p-4 overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
+          <div className="bubble-glass w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 my-auto relative">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#BFD8C0] shadow-[0_0_8px_rgba(191,216,192,0.8)] shrink-0" />
                 <h3 className="font-bold text-sm sm:text-base truncate">
@@ -1043,28 +1047,28 @@ export const AsetView: React.FC = () => {
                   spawnBubbleRipple(e);
                   setIsAsetModalOpen(false);
                 }}
-                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveAset} className="p-4 sm:p-6 space-y-4 relative z-10">
+            <form onSubmit={handleSaveAset} className="p-4 sm:p-6 space-y-4 relative z-10 text-slate-800 dark:text-slate-100">
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Barang / Fasilitas</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Nama Barang / Fasilitas</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Tenda Kerucut 4x4m, Kursi Lipat Chitose, dll."
                   value={asetForm.namaBarang}
                   onChange={(e) => setAsetForm({ ...asetForm, namaBarang: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Kategori</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Kategori</label>
                   <select
                     value={asetForm.kategori}
                     onChange={(e) =>
@@ -1073,7 +1077,7 @@ export const AsetView: React.FC = () => {
                         kategori: e.target.value as AsetRW['kategori'],
                       })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-[#1D4ED8]"
                   >
                     <option value="Tenda & Terpal">Tenda & Terpal</option>
                     <option value="Kursi & Meja">Kursi & Meja</option>
@@ -1085,7 +1089,7 @@ export const AsetView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Kondisi Barang</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Kondisi Barang</label>
                   <select
                     value={asetForm.kondisi}
                     onChange={(e) =>
@@ -1094,7 +1098,7 @@ export const AsetView: React.FC = () => {
                         kondisi: e.target.value as AsetRW['kondisi'],
                       })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-[#1D4ED8]"
                   >
                     <option value="Sangat Baik">Sangat Baik</option>
                     <option value="Baik">Baik</option>
@@ -1106,7 +1110,7 @@ export const AsetView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Jumlah Total Unit</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Jumlah Total Unit</label>
                   <input
                     type="number"
                     min="1"
@@ -1121,12 +1125,12 @@ export const AsetView: React.FC = () => {
                         jumlahTersedia: Math.max(0, val - currentDiff),
                       });
                     }}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Jumlah Ready / Tersedia</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Jumlah Ready / Tersedia</label>
                   <input
                     type="number"
                     min="0"
@@ -1139,45 +1143,45 @@ export const AsetView: React.FC = () => {
                         jumlahTersedia: Number(e.target.value),
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Lokasi Penyimpanan</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Lokasi Penyimpanan</label>
                   <input
                     type="text"
                     required
                     placeholder="Gudang Balai Warga RW 08"
                     value={asetForm.lokasiSimpan}
                     onChange={(e) => setAsetForm({ ...asetForm, lokasiSimpan: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Penanggung Jawab</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Penanggung Jawab</label>
                   <input
                     type="text"
                     required
                     placeholder="Nama pengurus..."
                     value={asetForm.penanggungJawab}
                     onChange={(e) => setAsetForm({ ...asetForm, penanggungJawab: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Deskripsi & Spesifikasi</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Deskripsi & Spesifikasi</label>
                 <textarea
                   rows={2}
                   placeholder="Keterangan merk, kelengkapan, dll..."
                   value={asetForm.deskripsi}
                   onChange={(e) => setAsetForm({ ...asetForm, deskripsi: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                 />
               </div>
 
@@ -1188,14 +1192,14 @@ export const AsetView: React.FC = () => {
                     spawnBubbleRipple(e);
                     setIsAsetModalOpen(false);
                   }}
-                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors"
+                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all"
+                  className="sim-btn-primary bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
                 >
                   {editingAsetId ? 'Simpan Perubahan' : 'Simpan Aset'}
                 </button>
@@ -1208,8 +1212,8 @@ export const AsetView: React.FC = () => {
       {/* MODAL 2: FORM PENGAJUAN PINJAM OLEH WARGA */}
       {isPinjamModalOpen && selectedAsetForPinjam && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-md p-3 sm:p-4 overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
+          <div className="bubble-glass w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 my-auto relative">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#BFD8C0] shadow-[0_0_8px_rgba(191,216,192,0.8)] shrink-0" />
                 <div className="min-w-0">
@@ -1222,37 +1226,37 @@ export const AsetView: React.FC = () => {
                   spawnBubbleRipple(e);
                   setIsPinjamModalOpen(false);
                 }}
-                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSavePinjam} className="p-4 sm:p-6 space-y-4 relative z-10">
-              <div className="p-3.5 rounded-2xl bg-[#BFD8C0]/20 border border-[#BFD8C0]/40 text-xs text-[#1D4ED8]">
+            <form onSubmit={handleSavePinjam} className="p-4 sm:p-6 space-y-4 relative z-10 text-slate-800 dark:text-slate-100">
+              <div className="p-3.5 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700 text-xs text-[#1D4ED8] dark:text-sky-300">
                 Unit tersedia saat ini: <strong>{selectedAsetForPinjam.jumlahTersedia} unit</strong>.
                 Barang inventaris ini merupakan milik bersama warga RW 08. Harap dijaga dengan amanah.
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Peminjam</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Nama Peminjam</label>
                   <input
                     type="text"
                     required
                     value={pinjamForm.namaPeminjam}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, namaPeminjam: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Wilayah RT</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Wilayah RT</label>
                   <select
                     value={pinjamForm.rtPeminjam}
                     disabled={Boolean(lockedRt)}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, rtPeminjam: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8] font-semibold disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-[#1D4ED8] font-semibold disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>{rt}</option>
@@ -1263,18 +1267,18 @@ export const AsetView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">No. WhatsApp</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">No. WhatsApp</label>
                   <input
                     type="text"
                     required
                     value={pinjamForm.noHpPeminjam}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, noHpPeminjam: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Jumlah Unit Dipinjam</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Jumlah Unit Dipinjam</label>
                   <input
                     type="number"
                     min="1"
@@ -1282,44 +1286,44 @@ export const AsetView: React.FC = () => {
                     required
                     value={pinjamForm.jumlahPinjam}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, jumlahPinjam: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Tanggal Mulai Pinjam</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Tanggal Mulai Pinjam</label>
                   <input
                     type="date"
                     required
                     value={pinjamForm.tanggalPinjam}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, tanggalPinjam: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Rencana Kembali</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Rencana Kembali</label>
                   <input
                     type="date"
                     required
                     value={pinjamForm.tanggalKembali}
                     onChange={(e) => setPinjamForm({ ...pinjamForm, tanggalKembali: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Keperluan Kegiatan</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Keperluan Kegiatan</label>
                 <textarea
                   rows={2}
                   required
                   placeholder="Contoh: Tasyakuran pernikahan di rumah / Kerja bakti RT..."
                   value={pinjamForm.keperluanKegiatan}
                   onChange={(e) => setPinjamForm({ ...pinjamForm, keperluanKegiatan: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                 />
               </div>
 
@@ -1330,14 +1334,14 @@ export const AsetView: React.FC = () => {
                     spawnBubbleRipple(e);
                     setIsPinjamModalOpen(false);
                   }}
-                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors"
+                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all"
+                  className="sim-btn-primary bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
                 >
                   Kirim Permohonan Pinjam
                 </button>
@@ -1350,8 +1354,8 @@ export const AsetView: React.FC = () => {
       {/* MODAL 3: EDIT PEMINJAMAN STATUS & CATATAN */}
       {isEditPinjamModalOpen && editingPinjam && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-md p-3 sm:p-4 overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-md rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
+          <div className="bubble-glass w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 my-auto relative">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#BFD8C0] shadow-[0_0_8px_rgba(191,216,192,0.8)] shrink-0" />
                 <h3 className="font-bold text-sm sm:text-base truncate">Edit Status Peminjaman</h3>
@@ -1361,22 +1365,22 @@ export const AsetView: React.FC = () => {
                   spawnBubbleRipple(e);
                   setIsEditPinjamModalOpen(false);
                 }}
-                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveEditPinjam} className="p-4 sm:p-6 space-y-4 relative z-10">
+            <form onSubmit={handleSaveEditPinjam} className="p-4 sm:p-6 space-y-4 relative z-10 text-slate-800 dark:text-slate-100">
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Peminjam & Barang</label>
-                <p className="text-xs font-semibold text-[#1D4ED8] bg-white/70 dark:bg-slate-800/70 p-2.5 rounded-xl border border-[#DBEAFE]/80">
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Peminjam & Barang</label>
+                <p className="text-xs font-semibold text-[#1D4ED8] dark:text-slate-200 bg-white/80 dark:bg-slate-800/80 p-2.5 rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700">
                   {editingPinjam.namaPeminjam} ({editingPinjam.rtPeminjam}) — {editingPinjam.namaAset} ({editingPinjam.jumlahPinjam} Unit)
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Status Peminjaman</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Status Peminjaman</label>
                 <select
                   value={editingPinjam.statusPeminjaman || 'Menunggu Persetujuan'}
                   onChange={(e) =>
@@ -1385,7 +1389,7 @@ export const AsetView: React.FC = () => {
                       statusPeminjaman: e.target.value as PeminjamanAset['statusPeminjaman'],
                     })
                   }
-                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8]"
+                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-[#1D4ED8]"
                 >
                   <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
                   <option value="Disetujui">Disetujui</option>
@@ -1396,7 +1400,7 @@ export const AsetView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Catatan Persetujuan / Kondisi Pengembalian</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Catatan Persetujuan / Kondisi Pengembalian</label>
                 <textarea
                   rows={3}
                   placeholder="Catatan verifikasi pengurus..."
@@ -1407,7 +1411,7 @@ export const AsetView: React.FC = () => {
                       catatanPersetujuan: e.target.value,
                     })
                   }
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                 />
               </div>
 
@@ -1418,14 +1422,14 @@ export const AsetView: React.FC = () => {
                     spawnBubbleRipple(e);
                     setIsEditPinjamModalOpen(false);
                   }}
-                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors"
+                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all"
+                  className="bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
                 >
                   Simpan Perubahan
                 </button>

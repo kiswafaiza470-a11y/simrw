@@ -183,7 +183,7 @@ const MainLayout: React.FC<{ onBackToLanding?: () => void }> = ({ onBackToLandin
   const isAuthorizedForActiveTab = activeTab === 'dashboard' || canAccessTab(currentUser, activeTab);
 
   return (
-    <div className="h-screen h-[100dvh] bg-[#EFF6FF] dark:bg-slate-950 flex flex-col font-sans antialiased text-slate-800 dark:text-slate-100 overflow-hidden print:h-auto print:overflow-visible transition-colors relative isolate">
+    <div className="h-screen h-[100dvh] bg-[#EFF6FF] dark:bg-slate-950 flex flex-col font-sans antialiased text-slate-900 dark:text-slate-100 overflow-hidden print:h-auto print:overflow-visible transition-colors relative isolate">
       {/* Top Header - stationary at top */}
       <Header
         onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -206,7 +206,7 @@ const MainLayout: React.FC<{ onBackToLanding?: () => void }> = ({ onBackToLandin
         />
 
         {/* Main Content Area - scrolls independently with smooth glass layering */}
-        <main className="flex-1 h-full overflow-y-auto min-w-0 p-3 sm:p-6 lg:p-8 print:p-0 print:overflow-visible print:h-auto focus:outline-none relative">
+        <main className="flex-1 h-full overflow-y-auto min-w-0 p-3.5 sm:p-6 lg:p-8 pb-[max(4.5rem,calc(1.5rem+env(safe-area-inset-bottom)))] lg:pb-8 print:p-0 print:overflow-visible print:h-auto focus:outline-none relative">
           {/* Maintenance Mode Notice */}
           {systemSettings.maintenanceMode && (
             <div className="mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-semibold flex items-center gap-2">
@@ -298,20 +298,20 @@ const MainLayout: React.FC<{ onBackToLanding?: () => void }> = ({ onBackToLandin
 
       {/* Floating Offline Status Toast if Offline */}
       {!isOnline && (
-        <div className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:left-4 max-w-[calc(100vw-1.5rem)] sm:max-w-md z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#1D4ED8] text-white shadow-xl text-xs font-semibold no-print animate-in slide-in-from-bottom-5">
-          <WifiOff className="w-4 h-4 shrink-0 text-[#3B82F6] animate-pulse" />
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:left-4 max-w-[calc(100vw-1.5rem)] sm:max-w-md z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#1D4ED8] text-white shadow-xl text-xs font-semibold no-print animate-in slide-in-from-bottom-5">
+          <WifiOff className="w-4 h-4 shrink-0 text-sky-200 animate-pulse" />
           <span>Mode Offline Aktif — Perubahan disimpan di penyimpanan lokal perangkat</span>
         </div>
       )}
 
       {/* Cloud Sync Floating Action if Online with Queued Items */}
       {isOnline && syncQueue.length > 0 && (
-        <div className="fixed bottom-4 inset-x-3 sm:inset-x-auto sm:right-4 max-w-[calc(100vw-1.5rem)] sm:max-w-md z-50 flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 px-4 py-2.5 rounded-2xl bg-[#1D4ED8] text-white shadow-xl text-xs font-semibold no-print animate-in slide-in-from-bottom-5 border border-[#DBEAFE]">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] inset-x-3 sm:inset-x-auto sm:right-4 max-w-[calc(100vw-1.5rem)] sm:max-w-md z-50 flex flex-wrap items-center justify-between sm:justify-start gap-2.5 sm:gap-3 px-4 py-2.5 rounded-2xl bg-[#1D4ED8] text-white shadow-xl text-xs font-semibold no-print animate-in slide-in-from-bottom-5 border border-blue-200 dark:border-blue-500/40">
           <span>{syncQueue.length} data pembaruan belum disinkronkan ke server</span>
           <button
             onClick={syncNow}
             disabled={isSyncing}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold hover:bg-[#EFF6FF] transition-colors shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white text-[#1D4ED8] text-xs font-bold hover:bg-blue-50 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
             <span>{isSyncing ? 'Menyinkronkan...' : 'Sinkronkan Sekarang'}</span>

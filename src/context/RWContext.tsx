@@ -341,6 +341,10 @@ export const RWProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     try {
       document.documentElement.classList.toggle('dark', darkMode);
       document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light';
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', darkMode ? '#0F172A' : '#1D4ED8');
+      }
     } catch {}
   }, []);
 

@@ -691,7 +691,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
       )}
 
       {/* FITUR FILTER & PENCARIAN LAPORAN BULANAN DENGAN BUBBLE GLASSMORPHISM */}
-      <div className="bubble-glass p-4 sm:p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-4 no-print backdrop-blur-md relative overflow-hidden">
+      <div className="bubble-glass p-4 sm:p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-4 no-print backdrop-blur-md relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3 relative z-10">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-[#1D4ED8]/10 dark:bg-cyan-950/50 flex items-center justify-center text-[#1D4ED8] dark:text-cyan-400 ring-2 ring-[#DBEAFE]/40 shadow-2xs">
@@ -836,7 +836,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               <button
                 type="submit"
                 onClick={(e) => spawnBubbleRipple(e)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold transition-all shadow-sm shadow-[#1D4ED8]/25 cursor-pointer bubble-interactive-btn"
+                className="sim-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold transition-all shadow-sm shadow-[#1D4ED8]/25 cursor-pointer bubble-interactive-btn"
               >
                 <Check className="w-3.5 h-3.5" />
                 <span>Terapkan Filter</span>
@@ -870,7 +870,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
       </div>
 
       {/* Toolbar & Action Controls */}
-      <div className="bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm backdrop-blur-md flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+      <div className="bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm backdrop-blur-md flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
         <div className="flex items-center gap-2 flex-wrap">
           {/* Toggle Detail Mode */}
           <div className="flex items-center rounded-xl bg-white dark:bg-slate-800 p-1 border border-[#DBEAFE] dark:border-slate-700 text-xs font-semibold">
@@ -902,7 +902,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-2xs cursor-pointer ${
               showInlineForm
                 ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#DBEAFE]'
+                : 'bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 border-[#DBEAFE] dark:border-slate-700 hover:bg-[#DBEAFE] dark:hover:bg-slate-700'
             }`}
             title="Tampilkan / Sembunyikan formulir edit kop surat, nomor RW, dan nama RW"
           >
@@ -921,24 +921,24 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-2xs cursor-pointer ${
               isTemplateMode
-                ? 'bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD] hover:bg-[#BFDBFE]'
-                : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#DBEAFE]'
+                ? 'bg-[#DBEAFE] dark:bg-sky-900/50 text-[#1D4ED8] dark:text-sky-300 border-[#93C5FD] dark:border-sky-700 hover:bg-[#BFDBFE] dark:hover:bg-sky-900/70'
+                : 'bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 border-[#DBEAFE] dark:border-slate-700 hover:bg-[#DBEAFE] dark:hover:bg-slate-700'
             }`}
             title="Klik untuk berganti antara mode variabel template dan data terisi"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" />
             <span>{isTemplateMode ? 'Mode: [VARIABEL]' : 'Mode: Data Terisi'}</span>
           </button>
 
           {/* PDF Orientation Selector */}
-          <div className="flex items-center rounded-xl bg-[#EFF6FF] p-1 border border-[#DBEAFE] text-xs font-semibold">
+          <div className="flex items-center rounded-xl bg-[#EFF6FF] dark:bg-slate-800 p-1 border border-[#DBEAFE] dark:border-slate-700 text-xs font-semibold">
             <button
               type="button"
               onClick={() => setPdfOrientation('landscape')}
               className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
                 pdfOrientation === 'landscape'
                   ? 'bg-[#1D4ED8] text-white shadow-2xs font-bold'
-                  : 'text-[#3B82F6] hover:text-[#1D4ED8]'
+                  : 'text-[#3B82F6] dark:text-slate-300 hover:text-[#1D4ED8] dark:hover:text-sky-300'
               }`}
               title="Cetak format mendatar (Landscape) - ideal untuk tabel multi-kolom"
             >
@@ -950,7 +950,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               className={`px-2 py-1 rounded-lg transition-colors cursor-pointer ${
                 pdfOrientation === 'portrait'
                   ? 'bg-[#1D4ED8] text-white shadow-2xs font-bold'
-                  : 'text-[#3B82F6] hover:text-[#1D4ED8]'
+                  : 'text-[#3B82F6] dark:text-slate-300 hover:text-[#1D4ED8] dark:hover:text-sky-300'
               }`}
               title="Cetak format tegak (Portrait)"
             >
@@ -966,9 +966,9 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               spawnBubbleRipple(e);
               handleExportExcel();
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#DBEAFE] bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold shadow-2xs transition-all cursor-pointer bubble-interactive-btn"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-sky-300 text-xs font-bold shadow-2xs transition-all cursor-pointer bubble-interactive-btn"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#1D4ED8]" />
+            <FileSpreadsheet className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
             <span className="hidden sm:inline">Excel</span> (.xlsx)
           </button>
 
@@ -979,7 +979,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               handleDownloadExcelTablePDF();
             }}
             disabled={isGeneratingPDF}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] active:bg-[#1b3857] disabled:opacity-70 text-white text-xs font-bold shadow-sm shadow-[#1D4ED8]/25 transition-all cursor-pointer bubble-interactive-btn"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] active:bg-[#1b3857] disabled:opacity-70 text-white text-xs font-bold shadow-sm shadow-[#1D4ED8]/25 transition-all cursor-pointer bubble-interactive-btn"
             title="Download langsung file PDF tabel rapi & resmi ke perangkat"
           >
             {isGeneratingPDF ? (
@@ -1012,22 +1012,22 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
       {/* Progress & Notification Banner */}
       {isGeneratingPDF && (
-        <div className="p-3.5 px-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-xs text-[#1D4ED8] font-semibold flex items-center gap-3 no-print animate-pulse">
-          <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8]" />
+        <div className="p-3.5 px-4 rounded-xl bg-[#EFF6FF] dark:bg-sky-950/60 border border-[#DBEAFE] dark:border-sky-800 text-xs text-[#1D4ED8] dark:text-sky-300 font-semibold flex items-center gap-3 no-print animate-pulse">
+          <Loader2 className="w-4 h-4 animate-spin text-[#1D4ED8] dark:text-sky-400" />
           <span>Sedang menyusun dan merender dokumen PDF A4 resmi: <strong>{pdfProgressText}</strong></span>
         </div>
       )}
 
       {saveSuccessMessage && (
-        <div className="p-3 px-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-xs text-[#1D4ED8] font-semibold flex items-center justify-between no-print animate-in fade-in">
+        <div className="p-3 px-4 rounded-xl bg-[#EFF6FF] dark:bg-sky-950/60 border border-[#DBEAFE] dark:border-sky-800 text-xs text-[#1D4ED8] dark:text-sky-300 font-semibold flex items-center justify-between no-print animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+            <CheckCircle className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400 shrink-0" />
             <span>{saveSuccessMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setSaveSuccessMessage(null)}
-            className="text-[#1D4ED8] hover:text-[#1E3A8A] ml-2"
+            className="text-[#1D4ED8] dark:text-sky-300 hover:text-[#1E3A8A] dark:hover:text-white ml-2 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1036,17 +1036,17 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
       {/* INLINE FORM PENGATURAN KOP SURAT, NOMOR RW, DAN NAMA RW (SEBELUM DICETAK) */}
       {showInlineForm && (
-        <div className="p-4 sm:p-6 rounded-3xl bg-[#EFF6FF] border border-[#DBEAFE] shadow-sm space-y-5 no-print animate-in slide-in-from-top-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DBEAFE] pb-3">
+        <div className="p-4 sm:p-6 rounded-3xl bg-[#EFF6FF] dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-sm space-y-5 no-print animate-in slide-in-from-top-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DBEAFE] dark:border-slate-800 pb-3">
             <div className="flex items-center gap-2">
-              <span className="p-2 rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
-                <Settings2 className="w-5 h-5 text-[#1D4ED8]" />
+              <span className="p-2 rounded-xl bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400">
+                <Settings2 className="w-5 h-5" />
               </span>
               <div>
-                <h3 className="font-extrabold text-sm sm:text-base text-[#1D4ED8] leading-tight">
+                <h3 className="font-extrabold text-sm sm:text-base text-[#1D4ED8] dark:text-white leading-tight">
                   Pengaturan Kop Surat & Variabel Laporan RW
                 </h3>
-                <p className="text-xs text-[#3B82F6]">
+                <p className="text-xs text-[#3B82F6] dark:text-slate-400">
                   Sesuaikan variabel kop surat [RW_ID], [MANAGEMENT_TITLE], [LOCATION_TEXT], dsb.
                 </p>
               </div>
@@ -1056,25 +1056,25 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               <button
                 type="button"
                 onClick={handleApplyTemplateVariables}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#DBEAFE] text-[#1D4ED8] hover:bg-[#BFDBFE] border border-[#93C5FD] rounded-xl transition-colors shadow-2xs cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#DBEAFE] dark:bg-sky-900/50 text-[#1D4ED8] dark:text-sky-300 hover:bg-[#BFDBFE] dark:hover:bg-sky-900/70 border border-[#93C5FD] dark:border-sky-700 rounded-xl transition-colors shadow-2xs cursor-pointer"
                 title="Terapkan variabel template [RW_ID], [MANAGEMENT_TITLE], dsb"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" />
                 Format Variabel [VARIABLE]
               </button>
               <button
                 type="button"
                 onClick={handleApplyRealData}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE] border border-[#DBEAFE] rounded-xl transition-colors shadow-2xs cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 border border-[#DBEAFE] dark:border-slate-700 rounded-xl transition-colors shadow-2xs cursor-pointer"
                 title="Isi contoh data riil RW 08"
               >
-                <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <Check className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" />
                 Isi Data Asli RW 08
               </button>
               <button
                 type="button"
                 onClick={handleResetToDefault}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] rounded-xl transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#3B82F6] dark:text-slate-300 hover:text-[#1D4ED8] dark:hover:text-white hover:bg-white dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                 title="Kembalikan ke pengaturan awal"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -1085,19 +1085,19 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* 1. BAGIAN LOGO & JUDUL UTAMA */}
-            <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+            <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                  <Building className="w-4 h-4 text-[#1D4ED8]" />
+                <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                  <Building className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                   1. Logo & Judul Utama
                 </h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300">
                   Logo & Judul
                 </span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">
+                <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                   Nomor di Ikon Bulat: [RW_ID]
                 </label>
                 <input
@@ -1105,15 +1105,15 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                   value={laporanConfig.nomorRW ?? ''}
                   onChange={(e) => handleFieldChange('nomorRW', e.target.value)}
                   placeholder="[RW_ID] atau 08"
-                  className="w-full px-3 py-2 text-xs font-black rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#1D4ED8] focus:outline-[#1D4ED8] shadow-2xs"
+                  className="w-full px-3 py-2 text-xs font-black rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 shadow-2xs"
                 />
-                <p className="text-[10px] text-[#3B82F6] mt-1">
+                <p className="text-[10px] text-[#3B82F6] dark:text-slate-400 mt-1">
                   Tampil pada Ikon Bulat dan berdampingan di baris judul manajemen.
                 </p>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">
+                <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                   Teks Judul Manajemen: [MANAGEMENT_TITLE]
                 </label>
                 <input
@@ -1121,28 +1121,28 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                   value={laporanConfig.managementTitle || ''}
                   onChange={(e) => handleFieldChange('managementTitle', e.target.value)}
                   placeholder="[MANAGEMENT_TITLE] atau PENGURUS RUKUN WARGA"
-                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                 />
-                <p className="text-[10px] text-[#3B82F6] mt-1">
+                <p className="text-[10px] text-[#3B82F6] dark:text-slate-400 mt-1">
                   Misal: PENGURUS RUKUN WARGA
                 </p>
               </div>
             </div>
 
             {/* 2. BAGIAN LOKASI & KONTAK */}
-            <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+            <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                  <FileText className="w-4 h-4 text-[#1D4ED8]" />
+                <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                  <FileText className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                   2. Lokasi & Kontak
                 </h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300">
                   Wilayah & Alamat
                 </span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">
+                <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                   Teks Lokasi: [LOCATION_TEXT]
                 </label>
                 <input
@@ -1150,59 +1150,59 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                   value={laporanConfig.locationText || ''}
                   onChange={(e) => handleFieldChange('locationText', e.target.value)}
                   placeholder="[LOCATION_TEXT] atau KELURAHAN SUKAMAJU - KECAMATAN CILODONG"
-                  className="w-full px-2.5 py-1.5 text-xs font-bold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                  className="w-full px-2.5 py-1.5 text-xs font-bold rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">Nama Kota: [CITY]</label>
+                  <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Nama Kota: [CITY]</label>
                   <input
                     type="text"
                     value={laporanConfig.kota ?? ''}
                     onChange={(e) => handleFieldChange('kota', e.target.value)}
                     placeholder="[CITY] atau Kota Depok"
-                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">Informasi Kontak/WA: [CONTACT_INFO]</label>
+                  <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Informasi Kontak/WA: [CONTACT_INFO]</label>
                   <input
                     type="text"
                     value={laporanConfig.kontakSekretariat ?? ''}
                     onChange={(e) => handleFieldChange('kontakSekretariat', e.target.value)}
                     placeholder="[CONTACT_INFO] atau Telp/WA: 0812-3456-7801"
-                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">Detail Alamat: [ADDRESS_DETAIL]</label>
+                <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Detail Alamat: [ADDRESS_DETAIL]</label>
                 <input
                   type="text"
                   value={laporanConfig.alamatSekretariat ?? ''}
                   onChange={(e) => handleFieldChange('alamatSekretariat', e.target.value)}
                   placeholder="[ADDRESS_DETAIL] atau Balai Pertemuan RW 08..."
-                  className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                 />
               </div>
             </div>
 
             {/* 3. BAGIAN JUDUL LAPORAN & PERIODE */}
-            <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+            <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                  <Shield className="w-4 h-4 text-[#1D4ED8]" />
+                <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                  <Shield className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                   3. Judul Laporan & Periode
                 </h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE] dark:bg-sky-900/50 text-[#1D4ED8] dark:text-sky-300">
                   Judul & Dokumen
                 </span>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">
+                <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                   Judul Laporan Tebal: [MAIN_REPORT_TITLE]
                 </label>
                 <input
@@ -1210,61 +1210,61 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                   value={laporanConfig.mainReportTitle || ''}
                   onChange={(e) => handleFieldChange('mainReportTitle', e.target.value)}
                   placeholder="[MAIN_REPORT_TITLE] atau LAPORAN REKAPITULASI DATA..."
-                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#1D4ED8] focus:outline-[#1D4ED8] shadow-2xs"
+                  className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 shadow-2xs"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">Nomor Lengkap: [REPORT_NUMBER_FULL]</label>
+                  <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Nomor Lengkap: [REPORT_NUMBER_FULL]</label>
                   <input
                     type="text"
                     value={laporanConfig.reportNumberFull || ''}
                     onChange={(e) => handleFieldChange('reportNumberFull', e.target.value)}
                     placeholder="[REPORT_NUMBER_FULL] atau Nomor: 08/LAP-RW08/IX/2026"
-                    className="w-full px-2.5 py-1.5 text-xs font-mono rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-2.5 py-1.5 text-xs font-mono rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#1D4ED8] mb-1">Teks Periode: [PERIOD_FULL]</label>
+                  <label className="block text-[11px] font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Teks Periode: [PERIOD_FULL]</label>
                   <input
                     type="text"
                     value={laporanConfig.periodFull || ''}
                     onChange={(e) => handleFieldChange('periodFull', e.target.value)}
                     placeholder="[PERIOD_FULL] atau Periode: Bulan September 2026"
-                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-2.5 py-1.5 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-[#DBEAFE]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-[#DBEAFE] dark:border-slate-700">
                 <div>
-                  <label className="block text-[10px] font-bold text-[#3B82F6] mb-0.5">Nama Ketua RW</label>
+                  <label className="block text-[10px] font-bold text-[#3B82F6] dark:text-slate-300 mb-0.5">Nama Ketua RW</label>
                   <input
                     type="text"
                     value={laporanConfig.namaKetuaRW ?? ''}
                     onChange={(e) => handleFieldChange('namaKetuaRW', e.target.value)}
                     placeholder="H. Bambang Sutrisno, M.Si"
-                    className="w-full px-2 py-1 text-xs rounded-lg border border-[#DBEAFE] bg-[#EFF6FF]"
+                    className="w-full px-2 py-1 text-xs rounded-lg border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-[#3B82F6] mb-0.5">Tanggal Surat</label>
+                  <label className="block text-[10px] font-bold text-[#3B82F6] dark:text-slate-300 mb-0.5">Tanggal Surat</label>
                   <input
                     type="text"
                     value={laporanConfig.tanggalSurat ?? ''}
                     onChange={(e) => handleFieldChange('tanggalSurat', e.target.value)}
                     placeholder="30 September 2026"
-                    className="w-full px-2 py-1 text-xs rounded-lg border border-[#DBEAFE] bg-[#EFF6FF]"
+                    className="w-full px-2 py-1 text-xs rounded-lg border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#3B82F6]">
+          <div className="p-3 rounded-xl bg-white/80 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#3B82F6] dark:text-slate-300">
             <span className="flex items-center gap-1.5 font-medium">
-              <Sparkles className="w-4 h-4 text-[#1D4ED8]" />
+              <Sparkles className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
               Perubahan langsung diterapkan secara <em>live</em> pada kop surat dan tanda tangan lembar dokumen di bawah.
             </span>
             <button
@@ -1282,7 +1282,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
       <div
         id="laporan-print-area"
         ref={reportPrintRef}
-        className="bg-white p-3.5 sm:p-8 lg:p-10 rounded-3xl border border-[#BFDBFE] shadow-sm max-w-4xl mx-auto space-y-6 print:p-0 print:border-none print:shadow-none print:m-0"
+        className="bg-white text-slate-900 p-3.5 sm:p-8 lg:p-10 rounded-3xl border border-[#BFDBFE] shadow-sm max-w-4xl mx-auto space-y-6 print:p-0 print:border-none print:shadow-none print:m-0"
         style={{ boxSizing: 'border-box' }}
       >
         {/* KOP SURAT RESMI: TATA LETAK VISUAL & GAYA FONT REFERENSI KOP SURAT RW 08 */}
@@ -1625,19 +1625,19 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
       {/* MODAL PENGATURAN (KONFIGURASI) CETAK LAPORAN */}
       {isConfigModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-[#1D4ED8]/80 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto no-print">
-          <div className="w-full max-w-xl rounded-2xl bg-[#EFF6FF] shadow-2xl border border-[#DBEAFE] overflow-hidden my-auto">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/70 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto no-print">
+          <div className="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-[#DBEAFE] dark:border-slate-800 overflow-hidden my-auto">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0 pr-2">
                 <Settings2 className="w-5 h-5 text-white shrink-0" />
                 <div className="min-w-0">
-                  <h3 className="font-bold text-sm sm:text-base">Pengaturan (Konfigurasi) Cetak Laporan</h3>
+                  <h3 className="font-bold text-sm sm:text-base text-white">Pengaturan (Konfigurasi) Cetak Laporan</h3>
                   <p className="text-xs text-white/90">Sesuaikan Nomor RW, Kop Surat Resmi, dan Nama Pengurus RW</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsConfigModalOpen(false)}
-                className="p-1 rounded-lg text-white hover:text-white hover:bg-white/10 shrink-0"
+                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1645,20 +1645,20 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
             <form onSubmit={handleSaveModal} className="p-4 sm:p-6 space-y-5">
               {/* BAGIAN 1: LOGO & JUDUL UTAMA */}
-              <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+              <div className="p-4 rounded-xl bg-[#EFF6FF]/60 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                    <Building className="w-4 h-4 text-[#1D4ED8]" />
+                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                    <Building className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                     1. Bagian Logo & Judul Utama
                   </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#1D4ED8] dark:text-sky-300">
                     Logo & Judul
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Nomor di Ikon Bulat: [RW_ID]
                     </label>
                     <input
@@ -1667,12 +1667,12 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="[RW_ID] atau 08"
                       value={tempConfig.nomorRW ?? ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, nomorRW: e.target.value })}
-                      className="w-full px-3 py-2 text-xs font-black rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#1D4ED8] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs font-black rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Teks Judul Manajemen: [MANAGEMENT_TITLE]
                     </label>
                     <input
@@ -1680,26 +1680,26 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="[MANAGEMENT_TITLE] atau PENGURUS RUKUN WARGA"
                       value={tempConfig.managementTitle || ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, managementTitle: e.target.value })}
-                      className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#1D4ED8] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
                 </div>
               </div>
 
               {/* BAGIAN 2: LOKASI & KONTAK */}
-              <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+              <div className="p-4 rounded-xl bg-[#EFF6FF]/60 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                    <FileText className="w-4 h-4 text-[#1D4ED8]" />
+                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                    <FileText className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                     2. Bagian Lokasi & Kontak
                   </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#1D4ED8] dark:text-sky-300">
                     Wilayah & Alamat
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                     Teks Lokasi: [LOCATION_TEXT]
                   </label>
                   <input
@@ -1707,13 +1707,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                     placeholder="[LOCATION_TEXT] atau KELURAHAN SUKAMAJU - KECAMATAN CILODONG"
                     value={tempConfig.locationText || ''}
                     onChange={(e) => setTempConfig({ ...tempConfig, locationText: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Nama Kota: [CITY]
                     </label>
                     <input
@@ -1722,11 +1722,11 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="[CITY] atau Kota Depok"
                       value={tempConfig.kota ?? ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, kota: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Informasi Kontak/WA: [CONTACT_INFO]
                     </label>
                     <input
@@ -1735,13 +1735,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="[CONTACT_INFO] atau Telp/WA: 0812-3456-7801"
                       value={tempConfig.kontakSekretariat ?? ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, kontakSekretariat: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                     Detail Alamat Sekretariat: [ADDRESS_DETAIL]
                   </label>
                   <input
@@ -1750,25 +1750,25 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                     placeholder="[ADDRESS_DETAIL] atau Balai Pertemuan RW 08..."
                     value={tempConfig.alamatSekretariat ?? ''}
                     onChange={(e) => setTempConfig({ ...tempConfig, alamatSekretariat: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                   />
                 </div>
               </div>
 
               {/* BAGIAN 3: JUDUL LAPORAN & PERIODE */}
-              <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+              <div className="p-4 rounded-xl bg-[#EFF6FF]/60 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                    <FileSpreadsheet className="w-4 h-4 text-[#1D4ED8]" />
+                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                    <FileSpreadsheet className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                     3. Bagian Judul Laporan & Periode
                   </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#1D4ED8] dark:text-sky-300">
                     Judul & Nomor
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                     Judul Laporan Tebal: [MAIN_REPORT_TITLE]
                   </label>
                   <input
@@ -1776,13 +1776,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                     placeholder="[MAIN_REPORT_TITLE] atau LAPORAN REKAPITULASI DATA..."
                     value={tempConfig.mainReportTitle || ''}
                     onChange={(e) => setTempConfig({ ...tempConfig, mainReportTitle: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] text-[#1D4ED8] focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Nomor Laporan Lengkap: [REPORT_NUMBER_FULL]
                     </label>
                     <input
@@ -1790,12 +1790,12 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="[REPORT_NUMBER_FULL] atau Nomor: 08/LAP-RW08/IX/2026"
                       value={tempConfig.reportNumberFull || ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, reportNumberFull: e.target.value, nomorSurat: e.target.value })}
-                      className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Teks Periode Lengkap: [PERIOD_FULL]
                     </label>
                     <input
@@ -1803,27 +1803,27 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="[PERIOD_FULL] atau Periode: Bulan September 2026"
                       value={tempConfig.periodFull || ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, periodFull: e.target.value, periodeBulan: e.target.value })}
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
                 </div>
               </div>
 
               {/* BAGIAN 4: EDIT NAMA RW (MENGUBAH NAMA KETUA RW & PENANDATANGAN) */}
-              <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
+              <div className="p-4 rounded-xl bg-[#EFF6FF]/60 dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
-                    <Shield className="w-4 h-4 text-[#1D4ED8]" />
+                  <h4 className="text-xs font-black uppercase text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
+                    <Shield className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                     4. Pengesahan & Tanda Tangan
                   </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 text-[#1D4ED8] dark:text-sky-300">
                     Edit Nama RW
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Nama Ketua RW Lengkap & Gelar
                     </label>
                     <input
@@ -1832,12 +1832,12 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="H. Bambang Sutrisno, M.Si"
                       value={tempConfig.namaKetuaRW ?? ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, namaKetuaRW: e.target.value })}
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                    <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                       Nama Sekretaris RW Lengkap & Gelar
                     </label>
                     <input
@@ -1846,13 +1846,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                       placeholder="Siti Nurhaliza, S.AP"
                       value={tempConfig.namaSekretarisRW ?? ''}
                       onChange={(e) => setTempConfig({ ...tempConfig, namaSekretarisRW: e.target.value })}
-                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                      className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                     NIP / Kode Registrasi Sekretaris
                   </label>
                   <input
@@ -1861,7 +1861,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                     placeholder="RW08-003"
                     value={tempConfig.nipSekretaris ?? ''}
                     onChange={(e) => setTempConfig({ ...tempConfig, nipSekretaris: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs font-mono rounded-xl border border-[#DBEAFE] dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                   />
                 </div>
               </div>
@@ -1871,7 +1871,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                 <button
                   type="button"
                   onClick={handleResetToDefault}
-                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-[#EFF6FF] rounded-xl transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#1D4ED8] dark:text-sky-400 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset ke Default
@@ -1881,13 +1881,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
                   <button
                     type="button"
                     onClick={() => setIsConfigModalOpen(false)}
-                    className="px-4 py-2 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] rounded-xl cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
-                    className="flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] hover:bg-[#1E3A8A] rounded-xl shadow-md shadow-[#1D4ED8] cursor-pointer"
+                    className="sim-btn-primary flex items-center gap-1.5 px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] hover:bg-[#1E3A8A] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
                   >
                     <Check className="w-4 h-4" />
                     Terapkan Konfigurasi Laporan

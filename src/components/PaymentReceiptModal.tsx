@@ -130,7 +130,7 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({ receip
             className="mx-auto max-w-[760px] bg-white text-slate-900 rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-10 space-y-6"
           >
             {/* 1. Header SIM-RW */}
-            <header className="rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white px-6 py-6 sm:px-7 sm:py-6 flex items-center gap-4 sm:gap-5">
+            <header className="rounded-2xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white px-6 py-6 sm:px-7 sm:py-6 flex items-center gap-4 sm:gap-5">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
                 <Shield className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
               </div>
@@ -201,8 +201,8 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({ receip
             </section>
 
             {/* 5. Structured Payment Details Table */}
-            <section className="rounded-xl border border-slate-200 overflow-hidden">
-              <table className="w-full text-left border-collapse">
+            <section className="rounded-xl border border-slate-200 overflow-x-auto">
+              <table className="w-full min-w-[420px] sm:min-w-full text-left border-collapse">
                 <tbody className="divide-y divide-slate-200 text-xs sm:text-[13px]">
                   {detailRows.map((row, idx) => (
                     <tr key={row.label} className={idx % 2 === 0 ? 'bg-slate-50/80' : 'bg-white'}>

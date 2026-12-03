@@ -254,12 +254,12 @@ export const DasawismaView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-sky-400 tracking-tight">
               Data Dasawisma & Tim Penggerak PKK (RT 01 - RT 17)
             </h2>
             <span className="w-2.5 h-2.5 rounded-full bg-[#3B82F6] animate-ping" />
           </div>
-          <p className="text-xs sm:text-sm text-[#3B82F6] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#3B82F6] dark:text-slate-300 mt-0.5">
             Pendataan keluarga, pemantauan stunting balita, ibu hamil, lansia, dan ketahanan pangan pekarangan
           </p>
         </div>
@@ -270,9 +270,9 @@ export const DasawismaView: React.FC = () => {
               spawnBubbleRipple(e);
               handleBroadcastPKK();
             }}
-            className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#DBEAFE] bg-white/80 hover:bg-white text-[#1D4ED8] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-sky-300 text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-[#1D4ED8] text-[#1D4ED8]" />
+            <MessageCircle className="w-4 h-4 fill-current" />
             Broadcast Info Posyandu
           </button>
 
@@ -282,7 +282,7 @@ export const DasawismaView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleOpenAdd();
               }}
-              className="bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
+              className="sim-btn-primary bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Tambah Kelompok Dasawisma
@@ -293,63 +293,63 @@ export const DasawismaView: React.FC = () => {
 
       {/* Metric Cards with bubble-card & bubble-glass */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 relative z-10">
-        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-[#3B82F6]/15 to-transparent blur-xs pointer-events-none" />
-          <span className="text-[10px] font-bold text-[#3B82F6] uppercase">Total Balita</span>
+          <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 uppercase">Total Balita</span>
           <div className="flex items-center gap-2">
-            <Baby className="w-4 h-4 text-[#3B82F6]" />
-            <p className="text-xl font-black text-[#1D4ED8]">{totalBalita}</p>
+            <Baby className="w-4 h-4 text-[#3B82F6] dark:text-sky-400" />
+            <p className="text-xl font-black text-[#1D4ED8] dark:text-slate-100">{totalBalita}</p>
           </div>
-          <p className="text-[10px] text-slate-500">Usia 0 - 59 Bulan</p>
+          <p className="text-[10px] text-slate-600 dark:text-slate-400">Usia 0 - 59 Bulan</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-rose-500/15 to-transparent blur-xs pointer-events-none" />
-          <span className="text-[10px] font-bold text-[#3B82F6] uppercase">Risiko Stunting</span>
+          <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 uppercase">Risiko Stunting</span>
           <div className="flex items-center gap-2">
-            <Apple className="w-4 h-4 text-rose-500" />
-            <p className="text-xl font-black text-rose-600">{totalStunting}</p>
+            <Apple className="w-4 h-4 text-rose-500 dark:text-rose-400" />
+            <p className="text-xl font-black text-rose-600 dark:text-rose-400">{totalStunting}</p>
           </div>
-          <p className="text-[10px] text-rose-600 font-semibold">Didampingi PMT</p>
+          <p className="text-[10px] text-rose-600 dark:text-rose-400 font-semibold">Didampingi PMT</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-pink-500/15 to-transparent blur-xs pointer-events-none" />
-          <span className="text-[10px] font-bold text-[#3B82F6] uppercase">Ibu Hamil</span>
+          <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 uppercase">Ibu Hamil</span>
           <div className="flex items-center gap-2">
-            <HeartPulse className="w-4 h-4 text-pink-500" />
-            <p className="text-xl font-black text-[#1D4ED8]">{totalBumil}</p>
+            <HeartPulse className="w-4 h-4 text-pink-500 dark:text-pink-400" />
+            <p className="text-xl font-black text-[#1D4ED8] dark:text-slate-100">{totalBumil}</p>
           </div>
-          <p className="text-[10px] text-slate-500">Buku KIA Lengkap</p>
+          <p className="text-[10px] text-slate-600 dark:text-slate-400">Buku KIA Lengkap</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-amber-500/15 to-transparent blur-xs pointer-events-none" />
-          <span className="text-[10px] font-bold text-[#3B82F6] uppercase">Warga Lansia</span>
+          <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 uppercase">Warga Lansia</span>
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-amber-600" />
-            <p className="text-xl font-black text-[#1D4ED8]">{totalLansia}</p>
+            <Users className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <p className="text-xl font-black text-[#1D4ED8] dark:text-slate-100">{totalLansia}</p>
           </div>
-          <p className="text-[10px] text-slate-500">Posbindu Teratur</p>
+          <p className="text-[10px] text-slate-600 dark:text-slate-400">Posbindu Teratur</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500/15 to-transparent blur-xs pointer-events-none" />
-          <span className="text-[10px] font-bold text-[#3B82F6] uppercase">Total KK Terdata</span>
-          <p className="text-xl font-black text-emerald-700">{totalKK} KK</p>
-          <p className="text-[10px] text-emerald-600 font-medium">100% Jamban Sehat</p>
+          <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 uppercase">Total KK Terdata</span>
+          <p className="text-xl font-black text-emerald-700 dark:text-emerald-400">{totalKK} KK</p>
+          <p className="text-[10px] text-emerald-700 dark:text-emerald-400 font-medium">100% Jamban Sehat</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-gradient-to-br from-[#1D4ED8]/15 to-transparent blur-xs pointer-events-none" />
-          <span className="text-[10px] font-bold text-[#3B82F6] uppercase">Total Jiwa</span>
-          <p className="text-xl font-black text-[#1D4ED8]">{totalJiwa} Jiwa</p>
-          <p className="text-[10px] text-[#1D4ED8] font-bold">{dasawismaList.length} Kelompok</p>
+          <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 uppercase">Total Jiwa</span>
+          <p className="text-xl font-black text-[#1D4ED8] dark:text-sky-400">{totalJiwa} Jiwa</p>
+          <p className="text-[10px] text-[#1D4ED8] dark:text-slate-300 font-bold">{dasawismaList.length} Kelompok</p>
         </div>
       </div>
 
       {/* Filter, Search Bar, and Batch Action with Glassmorphic Bubble styling */}
-      <div className="bubble-glass-soft p-4 rounded-2xl border border-white/60 dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
+      <div className="bubble-glass-soft p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
             {canEdit && filteredList.length > 0 && (
@@ -413,18 +413,18 @@ export const DasawismaView: React.FC = () => {
 
       {/* Multi-delete notification bar */}
       {selectedIds.length > 0 && canEdit && (
-        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 bg-rose-50/80 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 relative z-10 backdrop-blur-md shadow-sm">
+        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 relative z-10 backdrop-blur-md shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-[#1D4ED8] text-white text-xs font-bold flex items-center justify-center shadow-xs">
+            <span className="w-6 h-6 rounded-full bg-[#1D4ED8] dark:bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow-xs">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-[#1D4ED8]">Data dasawisma dipilih</span>
+            <span className="text-xs font-bold text-[#1D4ED8] dark:text-rose-200">Data dasawisma dipilih</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelectedIds([])}
-              className="px-3 py-1.5 rounded-lg border border-[#DBEAFE] bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
             >
               Batal
             </button>
@@ -433,7 +433,7 @@ export const DasawismaView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleDeleteSelected();
               }}
-              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Hapus Terpilih ({selectedIds.length})
@@ -451,11 +451,11 @@ export const DasawismaView: React.FC = () => {
               key={item.id}
               className={`bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border transition-all space-y-4 relative overflow-hidden backdrop-blur-md ${
                 isSelected
-                  ? 'border-[#1D4ED8] ring-2 ring-[#3B82F6]/40 shadow-md bg-white/95'
-                  : 'border-white/70 hover:border-[#3B82F6]/50 shadow-sm'
+                  ? 'border-[#1D4ED8] dark:border-sky-500 ring-2 ring-[#3B82F6]/40 shadow-md bg-white/95 dark:bg-slate-800/95'
+                  : 'border-[#BFDBFE] dark:border-slate-700/60 hover:border-[#3B82F6]/50 dark:hover:border-sky-500/50 shadow-sm'
               }`}
             >
-              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-gradient-to-br from-[#3B82F6]/15 via-white/20 to-transparent blur-xs pointer-events-none" />
+              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-gradient-to-br from-[#3B82F6]/15 via-white/20 dark:via-sky-500/10 to-transparent blur-xs pointer-events-none" />
 
               <div className="flex items-start justify-between gap-3 relative z-10">
                 <div className="flex items-start gap-2.5">
@@ -466,24 +466,24 @@ export const DasawismaView: React.FC = () => {
                         spawnBubbleRipple(e);
                         handleToggleSelect(item.id);
                       }}
-                      className="mt-1 text-[#3B82F6] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                      className="mt-1 text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
                     >
                       {isSelected ? (
-                        <CheckSquare className="w-4 h-4 text-[#1D4ED8]" />
+                        <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                       ) : (
                         <Square className="w-4 h-4" />
                       )}
                     </button>
                   )}
                   <div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] border border-[#1D4ED8]/20">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1D4ED8]/10 dark:bg-sky-900/40 text-[#1D4ED8] dark:text-sky-300 border border-[#1D4ED8]/20 dark:border-sky-700/50">
                       {item.rt} • {item.bulanLaporan}
                     </span>
-                    <h3 className="font-extrabold text-base text-[#1D4ED8] mt-1">
+                    <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-white mt-1">
                       {item.namaKelompok}
                     </h3>
-                    <p className="text-xs text-slate-500">
-                      Ketua: <strong className="text-slate-800 font-bold">{item.ketuaDasawisma}</strong> ({item.noHpKetua})
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Ketua: <strong className="text-slate-800 dark:text-slate-200 font-bold">{item.ketuaDasawisma}</strong> ({item.noHpKetua})
                     </p>
                   </div>
                 </div>
@@ -495,7 +495,7 @@ export const DasawismaView: React.FC = () => {
                         spawnBubbleRipple(e);
                         handleOpenEdit(item);
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 hover:text-[#1D4ED8] hover:bg-white/80 transition-colors cursor-pointer"
+                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-sky-400 hover:bg-white/80 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                       title="Edit Data"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -510,7 +510,7 @@ export const DasawismaView: React.FC = () => {
                           name: item.namaKelompok,
                         });
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
                       title="Hapus Satuan"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -520,31 +520,31 @@ export const DasawismaView: React.FC = () => {
               </div>
 
               {/* Quick Stats Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center p-3 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center p-3 rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
                 <div>
-                  <p className="text-xs font-black text-[#1D4ED8]">{item.jumlahKK}</p>
-                  <p className="text-[10px] text-[#3B82F6] font-medium">KK</p>
+                  <p className="text-xs font-black text-[#1D4ED8] dark:text-sky-300">{item.jumlahKK}</p>
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">KK</p>
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#1D4ED8]">{item.jumlahJiwa}</p>
-                  <p className="text-[10px] text-[#3B82F6] font-medium">Jiwa</p>
+                  <p className="text-xs font-black text-[#1D4ED8] dark:text-sky-300">{item.jumlahJiwa}</p>
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">Jiwa</p>
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#1D4ED8]">{item.jumlahBalita}</p>
-                  <p className="text-[10px] text-[#3B82F6] font-medium">Balita</p>
+                  <p className="text-xs font-black text-[#1D4ED8] dark:text-sky-300">{item.jumlahBalita}</p>
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">Balita</p>
                 </div>
                 <div>
-                  <p className="text-xs font-black text-[#1D4ED8]">{item.jumlahLansia}</p>
-                  <p className="text-[10px] text-[#3B82F6] font-medium">Lansia</p>
+                  <p className="text-xs font-black text-[#1D4ED8] dark:text-sky-300">{item.jumlahLansia}</p>
+                  <p className="text-[10px] text-slate-600 dark:text-slate-400 font-medium">Lansia</p>
                 </div>
               </div>
 
               {/* Pekarangan & Program */}
-              <div className="space-y-2 text-xs text-[#3B82F6]">
+              <div className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                 <div className="flex items-start gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#3B82F6] shrink-0 mt-0.5" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#3B82F6] dark:text-sky-400 shrink-0 mt-0.5" />
                   <p>
-                    <strong>Pekarangan:</strong> {item.pemanfaatanPekarangan}
+                    <strong className="text-slate-800 dark:text-slate-100">Pekarangan:</strong> {item.pemanfaatanPekarangan}
                   </p>
                 </div>
 
@@ -552,7 +552,7 @@ export const DasawismaView: React.FC = () => {
                   {item.kegiatanAktif.map((act, i) => (
                     <span
                       key={i}
-                      className="px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold border border-[#DBEAFE]"
+                      className="px-2 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-sky-900/30 text-[#1D4ED8] dark:text-sky-300 text-[10px] font-bold border border-[#DBEAFE] dark:border-sky-800/50"
                     >
                       {act}
                     </span>
@@ -560,15 +560,15 @@ export const DasawismaView: React.FC = () => {
                 </div>
 
                 {item.catatan && (
-                  <p className="text-[11px] text-[#3B82F6] italic bg-[#EFF6FF] border border-[#DBEAFE] p-2 rounded-lg">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 italic bg-[#EFF6FF] dark:bg-slate-800/70 border border-[#DBEAFE] dark:border-slate-700 p-2 rounded-lg">
                     {item.catatan}
                   </p>
                 )}
               </div>
 
               {/* Direct Contact WhatsApp */}
-              <div className="pt-2 border-t border-[#DBEAFE] flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] text-[#3B82F6]">
+              <div className="pt-2 border-t border-[#DBEAFE] dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] text-slate-600 dark:text-slate-400">
                   Jamban: {item.pemilikanJambanSehat}/{item.jumlahKK} • Sampah: {item.tempatSampahTerpilah}/{item.jumlahKK}
                 </span>
                 <button
@@ -577,9 +577,9 @@ export const DasawismaView: React.FC = () => {
                     const text = `Halo Ibu ${item.ketuaDasawisma} (${item.namaKelompok}), koordinasi terkait Posyandu dan kegiatan Dasawisma PKK.`;
                     sendWhatsAppMessage(item.noHpKetua, text);
                   }}
-                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-[#DBEAFE] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                  className="group bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-[#1D4ED8] dark:hover:bg-sky-600 text-[#1D4ED8] dark:text-sky-300 hover:text-white border border-[#DBEAFE] dark:border-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 fill-[#1D4ED8] group-hover:fill-white text-[#1D4ED8]" />
+                  <MessageCircle className="w-3.5 h-3.5 fill-current" />
                   WhatsApp Ketua
                 </button>
               </div>
@@ -601,15 +601,15 @@ export const DasawismaView: React.FC = () => {
       {/* Modal Add / Edit with Bubble Glass */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-sm overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between relative z-10">
+          <div className="bubble-glass w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 my-auto relative">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between relative z-10 sticky top-0">
               <h3 className="font-bold text-base flex items-center gap-2">
                 <HeartHandshake className="w-5 h-5 text-cyan-300 shrink-0" />
                 <span>{editingId ? 'Edit Data Dasawisma' : 'Tambah Kelompok Dasawisma'}</span>
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                className="p-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -618,27 +618,27 @@ export const DasawismaView: React.FC = () => {
             <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Kelompok</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Nama Kelompok</label>
                   <input
                     type="text"
                     required
                     placeholder="Contoh: Dasawisma Mawar 01"
                     value={formData.namaKelompok}
                     onChange={(e) => setFormData({ ...formData, namaKelompok: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
 
                 {/* COMPLETE RT 1 UNTIL RT 17 DROPDOWN */}
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">
                     Wilayah RT (Pilihan Lengkap RT 1 - RT 17)
                   </label>
                   <select
                     value={formData.rt}
                     disabled={Boolean(lockedRt)}
                     onChange={(e) => setFormData({ ...formData, rt: e.target.value })}
-                    className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] bg-[#EFF6FF] focus:outline-purple-600 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-[#EFF6FF] dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>
@@ -651,119 +651,119 @@ export const DasawismaView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Ketua Dasawisma</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Nama Ketua Dasawisma</label>
                   <input
                     type="text"
                     required
                     placeholder="Nama ketua..."
                     value={formData.ketuaDasawisma}
                     onChange={(e) => setFormData({ ...formData, ketuaDasawisma: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">No. WhatsApp</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">No. WhatsApp</label>
                   <input
                     type="text"
                     required
                     placeholder="08123456789"
                     value={formData.noHpKetua}
                     onChange={(e) => setFormData({ ...formData, noHpKetua: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Jumlah KK</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Jumlah KK</label>
                   <input
                     type="number"
                     min="1"
                     value={formData.jumlahKK}
                     onChange={(e) => setFormData({ ...formData, jumlahKK: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Total Jiwa</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Total Jiwa</label>
                   <input
                     type="number"
                     min="1"
                     value={formData.jumlahJiwa}
                     onChange={(e) => setFormData({ ...formData, jumlahJiwa: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Jumlah Balita</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Jumlah Balita</label>
                   <input
                     type="number"
                     min="0"
                     value={formData.jumlahBalita}
                     onChange={(e) => setFormData({ ...formData, jumlahBalita: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Balita Risiko Stunting</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Balita Risiko Stunting</label>
                   <input
                     type="number"
                     min="0"
                     value={formData.balitaStuntingRisk}
                     onChange={(e) => setFormData({ ...formData, balitaStuntingRisk: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Jumlah Lansia</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Jumlah Lansia</label>
                   <input
                     type="number"
                     min="0"
                     value={formData.jumlahLansia}
                     onChange={(e) => setFormData({ ...formData, jumlahLansia: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Ibu Hamil</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Ibu Hamil</label>
                   <input
                     type="number"
                     min="0"
                     value={formData.jumlahIbuHamil}
                     onChange={(e) => setFormData({ ...formData, jumlahIbuHamil: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Pemanfaatan Pekarangan Rumah</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Pemanfaatan Pekarangan Rumah</label>
                 <input
                   type="text"
                   placeholder="Contoh: Tanaman Obat Keluarga (TOGA), Hidroponik, Budikdamber"
                   value={formData.pemanfaatanPekarangan}
                   onChange={(e) => setFormData({ ...formData, pemanfaatanPekarangan: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Catatan Tambahan & Gizi</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Catatan Tambahan & Gizi</label>
                 <textarea
                   rows={2}
                   placeholder="Keterangan kondisi kesehatan dan posyandu..."
                   value={formData.catatan}
                   onChange={(e) => setFormData({ ...formData, catatan: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-purple-600"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8] dark:focus:outline-sky-500"
                 />
               </div>
 
@@ -771,14 +771,14 @@ export const DasawismaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
+                  className="bubble-interactive-btn px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
                 >
                   Simpan Data
                 </button>

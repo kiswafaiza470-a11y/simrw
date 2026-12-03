@@ -51,7 +51,7 @@ export const AvatarBadge: React.FC<AvatarBadgeProps> = ({
   return (
     <div
       aria-label={name}
-      className={`${sizeClass} ${roundedClass} ${ringClass} bg-gradient-to-br from-[#1D4ED8] to-[#1E3A8A] text-white font-bold ${textClass} flex items-center justify-center shrink-0 select-none shadow-xs ${className}`}
+      className={`${sizeClass} ${roundedClass} ${ringClass} bg-[#1D4ED8] bg-gradient-to-br from-[#1D4ED8] to-[#1E3A8A] text-white font-bold ${textClass} flex items-center justify-center shrink-0 select-none shadow-xs ${className}`}
     >
       {getInitials(name)}
     </div>

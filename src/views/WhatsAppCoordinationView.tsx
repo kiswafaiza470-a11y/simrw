@@ -118,11 +118,11 @@ export const WhatsAppCoordinationView: React.FC = () => {
     <div className="space-y-6 relative">
       {/* Header */}
       <div>
-        <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] tracking-tight flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-sky-400 tracking-tight flex items-center gap-2">
           <span>Pusat Koordinasi & Notifikasi WhatsApp Terpadu</span>
           <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(102,163,191,0.6)] animate-pulse" />
         </h2>
-        <p className="text-xs sm:text-sm text-[#3B82F6]">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
           Kirim siaran pengumuman ke grup RT/RW atau koordinasi privat langsung ke ponsel aparatur
         </p>
       </div>
@@ -130,14 +130,14 @@ export const WhatsAppCoordinationView: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Message Editor & Target (2 Cols) */}
         <div className="lg:col-span-2 space-y-4">
-          <div className="bubble-card bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-4 relative group z-20">
+          <div className="bubble-card bubble-glass p-4 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-4 relative group z-20">
             {/* Specular corner highlight */}
             <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
-              <div className="absolute top-2 right-2 w-28 h-28 rounded-full bg-white/40 blur-xl group-hover:scale-125 transition-transform" />
+              <div className="absolute top-2 right-2 w-28 h-28 rounded-full bg-white/40 dark:bg-sky-500/10 blur-xl group-hover:scale-125 transition-transform" />
             </div>
 
             <div className="relative z-10">
-              <label className="block text-xs font-bold text-[#1D4ED8] mb-2 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-2 uppercase tracking-wider">
                 1. Mode Pengiriman Pesan
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -147,13 +147,13 @@ export const WhatsAppCoordinationView: React.FC = () => {
                     spawnBubbleRipple(e);
                     setSelectedTarget('broadcast');
                   }}
-                  className={`bubble-interactive-btn flex items-center justify-center gap-2 p-3 rounded-2xl border text-xs font-bold transition-all ${
+                  className={`bubble-interactive-btn flex items-center justify-center gap-2 p-3 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                     selectedTarget === 'broadcast'
-                      ? 'border-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
-                      : 'border-[#DBEAFE]/80 bg-white/70 hover:bg-white text-[#3B82F6]'
+                      ? 'sim-btn-primary border-[#1D4ED8] bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
+                      : 'border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-[#1D4ED8] dark:text-sky-300'
                   }`}
                 >
-                  <Users className={`w-4 h-4 ${selectedTarget === 'broadcast' ? 'text-white' : 'text-[#3B82F6]'}`} />
+                  <Users className={`w-4 h-4 ${selectedTarget === 'broadcast' ? 'text-white' : 'text-[#1D4ED8] dark:text-sky-400'}`} />
                   Broadcast ke Grup WhatsApp
                 </button>
 
@@ -163,13 +163,13 @@ export const WhatsAppCoordinationView: React.FC = () => {
                     spawnBubbleRipple(e);
                     setSelectedTarget('direct');
                   }}
-                  className={`bubble-interactive-btn flex items-center justify-center gap-2 p-3 rounded-2xl border text-xs font-bold transition-all ${
+                  className={`bubble-interactive-btn flex items-center justify-center gap-2 p-3 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                     selectedTarget === 'direct'
-                      ? 'border-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
-                      : 'border-[#DBEAFE]/80 bg-white/70 hover:bg-white text-[#3B82F6]'
+                      ? 'sim-btn-primary border-[#1D4ED8] bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
+                      : 'border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 text-[#1D4ED8] dark:text-sky-300'
                   }`}
                 >
-                  <Send className={`w-4 h-4 ${selectedTarget === 'direct' ? 'text-white' : 'text-[#3B82F6]'}`} />
+                  <Send className={`w-4 h-4 ${selectedTarget === 'direct' ? 'text-white' : 'text-[#1D4ED8] dark:text-sky-400'}`} />
                   Kirim ke Kontak Tertentu
                 </button>
               </div>
@@ -198,7 +198,7 @@ export const WhatsAppCoordinationView: React.FC = () => {
                     placeholder="Nomor WA (contoh: 08123456789)"
                     value={targetPhone}
                     onChange={(e) => setTargetPhone(e.target.value)}
-                    className="w-full sm:flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full sm:flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] transition-colors"
                   />
                 </div>
               </div>
@@ -206,7 +206,7 @@ export const WhatsAppCoordinationView: React.FC = () => {
 
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-[#1D4ED8] uppercase tracking-wider">
+                <label className="text-xs font-bold text-[#1D4ED8] dark:text-sky-400 uppercase tracking-wider">
                   2. Isi Pesan WhatsApp
                 </label>
                 <button
@@ -214,9 +214,9 @@ export const WhatsAppCoordinationView: React.FC = () => {
                     spawnBubbleRipple(e);
                     handleCopy();
                   }}
-                  className="bubble-interactive-btn text-xs text-[#3B82F6] hover:text-[#1D4ED8] flex items-center gap-1 font-semibold px-2 py-1 rounded-lg hover:bg-white/60 transition-colors"
+                  className="bubble-interactive-btn text-xs text-[#1D4ED8] dark:text-sky-400 hover:text-[#1E3A8A] dark:hover:text-sky-300 flex items-center gap-1 font-semibold px-2 py-1 rounded-lg hover:bg-white/60 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Tersalin' : 'Salin Pesan'}
                 </button>
               </div>
@@ -224,10 +224,10 @@ export const WhatsAppCoordinationView: React.FC = () => {
                 rows={9}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full p-4 text-xs sm:text-sm font-mono rounded-2xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] leading-relaxed transition-colors"
+                className="w-full p-4 text-xs sm:text-sm font-mono rounded-2xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] leading-relaxed transition-colors"
                 placeholder="Tulis pesan Anda..."
               />
-              <p className="text-[11px] text-[#3B82F6] mt-1">
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
                 Tip: Gunakan tanda bintang (*) untuk menebalkan teks, strip (_) untuk miring.
               </p>
             </div>
@@ -241,7 +241,7 @@ export const WhatsAppCoordinationView: React.FC = () => {
                     handleBroadcastPortal();
                   }}
                   disabled={!message.trim()}
-                  className="bubble-interactive-btn w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#172554] disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
+                  className="sim-btn-primary bubble-interactive-btn w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#172554] disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
                 >
                   <Megaphone className="w-4 h-4" />
                   Kirim Pengumuman Live ke Portal Warga
@@ -253,7 +253,7 @@ export const WhatsAppCoordinationView: React.FC = () => {
                   handleSend();
                 }}
                 disabled={!message.trim()}
-                className="bubble-interactive-btn w-full sm:w-auto flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-700/25 transition-all cursor-pointer"
+                className="bubble-interactive-btn w-full sm:w-auto flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-2xl bg-emerald-600 bg-gradient-to-r from-emerald-600 via-teal-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-700/25 transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 Lanjutkan ke WhatsApp Web / Aplikasi
@@ -264,15 +264,15 @@ export const WhatsAppCoordinationView: React.FC = () => {
 
         {/* Right: Template Shortcuts & Quick Contacts (1 Col) */}
         <div className="space-y-4">
-          <div className="bubble-card bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-4 relative overflow-hidden group">
+          <div className="bubble-card bubble-glass p-4 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-4 relative overflow-hidden group">
             {/* Specular corner highlight */}
-            <div className="absolute top-2 right-2 w-20 h-20 rounded-full bg-white/40 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
+            <div className="absolute top-2 right-2 w-20 h-20 rounded-full bg-white/40 dark:bg-sky-500/10 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
 
             <div className="flex items-center gap-2 relative z-10">
-              <div className="w-7 h-7 rounded-full bg-[#BFD8C0]/30 flex items-center justify-center">
-                <Sparkles className="w-4 h-4 text-[#1D4ED8]" />
+              <div className="w-7 h-7 rounded-full bg-[#DBEAFE] dark:bg-slate-800 flex items-center justify-center">
+                <Sparkles className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
               </div>
-              <h3 className="font-bold text-sm text-[#1D4ED8]">Template Pesan Cepat</h3>
+              <h3 className="font-bold text-sm text-[#1D4ED8] dark:text-sky-300">Template Pesan Cepat</h3>
             </div>
 
             <div className="space-y-2.5 relative z-10">
@@ -285,14 +285,14 @@ export const WhatsAppCoordinationView: React.FC = () => {
                       spawnBubbleRipple(e);
                       setMessage(p.text);
                     }}
-                    className="bubble-interactive-btn w-full p-3 rounded-2xl border border-white/60 dark:border-slate-700/50 bg-white/70 dark:bg-slate-800/70 hover:bg-white text-left transition-all flex items-start gap-3 group shadow-2xs"
+                    className="bubble-interactive-btn w-full p-3 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 bg-white/85 dark:bg-slate-800/75 hover:bg-white dark:hover:bg-slate-800 text-left transition-all flex items-start gap-3 group shadow-2xs cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-[#BFD8C0]/30 group-hover:bg-[#1D4ED8] text-[#1D4ED8] group-hover:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                    <div className="w-8 h-8 rounded-xl bg-[#DBEAFE]/70 dark:bg-slate-700/80 group-hover:bg-[#1D4ED8] text-[#1D4ED8] dark:text-sky-300 group-hover:text-white flex items-center justify-center shrink-0 mt-0.5 transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-[10px] font-bold text-[#3B82F6] uppercase">{p.category}</span>
-                      <p className="text-xs font-bold text-[#1D4ED8] leading-snug">{p.title}</p>
+                      <span className="text-[10px] font-bold text-[#3B82F6] dark:text-sky-400 uppercase">{p.category}</span>
+                      <p className="text-xs font-bold text-[#1D4ED8] dark:text-slate-100 leading-snug">{p.title}</p>
                     </div>
                   </button>
                 );
@@ -301,32 +301,32 @@ export const WhatsAppCoordinationView: React.FC = () => {
           </div>
 
           {/* Quick Directory */}
-          <div className="bubble-card bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-3 relative overflow-hidden group">
+          <div className="bubble-card bubble-glass p-4 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-sm space-y-3 relative overflow-hidden group">
             {/* Specular corner highlight */}
-            <div className="absolute top-2 right-2 w-20 h-20 rounded-full bg-white/40 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
+            <div className="absolute top-2 right-2 w-20 h-20 rounded-full bg-white/40 dark:bg-sky-500/10 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
 
             <div className="flex items-center justify-between relative z-10">
-              <h4 className="font-bold text-xs uppercase tracking-wider text-[#1D4ED8]">Kontak Cepat Aparatur</h4>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#BFD8C0]/30 text-[#1D4ED8] border border-[#BFD8C0]/40">
+              <h4 className="font-bold text-xs uppercase tracking-wider text-[#1D4ED8] dark:text-sky-300">Kontak Cepat Aparatur</h4>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE]/70 dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 border border-[#BFDBFE]/60 dark:border-slate-700">
                 {pengurusList.length} Aparatur
               </span>
             </div>
             <div className="space-y-2 relative z-10">
               {paginatedPengurus.map((p) => (
-                <div key={p.id} className="flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-white/60 dark:border-slate-700/50 shadow-2xs">
+                <div key={p.id} className="flex items-center justify-between text-xs p-2.5 rounded-xl bg-white/85 dark:bg-slate-800/75 border border-[#BFDBFE] dark:border-slate-700/50 shadow-2xs">
                   <div className="truncate pr-2">
-                    <p className="font-bold text-[#1D4ED8] truncate">{p.nama.split(',')[0]}</p>
-                    <p className="text-[10px] text-[#3B82F6] truncate">{p.jabatan}</p>
+                    <p className="font-bold text-[#1D4ED8] dark:text-slate-100 truncate">{p.nama.split(',')[0]}</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400 truncate">{p.jabatan}</p>
                   </div>
                   <button
                     onClick={(e) => {
                       spawnBubbleRipple(e);
                       sendWhatsAppMessage(p.noHp, `Halo ${p.nama}, koordinasi dari Pengurus RW 08.`);
                     }}
-                    className="bubble-interactive-btn p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 shrink-0 transition-colors"
+                    className="bubble-interactive-btn p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-400 shrink-0 transition-colors cursor-pointer"
                     title="Kirim Pesan"
                   >
-                    <MessageCircle className="w-3.5 h-3.5 fill-emerald-600" />
+                    <MessageCircle className="w-3.5 h-3.5 fill-emerald-600 dark:fill-emerald-400" />
                   </button>
                 </div>
               ))}

@@ -47,7 +47,7 @@ export const ThresholdAlertBanner: React.FC<ThresholdAlertBannerProps> = ({
   }
 
   return (
-    <div className="mb-6 rounded-2xl bg-gradient-to-r from-rose-50 via-rose-50/80 to-amber-50 border border-rose-200/80 p-4 shadow-sm relative no-print">
+    <div className="mb-6 rounded-2xl bg-rose-50 dark:bg-rose-950/50 bg-gradient-to-r from-rose-50 via-rose-50/80 to-amber-50 dark:from-rose-950/60 dark:via-rose-950/40 dark:to-amber-950/40 border border-rose-200 dark:border-rose-800/70 p-4 shadow-sm relative no-print">
       <div className="flex items-start justify-between gap-3 sm:gap-4">
         <div className="flex items-start gap-3 sm:gap-3.5 min-w-0 flex-1">
           <div className="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
@@ -59,16 +59,16 @@ export const ThresholdAlertBanner: React.FC<ThresholdAlertBannerProps> = ({
               <span className="px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-600 text-white">
                 Peringatan Ambang Batas
               </span>
-              <span className="text-xs font-semibold text-rose-900">
+              <span className="text-xs font-semibold text-rose-900 dark:text-rose-200">
                 Data kritis terpantau di lingkungan RW 08
               </span>
             </div>
 
             {criticalRTs.length > 0 && (
-              <p className="text-xs sm:text-sm text-slate-700">
+              <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200">
                 <strong>Waspada Demam Berdarah (DBD):</strong>{' '}
                 {criticalRTs.map((c) => (
-                  <span key={c.rt} className="text-rose-700 font-bold">
+                  <span key={c.rt} className="text-rose-700 dark:text-rose-300 font-bold">
                     {c.rt} memiliki ABJ {c.abj}% ({c.positive} rumah positif jentik nyamuk)! Target Kemenkes minimal 95%.
                   </span>
                 ))}
@@ -76,9 +76,9 @@ export const ThresholdAlertBanner: React.FC<ThresholdAlertBannerProps> = ({
             )}
 
             {overloadTPS && (
-              <p className="text-xs text-slate-700">
+              <p className="text-xs text-slate-800 dark:text-slate-200">
                 <strong>Status Kebersihan:</strong> TPS Sentral berada pada status{' '}
-                <span className="text-amber-800 font-bold">{overloadTPS.kondisiTPS}</span>. Perlu pengangkutan armada DLH.
+                <span className="text-amber-800 dark:text-amber-300 font-bold">{overloadTPS.kondisiTPS}</span>. Perlu pengangkutan armada DLH.
               </p>
             )}
 
@@ -100,7 +100,7 @@ export const ThresholdAlertBanner: React.FC<ThresholdAlertBannerProps> = ({
 
               <button
                 onClick={() => onNavigateTab('jumantik')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-800 hover:bg-rose-100 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-xs font-semibold transition-colors cursor-pointer"
               >
                 Lihat Detail Jumantik <ArrowRight className="w-3 h-3" />
               </button>
@@ -110,7 +110,7 @@ export const ThresholdAlertBanner: React.FC<ThresholdAlertBannerProps> = ({
 
         <button
           onClick={() => setDismissed(true)}
-          className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-white/80 transition-colors cursor-pointer"
+          className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           title="Tutup Peringatan"
         >
           <X className="w-4 h-4" />

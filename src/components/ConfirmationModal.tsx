@@ -41,7 +41,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
     info: {
       icon: Info,
       iconBg: 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400',
-      btn: 'bg-[#1D4ED8] hover:bg-[#275380] text-white',
+      btn: 'bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white',
     },
   }[variant];
 
@@ -49,10 +49,10 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto no-print animate-in fade-in">
-      <div className="bubble-glass relative w-full max-w-md my-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-white/60 dark:border-slate-800 shadow-2xl overflow-hidden animate-in zoom-in-95 backdrop-blur-xl">
+      <div className="bubble-glass relative w-full max-w-md my-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#BFDBFE] dark:border-slate-800 shadow-2xl overflow-hidden animate-in zoom-in-95 backdrop-blur-xl">
         <div className="relative p-4 sm:p-6">
           <div className="flex items-start gap-4">
-            <div className={`w-12 h-12 rounded-2xl ${variantStyles.iconBg} flex items-center justify-center shrink-0 shadow-xs border border-white/40 dark:border-white/10`}>
+            <div className={`w-12 h-12 rounded-2xl ${variantStyles.iconBg} flex items-center justify-center shrink-0 shadow-xs border border-slate-200/70 dark:border-white/10`}>
               <Icon className="w-6 h-6" />
             </div>
             <div className="flex-1 min-w-0">

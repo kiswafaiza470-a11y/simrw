@@ -211,9 +211,9 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             {mode === 'verifikasi-surat' ? <CheckSquare className="w-5 h-5 sm:w-6 sm:h-6" /> : <FileText className="w-5 h-5 sm:w-6 sm:h-6" />}
           </div>
           <div className="min-w-0">
@@ -234,7 +234,7 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
               spawnBubbleRipple(e);
               setIsNewModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md cursor-pointer shrink-0 bubble-interactive-btn"
+            className="sim-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] text-white text-xs font-bold shadow-md cursor-pointer shrink-0 bubble-interactive-btn"
           >
             <Plus className="w-4 h-4" />
             <span>Ajukan Surat Baru</span>
@@ -246,12 +246,12 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
       {isWarga && mode === 'surat' && (
         <form
           onSubmit={handleSubmitNew}
-          className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-xs space-y-4"
+          className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-xs space-y-4"
         >
           <h3 className="text-sm font-black text-slate-900 dark:text-slate-100">Formulir Permohonan Surat Pengantar</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div className="relative z-30">
-              <label className="block font-bold mb-1">Jenis Surat *</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Jenis Surat *</label>
               <ModernSelectDropdown
                 value={jenisSurat}
                 onChange={(val) => setJenisSurat(val as any)}
@@ -260,31 +260,31 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
               />
             </div>
             <div>
-              <label className="block font-bold mb-1">NIK Pemohon</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">NIK Pemohon</label>
               <input
                 type="text"
                 placeholder="16 digit NIK sesuai KTP"
                 value={nikPemohon}
                 onChange={(e) => setNikPemohon(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
               />
             </div>
             <div>
-              <label className="block font-bold mb-1">Keperluan *</label>
+              <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Keperluan *</label>
               <input
                 type="text"
                 required
                 placeholder="Contoh: Syarat perpanjangan paspor"
                 value={keperluan}
                 onChange={(e) => setKeperluan(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
               />
             </div>
           </div>
           <div className="flex justify-end">
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-sm cursor-pointer bubble-interactive-btn"
+              className="sim-btn-primary px-5 py-2.5 rounded-full bg-[#1D4ED8] text-white text-xs font-bold shadow-sm cursor-pointer bubble-interactive-btn"
             >
               Kirim Pengajuan Surat
             </button>
@@ -313,7 +313,7 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
       </div>
 
       {/* Search, Status, Type & Sort Filter */}
-      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800">
+      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <ModernSearchInput
             value={search}
@@ -371,7 +371,7 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
       </div>
 
       {/* Table */}
-      <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-xs border-collapse">
             <thead>
@@ -394,13 +394,13 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
                   </td>
                   <td className="py-3 px-4">
                     <p className="font-bold text-slate-800 dark:text-slate-200">{item.namaPemohon}</p>
-                    <p className="text-[10px] text-slate-500">{item.rt} • NIK {item.nikPemohon}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400">{item.rt} • NIK {item.nikPemohon}</p>
                   </td>
                   <td className="py-3 px-4 text-slate-600 dark:text-slate-300 max-w-xs">{item.keperluan}</td>
                   <td className="py-3 px-4 space-y-1">
                     {getStatusBadge(item.status)}
                     {item.catatanVerifikator && (
-                      <p className="text-[10px] text-slate-500 italic">{item.catatanVerifikator}</p>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400 italic">{item.catatanVerifikator}</p>
                     )}
                   </td>
                   <td className="py-3 px-4">
@@ -428,7 +428,7 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
                         <button
                           type="button"
                           onClick={() => openVerifyModal(item)}
-                          className="px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-cyan-400 font-bold text-[11px] hover:bg-[#DBEAFE] cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-cyan-400 font-bold text-[11px] hover:bg-[#DBEAFE] dark:hover:bg-slate-700 cursor-pointer"
                         >
                           Verifikasi
                         </button>
@@ -470,8 +470,8 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
 
       {/* Modal Ajukan Surat */}
       {isNewModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-5 py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Ajukan Surat Baru</h3>
               <button type="button" onClick={() => setIsNewModalOpen(false)} className="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
@@ -480,8 +480,8 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
             </div>
             <form onSubmit={handleSubmitNew} className="p-5 space-y-3.5 text-xs">
               <div>
-                <label className="block font-bold mb-1">Jenis Surat *</label>
-                <select value={jenisSurat} onChange={(e) => setJenisSurat(e.target.value as any)} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800">
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Jenis Surat *</label>
+                <select value={jenisSurat} onChange={(e) => setJenisSurat(e.target.value as any)} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100">
                   <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
                   <option value="Surat Pengantar KTP / KK">Surat Pengantar KTP / KK</option>
                   <option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
@@ -491,18 +491,18 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
                 </select>
               </div>
               <div>
-                <label className="block font-bold mb-1">NIK Pemohon</label>
-                <input type="text" value={nikPemohon} onChange={(e) => setNikPemohon(e.target.value)} placeholder="3276..." className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800" />
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">NIK Pemohon</label>
+                <input type="text" value={nikPemohon} onChange={(e) => setNikPemohon(e.target.value)} placeholder="3276..." className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100" />
               </div>
               <div>
-                <label className="block font-bold mb-1">Keperluan *</label>
-                <textarea rows={3} required value={keperluan} onChange={(e) => setKeperluan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800" />
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Keperluan *</label>
+                <textarea rows={3} required value={keperluan} onChange={(e) => setKeperluan(e.target.value)} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100" />
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button type="button" onClick={() => setIsNewModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 font-semibold cursor-pointer">
+                <button type="button" onClick={() => setIsNewModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer">
                   Batal
                 </button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">
+                <button type="submit" className="sim-btn-primary px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold cursor-pointer">
                   Kirim Pengajuan
                 </button>
               </div>
@@ -513,8 +513,8 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
 
       {/* Modal Verifikasi Surat (Pengurus RW / Admin) */}
       {verifyItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-5 py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <h3 className="font-bold text-sm">Verifikasi Surat: {verifyItem.namaPemohon}</h3>
               <button type="button" onClick={() => setVerifyItem(null)} className="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
@@ -527,16 +527,16 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
                 <p className="text-slate-600 dark:text-slate-300 mt-1">{verifyItem.keperluan}</p>
               </div>
               <div>
-                <label className="block font-bold mb-1">Keputusan Verifikasi</label>
-                <select value={verifyStatus} onChange={(e) => setVerifyStatus(e.target.value as any)} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800">
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Keputusan Verifikasi</label>
+                <select value={verifyStatus} onChange={(e) => setVerifyStatus(e.target.value as any)} className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100">
                   <option value="Diproses">Diproses</option>
                   <option value="Disetujui">Disetujui (Terbitkan Nomor Surat)</option>
                   <option value="Ditolak">Ditolak</option>
                 </select>
               </div>
               <div>
-                <label className="block font-bold mb-1">
-                  Catatan Verifikator {verifyStatus === 'Ditolak' && <span className="text-rose-600">* (Wajib saat menolak)</span>}
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  Catatan Verifikator {verifyStatus === 'Ditolak' && <span className="text-rose-600 dark:text-rose-400">* (Wajib saat menolak)</span>}
                 </label>
                 <textarea
                   rows={2}
@@ -544,14 +544,14 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
                   value={verifyNote}
                   onChange={(e) => setVerifyNote(e.target.value)}
                   placeholder={verifyStatus === 'Ditolak' ? 'Jelaskan alasan penolakan / berkas yang perlu dilengkapi...' : 'Contoh: Surat dapat diunduh atau diambil di sekretariat RW.'}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button type="button" onClick={() => setVerifyItem(null)} className="px-4 py-2 rounded-xl border border-slate-200 font-semibold cursor-pointer">
+                <button type="button" onClick={() => setVerifyItem(null)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer">
                   Batal
                 </button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">
+                <button type="submit" className="sim-btn-primary px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold cursor-pointer">
                   Simpan Status Surat
                 </button>
               </div>
@@ -562,9 +562,9 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
 
       {/* Modal Detail & Progres 3 Langkah */}
       {detailItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
+            <div className="px-5 py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm">{detailItem.jenisSurat}</h3>
                 <p className="text-[11px] text-blue-100 font-mono">
@@ -650,7 +650,7 @@ export const SuratServiceView: React.FC<SuratServiceViewProps> = ({ mode }) => {
                 <button
                   type="button"
                   onClick={() => setDetailItem(null)}
-                  className="px-4 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer"
+                  className="sim-btn-primary px-4 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer"
                 >
                   Tutup
                 </button>

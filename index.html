@@ -2,10 +2,10 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>SIM-RW Terpadu - Sistem Manajemen RW & Layanan Warga</title>
     <meta name="description" content="Sistem Informasi & Manajemen Data Terpadu Pengurus RW, Jumantik, PKK & Dasawisma, Keamanan, Kebersihan, Manajemen Aset, dan Evaluasi Kinerja dengan sinkronisasi offline & notifikasi WhatsApp." />
-    <meta name="theme-color" content="#3368A0" />
+    <meta name="theme-color" content="#1D4ED8" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -28,11 +28,13 @@
           var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
           document.documentElement.classList.toggle('dark', isDark);
           document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F172A' : '#1D4ED8');
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="font-sans antialiased bg-[#EFF6FF] dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+  <body class="font-sans antialiased bg-[#EFF6FF] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

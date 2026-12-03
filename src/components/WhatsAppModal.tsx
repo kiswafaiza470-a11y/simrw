@@ -86,9 +86,9 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 p-3 sm:p-4 backdrop-blur-sm overflow-y-auto no-print animate-in fade-in">
-      <div className="bubble-glass relative w-full max-w-2xl rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/60 dark:border-slate-800 overflow-hidden my-auto backdrop-blur-xl animate-in zoom-in-95">
+      <div className="bubble-glass relative w-full max-w-2xl rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-800 overflow-hidden my-auto backdrop-blur-xl animate-in zoom-in-95">
         {/* Modal Header */}
-        <div className="relative px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] via-[#4A7C59] to-[#3B82F6] text-white flex items-center justify-between gap-2 shadow-xs">
+        <div className="relative px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#4A7C59] to-[#3B82F6] text-white flex items-center justify-between gap-2 shadow-xs">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-2xl bg-white/20 backdrop-blur-xs border border-white/30 flex items-center justify-center shadow-xs shrink-0">
               <MessageCircle className="w-5 h-5 fill-white text-white" />
@@ -189,11 +189,11 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
           {/* Preset Templates */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-              <label className="text-xs font-bold text-[#1D4ED8] uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <label className="text-xs font-bold text-[#1D4ED8] dark:text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#3B82F6] dark:text-sky-400" />
                 Template Cepat
               </label>
-              <span className="text-[11px] text-[#3B82F6]">Klik untuk menggunakan template</span>
+              <span className="text-[11px] text-[#3B82F6] dark:text-sky-400">Klik untuk menggunakan template</span>
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1">
               {templates.map((tpl) => (
@@ -219,7 +219,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-xs text-[#3B82F6] hover:text-[#1D4ED8] flex items-center gap-1 cursor-pointer"
+                className="text-xs text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 flex items-center gap-1 cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Tersalin' : 'Salin Teks'}
@@ -230,7 +230,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
               value={message ?? ''}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tulis pesan pengumuman atau koordinasi di sini..."
-              className="w-full p-3.5 text-xs sm:text-sm font-mono rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] leading-relaxed shadow-inner"
+              className="w-full p-3.5 text-xs sm:text-sm font-mono rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] leading-relaxed shadow-inner"
             />
           </div>
         </div>
@@ -255,7 +255,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
               handleSend();
             }}
             disabled={!message.trim()}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#1ebd5b] hover:to-[#0f7267] disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition-all cursor-pointer bubble-interactive-btn"
+            className="flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#128C7E] bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#1ebd5b] hover:to-[#0f7267] disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition-all cursor-pointer bubble-interactive-btn"
           >
             <MessageCircle className="w-4 h-4 fill-white" />
             Buka di WhatsApp

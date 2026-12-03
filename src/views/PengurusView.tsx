@@ -259,12 +259,12 @@ export const PengurusView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-sky-400 tracking-tight">
               Data Pengurus & Pamong Rukun Warga (RW 08)
             </h2>
             <span className="w-2.5 h-2.5 rounded-full bg-[#3B82F6] animate-ping" />
           </div>
-          <p className="text-xs sm:text-sm text-[#3B82F6] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#3B82F6] dark:text-slate-300 mt-0.5">
             Daftar struktur organisasi, masa bakti, peran khusus (Jumantik, Dasawisma, Karang Taruna), dan kontak koordinasi
           </p>
         </div>
@@ -275,7 +275,7 @@ export const PengurusView: React.FC = () => {
               spawnBubbleRipple(e);
               handleOpenAdd();
             }}
-            className="bubble-interactive-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
+            className="sim-btn-primary bubble-interactive-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Tambah Pengurus Baru
@@ -284,7 +284,7 @@ export const PengurusView: React.FC = () => {
       </div>
 
       {/* Filter & Batch Actions Bar with Glassmorphic Bubble styling */}
-      <div className="bubble-glass-soft p-4 rounded-2xl border border-white/60 dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
+      <div className="bubble-glass-soft p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
             {/* Select All Checkbox */}
@@ -358,18 +358,18 @@ export const PengurusView: React.FC = () => {
 
       {/* Multi-delete floating action bar */}
       {selectedIds.length > 0 && canEdit && (
-        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 bg-rose-50/80 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 relative z-10 backdrop-blur-md shadow-sm">
+        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 relative z-10 backdrop-blur-md shadow-sm">
           <div className="flex items-center gap-2">
             <span className="w-6 h-6 rounded-full bg-[#1D4ED8] text-white text-xs font-bold flex items-center justify-center shadow-xs">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-[#1D4ED8]">Data pengurus dipilih</span>
+            <span className="text-xs font-bold text-[#1D4ED8] dark:text-rose-200">Data pengurus dipilih</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelectedIds([])}
-              className="px-3 py-1.5 rounded-lg border border-[#DBEAFE] bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
             >
               Batal
             </button>
@@ -378,7 +378,7 @@ export const PengurusView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleDeleteSelected();
               }}
-              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Hapus Terpilih ({selectedIds.length})
@@ -396,12 +396,12 @@ export const PengurusView: React.FC = () => {
               key={p.id}
               className={`bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between relative overflow-hidden backdrop-blur-md ${
                 isSelected
-                  ? 'border-[#1D4ED8] ring-2 ring-[#3B82F6]/40 shadow-md bg-white/95'
-                  : 'border-white/70 hover:border-[#3B82F6]/50 shadow-sm'
+                  ? 'border-[#1D4ED8] ring-2 ring-[#3B82F6]/40 shadow-md bg-white/95 dark:bg-slate-800/95'
+                  : 'border-[#BFDBFE] dark:border-slate-700/60 hover:border-[#3B82F6]/50 dark:hover:border-sky-500/50 shadow-sm'
               }`}
             >
               {/* Decorative top-right bubble sheen */}
-              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-gradient-to-br from-[#3B82F6]/15 via-white/20 to-transparent blur-xs pointer-events-none" />
+              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-gradient-to-br from-[#3B82F6]/15 via-white/20 dark:via-sky-500/10 to-transparent blur-xs pointer-events-none" />
 
               <div className="space-y-3 relative z-10">
                 <div className="flex items-start justify-between gap-3">
@@ -414,10 +414,10 @@ export const PengurusView: React.FC = () => {
                           spawnBubbleRipple(e);
                           handleToggleSelect(p.id);
                         }}
-                        className="mt-0.5 text-[#3B82F6] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                        className="mt-0.5 text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
                       >
                         {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#1D4ED8]" />
+                          <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
@@ -425,62 +425,62 @@ export const PengurusView: React.FC = () => {
                     )}
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] border border-[#1D4ED8]/20">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1D4ED8]/10 dark:bg-sky-900/50 text-[#1D4ED8] dark:text-sky-300 border border-[#1D4ED8]/20 dark:border-sky-700/50">
                           {p.rt} • {p.periode}
                         </span>
                         {p.roleType && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3B82F6]/15 text-[#1D4ED8] border border-[#3B82F6]/30">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3B82F6]/15 dark:bg-blue-900/40 text-[#1D4ED8] dark:text-blue-300 border border-[#3B82F6]/30 dark:border-blue-700/50">
                             {p.roleType}
                           </span>
                         )}
                       </div>
-                      <h3 className="font-extrabold text-sm sm:text-base text-[#1D4ED8] mt-1.5 leading-snug">
+                      <h3 className="font-extrabold text-sm sm:text-base text-[#1D4ED8] dark:text-slate-100 mt-1.5 leading-snug">
                         {p.nama}
                       </h3>
-                      <p className="text-xs font-bold text-[#3B82F6]">{p.jabatan}</p>
+                      <p className="text-xs font-bold text-[#3B82F6] dark:text-sky-400">{p.jabatan}</p>
                     </div>
                   </div>
                   <span
                     className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0 shadow-2xs ${
                       p.statusKeaktifan === 'Aktif'
-                        ? 'bg-emerald-100/80 text-emerald-800 border border-emerald-300'
-                        : 'bg-slate-100 text-slate-600 border border-slate-300'
+                        ? 'bg-emerald-100/80 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600'
                     }`}
                   >
                     {p.statusKeaktifan}
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-600 line-clamp-2 bg-white/60 p-2.5 rounded-xl border border-[#DBEAFE]/50 backdrop-blur-xs">
-                  <strong className="text-[#1D4ED8]">Tupoksi:</strong> {p.tugasUtama}
+                <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 bg-white/60 dark:bg-slate-800/70 p-2.5 rounded-xl border border-[#DBEAFE]/50 dark:border-slate-700/60 backdrop-blur-xs">
+                  <strong className="text-[#1D4ED8] dark:text-sky-400">Tupoksi:</strong> {p.tugasUtama}
                 </p>
 
-                <div className="space-y-1.5 text-xs text-slate-500">
+                <div className="space-y-1.5 text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#3B82F6]" />
-                    <span className="font-medium text-slate-700">{p.noHp}</span>
+                    <Phone className="w-3.5 h-3.5 text-[#3B82F6] dark:text-sky-400" />
+                    <span className="font-medium text-slate-700 dark:text-slate-200">{p.noHp}</span>
                   </div>
                   <div className="flex items-center justify-between pt-1">
-                    <span className="text-[11px] text-slate-500">Tingkat Kehadiran Rapat:</span>
-                    <span className="text-xs font-bold text-[#1D4ED8]">{p.kehadiranRapatPersen}%</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Tingkat Kehadiran Rapat:</span>
+                    <span className="text-xs font-bold text-[#1D4ED8] dark:text-sky-400">{p.kehadiranRapatPersen}%</span>
                   </div>
-                  <div className="w-full bg-[#DBEAFE]/40 rounded-full h-1.5 overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] rounded-full" style={{ width: `${p.kehadiranRapatPersen}%` }} />
+                  <div className="w-full bg-[#DBEAFE]/40 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                    <div className="h-full bg-[#1D4ED8] bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] rounded-full" style={{ width: `${p.kehadiranRapatPersen}%` }} />
                   </div>
                 </div>
               </div>
 
               {/* Bottom Actions: Single Edit & Single Delete */}
-              <div className="pt-3.5 mt-3.5 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2 relative z-10">
+              <div className="pt-3.5 mt-3.5 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 relative z-10">
                 <button
                   onClick={(e) => {
                     spawnBubbleRipple(e);
                     const text = `Halo Yth. ${p.jabatan} (${p.nama}), saya ingin berkoordinasi terkait urusan administrasi/kegiatan RW 08.`;
                     sendWhatsAppMessage(p.noHp, text);
                   }}
-                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-[#DBEAFE] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                  className="group bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-[#1D4ED8] dark:hover:bg-[#1D4ED8] text-[#1D4ED8] dark:text-sky-300 hover:text-white dark:hover:text-white border border-[#DBEAFE] dark:border-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 fill-[#1D4ED8] group-hover:fill-white text-[#1D4ED8]" />
+                  <MessageCircle className="w-3.5 h-3.5 fill-current" />
                   Chat WhatsApp
                 </button>
 
@@ -491,7 +491,7 @@ export const PengurusView: React.FC = () => {
                         spawnBubbleRipple(e);
                         handleOpenEdit(p);
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 hover:text-[#1D4ED8] hover:bg-white/80 transition-colors cursor-pointer"
+                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title="Edit Pengurus"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -506,7 +506,7 @@ export const PengurusView: React.FC = () => {
                           name: p.nama,
                         });
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
                       title="Hapus Satuan"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -532,8 +532,8 @@ export const PengurusView: React.FC = () => {
       {/* Add / Edit Modal with Bubble Glassmorphism */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-sm overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between relative z-10">
+          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 overflow-hidden my-auto relative max-h-[92dvh] overflow-y-auto">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between relative z-10">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
                 <h3 className="font-bold text-base">
@@ -550,30 +550,30 @@ export const PengurusView: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 relative z-10">
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Lengkap & Gelar</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Nama Lengkap & Gelar</label>
                 <input
                   type="text"
                   required
                   value={formData.nama}
                   onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
                   placeholder="Contoh: Bpk. H. Bambang Sutrisno, M.Si"
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white/80"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 focus:outline-[#1D4ED8] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
 
               {/* ROLE (JABATAN/HAK AKSES) DROPDOWN WITH JUMANTIK, DASAWISMA, DAN KARANG TARUNA */}
-              <div className="p-3.5 rounded-2xl bg-[#3B82F6]/10 border border-[#DBEAFE] space-y-3">
+              <div className="p-3.5 rounded-2xl bg-[#3B82F6]/10 dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
                 <div>
-                  <label className="block text-xs font-black text-[#1D4ED8] mb-1">
+                  <label className="block text-xs font-black text-[#1D4ED8] dark:text-sky-400 mb-1">
                     Pilihan Role (Jabatan / Hak Akses)
                   </label>
-                  <p className="text-[11px] text-[#3B82F6] mb-2">
+                  <p className="text-[11px] text-[#3B82F6] dark:text-slate-300 mb-2">
                     Pilih kategori peran untuk menyesuaikan tugas dan wewenang pengurus:
                   </p>
                   <select
                     value={formData.roleType || 'Ketua RW'}
                     onChange={(e) => handleRoleChange(e.target.value)}
-                    className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] bg-white text-[#1D4ED8] focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-slate-100 focus:outline-[#1D4ED8]"
                   >
                     <option value="Jumantik">⭐ Jumantik (Kader / Koordinator Pemantau Jentik)</option>
                     <option value="Dasawisma">⭐ Dasawisma (Kader / Penggerak PKK)</option>
@@ -590,26 +590,26 @@ export const PengurusView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Jabatan Spesifik</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Nama Jabatan Spesifik</label>
                   <input
                     type="text"
                     required
                     value={formData.jabatan}
                     onChange={(e) => setFormData({ ...formData, jabatan: e.target.value })}
                     placeholder="Contoh: Koordinator Jumantik RW / Ketua Dasawisma RT 02"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] bg-white focus:outline-[#1D4ED8]"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Wilayah RT</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Wilayah RT</label>
                   <select
                     value={formData.rt}
                     disabled={Boolean(lockedRt)}
                     onChange={(e) => setFormData({ ...formData, rt: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 focus:outline-[#1D4ED8] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {allRTs.map((rt) => (
                       <option key={rt} value={rt}>{rt}</option>
@@ -618,13 +618,13 @@ export const PengurusView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Status Keaktifan</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Status Keaktifan</label>
                   <select
                     value={formData.statusKeaktifan}
                     onChange={(e) =>
                       setFormData({ ...formData, statusKeaktifan: e.target.value as 'Aktif' | 'Cuti' | 'Purna' })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 focus:outline-[#1D4ED8] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   >
                     <option value="Aktif">Aktif</option>
                     <option value="Cuti">Cuti</option>
@@ -635,38 +635,38 @@ export const PengurusView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">No. WhatsApp</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">No. WhatsApp</label>
                   <input
                     type="text"
                     required
                     value={formData.noHp}
                     onChange={(e) => setFormData({ ...formData, noHp: e.target.value })}
                     placeholder="08123456789"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 focus:outline-[#1D4ED8] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Masa Bakti</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Masa Bakti</label>
                   <input
                     type="text"
                     value={formData.periode}
                     onChange={(e) => setFormData({ ...formData, periode: e.target.value })}
                     placeholder="2024 - 2027"
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 focus:outline-[#1D4ED8] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Tugas Pokok & Fungsi (Tupoksi)</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Tugas Pokok & Fungsi (Tupoksi)</label>
                 <textarea
                   rows={3}
                   required
                   value={formData.tugasUtama}
                   onChange={(e) => setFormData({ ...formData, tugasUtama: e.target.value })}
                   placeholder="Ringkasan tugas utama pengurus..."
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-[#1D4ED8] bg-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 focus:outline-[#1D4ED8] bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
 
@@ -674,14 +674,14 @@ export const PengurusView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
+                  className="bubble-interactive-btn px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
                 >
                   Simpan Data
                 </button>

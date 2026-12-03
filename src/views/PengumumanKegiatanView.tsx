@@ -274,7 +274,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
     if (prio === 'Penting') {
       return 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800';
     }
-    return 'bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6] border-[#DBEAFE] dark:border-slate-700';
+    return 'bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border-[#DBEAFE] dark:border-slate-700';
   };
 
   const getEventStatusBadge = (status: KegiatanRecord['status']) => {
@@ -294,7 +294,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
       {/* Header */}
       <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-12 h-12 shrink-0 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             <IconMain className="w-6 h-6" />
           </div>
           <div className="min-w-0">
@@ -302,7 +302,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
               <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100">
                 {mode === 'pengumuman' ? 'Papan Pengumuman Resmi RW 08' : 'Agenda & Jadwal Kegiatan RW 08'}
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6] border border-[#DBEAFE] dark:border-slate-700">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700">
                 {canManage ? 'Kelola Informasi' : 'Informasi Warga'}
               </span>
             </div>
@@ -321,7 +321,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
               if (mode === 'pengumuman') openNewAnn();
               else openNewEvent();
             }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 hover:opacity-95 transition-all cursor-pointer shrink-0 bubble-interactive-btn"
+            className="sim-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 hover:opacity-95 transition-all cursor-pointer shrink-0 bubble-interactive-btn"
           >
             <Plus className="w-4 h-4" />
             <span>{mode === 'pengumuman' ? 'Terbitkan Pengumuman' : 'Tambah Agenda Kegiatan'}</span>
@@ -330,7 +330,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
       </div>
 
       {/* Filter Bar */}
-      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800">
+      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <ModernSearchInput
             value={search}
@@ -425,7 +425,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
                         </span>
                       )}
                     </div>
-                    <span className="text-[11px] text-slate-400">{item.tanggal}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400">{item.tanggal}</span>
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100">{item.judul}</h3>
                   <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line line-clamp-4">{item.isi}</p>
@@ -480,7 +480,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
       ) : viewMode === 'calendar' ? (
         <div className="space-y-5">
           {Object.entries(groupedCalendarEvents).map(([monthLabel, events]) => (
-            <div key={monthLabel} className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 space-y-3">
+            <div key={monthLabel} className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 space-y-3">
               <h3 className="text-sm font-black text-[#1D4ED8] dark:text-cyan-400 flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
                 {monthLabel} ({events.length} Agenda)
@@ -507,7 +507,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
                       <button
                         type="button"
                         onClick={() => setDetailEvent(ev)}
-                        className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold hover:bg-[#EFF6FF] hover:text-[#1D4ED8] cursor-pointer"
+                        className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold hover:bg-[#EFF6FF] dark:hover:bg-slate-700 hover:text-[#1D4ED8] dark:hover:text-sky-300 cursor-pointer"
                       >
                         Detail
                       </button>
@@ -528,7 +528,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6]">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400">
                       {ev.kategori}
                     </span>
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getEventStatusBadge(ev.status)}`}>
@@ -539,21 +539,21 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
                     <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-100">{ev.judul}</h3>
                     <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed line-clamp-3">{ev.deskripsi}</p>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-400 bg-[#EFF6FF]/60 dark:bg-slate-800/60 p-3 rounded-2xl">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-slate-300 bg-[#EFF6FF]/60 dark:bg-slate-800/60 p-3 rounded-2xl">
                     <span className="flex items-center gap-1.5">
-                      <CalendarDays className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                      <CalendarDays className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" />
                       <strong>{ev.tanggal}</strong>
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#3B82F6]" />
+                      <Clock className="w-3.5 h-3.5 text-[#3B82F6] dark:text-sky-400" />
                       {ev.waktu}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" />
                       {ev.lokasi}
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
+                      <UserCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       PJ: {ev.penanggungJawab}
                     </span>
                   </div>
@@ -608,7 +608,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
       {/* Modal Pengumuman */}
       {isAnnModalOpen && canManage && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-5 py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <h3 className="font-bold text-sm sm:text-base">
                 {editingAnn ? 'Edit Pengumuman' : 'Terbitkan Pengumuman Baru'}
@@ -687,7 +687,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold cursor-pointer"
+                  className="sim-btn-primary px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold cursor-pointer"
                 >
                   Simpan Pengumuman
                 </button>
@@ -700,7 +700,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
       {/* Modal Kegiatan */}
       {isEventModalOpen && canManage && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-5 py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <h3 className="font-bold text-sm sm:text-base">
                 {editingEvent ? 'Edit Agenda Kegiatan' : 'Tambah Agenda Kegiatan RW'}
@@ -808,7 +808,7 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold cursor-pointer"
+                  className="sim-btn-primary px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold cursor-pointer"
                 >
                   Simpan Agenda
                 </button>
@@ -819,9 +819,9 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
       )}
       {/* Detail Modal Pengumuman */}
       {detailAnn && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
+            <div className="px-5 py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm">{detailAnn.judul}</h3>
                 <p className="text-[11px] text-blue-100">{detailAnn.kategori} • {detailAnn.tanggal}</p>
@@ -835,11 +835,11 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
                 <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${getPriorityBadge(detailAnn.prioritas)}`}>
                   {detailAnn.prioritas}
                 </span>
-                <span className="text-slate-500">Oleh: <strong>{detailAnn.penulisNama}</strong> ({detailAnn.penulisRole})</span>
+                <span className="text-slate-500 dark:text-slate-400">Oleh: <strong className="text-slate-700 dark:text-slate-200">{detailAnn.penulisNama}</strong> ({detailAnn.penulisRole})</span>
               </div>
               <p className="text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">{detailAnn.isi}</p>
               <div className="flex justify-end">
-                <button type="button" onClick={() => setDetailAnn(null)} className="px-4 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">
+                <button type="button" onClick={() => setDetailAnn(null)} className="sim-btn-primary px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold cursor-pointer">
                   Tutup
                 </button>
               </div>
@@ -850,9 +850,9 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
 
       {/* Detail Modal Agenda Kegiatan */}
       {detailEvent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
+            <div className="px-5 py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-sm">{detailEvent.judul}</h3>
                 <p className="text-[11px] text-blue-100">{detailEvent.kategori} • {detailEvent.tanggal}</p>
@@ -862,16 +862,16 @@ export const PengumumanKegiatanView: React.FC<PengumumanKegiatanViewProps> = ({ 
               </button>
             </div>
             <div className="p-5 space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#EFF6FF]/70 dark:bg-slate-800/60 border border-[#DBEAFE] dark:border-slate-700">
-                <div><span className="text-[10px] text-slate-400 block">Tanggal & Waktu</span><strong>{detailEvent.tanggal} ({detailEvent.waktu})</strong></div>
-                <div><span className="text-[10px] text-slate-400 block">Status</span><strong>{detailEvent.status}</strong></div>
-                <div><span className="text-[10px] text-slate-400 block">Lokasi</span><strong>{detailEvent.lokasi}</strong></div>
-                <div><span className="text-[10px] text-slate-400 block">Penanggung Jawab</span><strong>{detailEvent.penanggungJawab}</strong></div>
-                <div className="col-span-2"><span className="text-[10px] text-slate-400 block">Wilayah Terkait</span><strong>{detailEvent.rtTerkait}</strong></div>
+              <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[#EFF6FF]/70 dark:bg-slate-800/60 border border-[#DBEAFE] dark:border-slate-700 text-slate-900 dark:text-slate-100">
+                <div><span className="text-[10px] text-slate-500 dark:text-slate-400 block">Tanggal & Waktu</span><strong>{detailEvent.tanggal} ({detailEvent.waktu})</strong></div>
+                <div><span className="text-[10px] text-slate-500 dark:text-slate-400 block">Status</span><strong>{detailEvent.status}</strong></div>
+                <div><span className="text-[10px] text-slate-500 dark:text-slate-400 block">Lokasi</span><strong>{detailEvent.lokasi}</strong></div>
+                <div><span className="text-[10px] text-slate-500 dark:text-slate-400 block">Penanggung Jawab</span><strong>{detailEvent.penanggungJawab}</strong></div>
+                <div className="col-span-2"><span className="text-[10px] text-slate-500 dark:text-slate-400 block">Wilayah Terkait</span><strong>{detailEvent.rtTerkait}</strong></div>
               </div>
               <p className="text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">{detailEvent.deskripsi}</p>
               <div className="flex justify-end">
-                <button type="button" onClick={() => setDetailEvent(null)} className="px-4 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">
+                <button type="button" onClick={() => setDetailEvent(null)} className="sim-btn-primary px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold cursor-pointer">
                   Tutup
                 </button>
               </div>

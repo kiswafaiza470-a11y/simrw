@@ -120,10 +120,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
-      <div className="bubble-glass rounded-3xl shadow-2xl border border-white/60 dark:border-slate-800 w-full max-w-lg overflow-hidden flex flex-col max-h-[92dvh] my-auto relative z-10 backdrop-blur-xl">
+      <div className="bubble-glass rounded-3xl shadow-2xl border border-[#BFDBFE] dark:border-slate-800 w-full max-w-lg overflow-hidden flex flex-col max-h-[92dvh] my-auto relative z-10 backdrop-blur-xl">
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-[#1D4ED8] via-[#3d74ac] to-[#3B82F6] px-4 sm:px-6 py-4 sm:py-5 text-white flex items-center justify-between gap-2 relative overflow-hidden">
-          <div className="absolute top-0 inset-x-0 h-1/2 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
+        <div className="bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#3B82F6] px-4 sm:px-6 py-4 sm:py-5 text-white flex items-center justify-between gap-2 relative overflow-hidden">
+          <div className="absolute top-0 inset-x-0 h-1/2 bg-white/10 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
           <div className="relative z-10 flex items-center gap-3 min-w-0">
             <div className="relative w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center ring-2 ring-white/30 overflow-hidden shadow-xs shrink-0">
               <Shield className="w-5 h-5 text-white relative z-10" />
@@ -147,7 +147,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Tab Selector with Animated Bubble Capsule */}
-        <div className="p-2 bg-[#EFF6FF]/80 dark:bg-slate-900/80 backdrop-blur-xs border-b border-[#DBEAFE] dark:border-slate-800 flex gap-1.5">
+        <div className="p-2.5 bg-[#EFF6FF]/80 dark:bg-slate-900/80 backdrop-blur-xs border-b border-[#DBEAFE] dark:border-slate-800 grid grid-cols-1 min-[380px]:grid-cols-2 gap-2">
           <button
             type="button"
             onClick={(e) => {
@@ -156,13 +156,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setErrorMsg(null);
               setSuccessMsg(null);
             }}
-            className={`flex-1 py-2.5 text-xs font-bold rounded-2xl transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer bubble-interactive-btn ${
+            className={`w-full py-2.5 px-3.5 min-h-[44px] text-xs font-bold rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer bubble-interactive-btn ${
               mode === 'login'
-                ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/50'
+                ? 'sim-btn-primary bg-[#1D4ED8] text-white shadow-md shadow-[#1D4ED8]/25'
+                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/70'
             }`}
           >
-            <LogIn className="w-4 h-4" />
+            <LogIn className="w-4 h-4 shrink-0" />
             <span>Masuk Akun</span>
           </button>
           <button
@@ -173,13 +173,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setErrorMsg(null);
               setSuccessMsg(null);
             }}
-            className={`flex-1 py-2.5 text-xs font-bold rounded-2xl transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer bubble-interactive-btn ${
+            className={`w-full py-2.5 px-3.5 min-h-[44px] text-xs font-bold rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer bubble-interactive-btn ${
               mode === 'register'
-                ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/25'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 hover:bg-white/50'
+                ? 'sim-btn-primary bg-[#1D4ED8] text-white shadow-md shadow-[#1D4ED8]/25'
+                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/70'
             }`}
           >
-            <UserPlus className="w-4 h-4" />
+            <UserPlus className="w-4 h-4 shrink-0" />
             <span>Daftar Akun Baru</span>
           </button>
         </div>
@@ -187,14 +187,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Feedback Messages */}
         <div className="px-4 sm:px-6 pt-3 sm:pt-4">
           {errorMsg && (
-            <div className="p-3 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#1D4ED8] text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-[#3B82F6]" />
+            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
               <span>{errorMsg}</span>
             </div>
           )}
           {successMsg && (
-            <div className="p-3 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-[#1D4ED8] text-xs flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 shrink-0 text-[#3B82F6]" />
+            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs flex items-center gap-2">
+              <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -241,7 +241,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="submit"
                 disabled={isLoading}
                 onClick={(e) => spawnBubbleRipple(e)}
-                className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white font-bold text-sm shadow-md shadow-[#1D4ED8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 bubble-interactive-btn"
+                className="sim-btn-primary w-full py-3 px-4 min-h-[46px] rounded-2xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold text-sm shadow-md shadow-[#1D4ED8]/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 bubble-interactive-btn"
               >
                 {isLoading ? (
                   <span>Memverifikasi...</span>
@@ -330,7 +330,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   type="submit"
                   disabled={isLoading}
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white font-bold text-sm shadow-md shadow-[#1D4ED8]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 bubble-interactive-btn"
+                  className="sim-btn-primary w-full py-3 px-4 min-h-[46px] rounded-2xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold text-sm shadow-md shadow-[#1D4ED8]/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50 bubble-interactive-btn"
                 >
                   {isLoading ? (
                     <span>Menyimpan ke Database...</span>
@@ -347,7 +347,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-4 sm:px-6 py-3 bg-[#EFF6FF] dark:bg-slate-900/90 border-t border-[#DBEAFE] dark:border-slate-800 text-center text-[11px] text-[#3B82F6] dark:text-slate-400">
+        <div className="px-4 sm:px-6 py-3 bg-[#EFF6FF] dark:bg-slate-900/90 border-t border-[#DBEAFE] dark:border-slate-800 text-center text-[11px] text-slate-600 dark:text-slate-400">
           Semua data pengguna tersimpan aman di Database SQLite dan terenkripsi menggunakan bcrypt.
         </div>
       </div>

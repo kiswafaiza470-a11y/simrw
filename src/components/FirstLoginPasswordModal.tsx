@@ -64,9 +64,9 @@ export const FirstLoginPasswordModal: React.FC<FirstLoginPasswordModalProps> = (
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-      <div className="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
-        <div className="px-6 py-5 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-start justify-between gap-3">
+    <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+      <div className="w-full max-w-md max-h-[92dvh] my-auto overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-700 shadow-2xl animate-in zoom-in-95 duration-200">
+        <div className="px-6 py-5 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
@@ -119,7 +119,7 @@ export const FirstLoginPasswordModal: React.FC<FirstLoginPasswordModalProps> = (
               <button
                 type="button"
                 onClick={() => setShowCurrent((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -144,7 +144,7 @@ export const FirstLoginPasswordModal: React.FC<FirstLoginPasswordModalProps> = (
               <button
                 type="button"
                 onClick={() => setShowNew((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -169,7 +169,7 @@ export const FirstLoginPasswordModal: React.FC<FirstLoginPasswordModalProps> = (
               <button
                 type="button"
                 onClick={() => setShowConfirm((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -188,7 +188,7 @@ export const FirstLoginPasswordModal: React.FC<FirstLoginPasswordModalProps> = (
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-50"
+              className="sim-btn-primary px-5 py-2 rounded-full bg-[#1D4ED8] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? 'Menyimpan...' : 'Simpan Kata Sandi Baru'}
             </button>

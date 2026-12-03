@@ -313,7 +313,7 @@ export const UserManagementView: React.FC = () => {
     const group = resolveRoleGroup(role);
     if (group === 'admin') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1D4ED8]/10 dark:bg-[#1D4ED8]/30 text-[#1D4ED8] dark:text-[#3B82F6] border border-[#1D4ED8]/20">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#1D4ED8]/10 dark:bg-[#1D4ED8]/30 text-[#1D4ED8] dark:text-sky-300 border border-[#1D4ED8]/20">
           <ShieldCheck className="w-3 h-3" />
           Admin
         </span>
@@ -371,7 +371,7 @@ export const UserManagementView: React.FC = () => {
       {/* Header Banner */}
       <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             <Users className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div className="min-w-0">
@@ -394,7 +394,7 @@ export const UserManagementView: React.FC = () => {
             spawnBubbleRipple(e);
             handleOpenAdd();
           }}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer shrink-0 bubble-interactive-btn"
+          className="sim-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer shrink-0 bubble-interactive-btn"
         >
           <UserPlus className="w-4 h-4" />
           <span>Tambah Pengguna</span>
@@ -402,7 +402,7 @@ export const UserManagementView: React.FC = () => {
       </div>
 
       {/* Filter & Search Bar with Glassmorphic Bubble styling */}
-      <div className="bubble-glass p-4 sm:p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
+      <div className="bubble-glass p-4 sm:p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <ModernSearchInput
             value={searchQuery}
@@ -507,7 +507,7 @@ export const UserManagementView: React.FC = () => {
           />
         )
       ) : (
-        <div className="bubble-glass rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm overflow-hidden backdrop-blur-md">
+        <div className="bubble-glass rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm overflow-hidden backdrop-blur-md">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-xs border-collapse">
               <thead>
@@ -597,7 +597,7 @@ export const UserManagementView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenDetail(user)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                             title="Lihat Detail Pengguna"
                           >
                             <Eye className="w-4 h-4" />
@@ -607,7 +607,7 @@ export const UserManagementView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(user)}
-                            className="p-1.5 rounded-lg text-blue-600 hover:text-blue-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
+                            className="p-1.5 rounded-lg text-blue-600 dark:text-sky-400 hover:text-blue-800 dark:hover:text-sky-300 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors"
                             title="Edit Data & Peran Pengguna"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -620,8 +620,8 @@ export const UserManagementView: React.FC = () => {
                             disabled={isCurrent && isActive}
                             className={`p-1.5 rounded-lg transition-colors ${
                               isActive
-                                ? 'text-amber-600 hover:text-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 disabled:opacity-40'
-                                : 'text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
+                                ? 'text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 disabled:opacity-40'
+                                : 'text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
                             }`}
                             title={
                               isCurrent && isActive
@@ -669,7 +669,7 @@ export const UserManagementView: React.FC = () => {
       {/* MODAL: TAMBAH PENGGUNA */}
       {isAddModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto no-print">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] text-white flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <UserPlus className="w-5 h-5 shrink-0" />
@@ -798,7 +798,7 @@ export const UserManagementView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#275380] text-white text-xs font-bold shadow-xs cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold shadow-xs cursor-pointer"
                 >
                   Simpan Pengguna
                 </button>
@@ -811,7 +811,7 @@ export const UserManagementView: React.FC = () => {
       {/* MODAL: EDIT PENGGUNA */}
       {isEditModalOpen && selectedUser && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto no-print">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0 pr-2">
                 <Edit2 className="w-5 h-5 shrink-0" />
@@ -938,7 +938,7 @@ export const UserManagementView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#275380] text-white text-xs font-bold shadow-xs cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold shadow-xs cursor-pointer"
                 >
                   Simpan Perubahan
                 </button>
@@ -951,7 +951,7 @@ export const UserManagementView: React.FC = () => {
       {/* MODAL: DETAIL PENGGUNA */}
       {isDetailModalOpen && selectedUser && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto no-print">
-          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+          <div className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-100 dark:bg-slate-800 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
               <h3 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                 Detail Profil Pengguna

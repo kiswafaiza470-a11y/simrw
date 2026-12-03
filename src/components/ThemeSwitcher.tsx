@@ -9,6 +9,8 @@ interface ThemeSwitcherProps {
   showLabel?: boolean;
   align?: 'left' | 'right';
   className?: string;
+  mobileTopClass?: string;
+  compactMobile?: boolean;
 }
 
 const THEME_OPTIONS: Array<{
@@ -46,6 +48,8 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
   showLabel = false,
   align = 'right',
   className = '',
+  mobileTopClass = 'top-[4.5rem]',
+  compactMobile = false,
 }) => {
   const { theme, resolvedTheme, setTheme } = useRW();
   const [isOpen, setIsOpen] = useState(false);
@@ -74,7 +78,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
       <div
         role="group"
         aria-label="Pengaturan Tema Tampilan"
-        className={`inline-flex items-center p-0.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-[#DBEAFE] dark:border-slate-700 shadow-2xs gap-0.5 ${className}`}
+        className={`inline-flex items-center p-1 rounded-xl bg-white/95 dark:bg-slate-800/95 border border-blue-200 dark:border-slate-700 shadow-2xs gap-1 ${className}`}
       >
         {THEME_OPTIONS.map((opt) => {
           const Icon = opt.icon;
@@ -86,10 +90,10 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
               onClick={() => setTheme(opt.id)}
               title={opt.label}
               aria-pressed={active}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all duration-200 cursor-pointer ${
                 active
                   ? 'bg-[#1D4ED8] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-700/70'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-700/70'
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -113,10 +117,14 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         aria-haspopup="menu"
         aria-label="Pilih Tema Tampilan"
         title={`Tema aktif: ${activeOption.label}`}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-xl border transition-all duration-200 cursor-pointer shadow-2xs ${
+        className={`inline-flex items-center rounded-xl border transition-all duration-200 cursor-pointer shadow-2xs ${
+          compactMobile
+            ? 'gap-1 sm:gap-2 px-2 sm:px-2.5 py-1.5 sm:py-2 min-h-[36px] sm:min-h-[38px]'
+            : 'gap-2 px-2.5 py-2 sm:py-2 min-h-[38px]'
+        } ${
           isOpen
             ? 'border-[#3B82F6] bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 ring-2 ring-[#3B82F6]/20'
-            : 'border-[#DBEAFE] dark:border-slate-700 bg-white/95 dark:bg-slate-800/95 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200'
+            : 'border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'
         }`}
       >
         <span className="flex items-center justify-center w-4 h-4 shrink-0">
@@ -134,7 +142,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
           </span>
         )}
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-400 dark:text-slate-400 transition-transform duration-200 ${
+          className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-[#1D4ED8] dark:text-sky-400' : ''
           }`}
         />
@@ -143,16 +151,16 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
       <div
         role="menu"
         aria-label="Opsi Tema"
-        className={`absolute ${
-          align === 'left' ? 'left-0' : 'right-0'
-        } mt-2 w-64 rounded-2xl bg-white/98 dark:bg-slate-900/98 backdrop-blur-xl border border-[#DBEAFE] dark:border-slate-700/90 shadow-xl shadow-slate-900/10 dark:shadow-black/40 p-1.5 z-50 origin-top-${align} transition-all duration-200 ${
+        className={`fixed inset-x-3 ${mobileTopClass} sm:inset-x-auto sm:top-full sm:absolute ${
+          align === 'left' ? 'sm:left-0' : 'sm:right-0'
+        } sm:mt-2 sm:w-64 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-8.5rem)] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-slate-700 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 p-2 z-[70] transition-all duration-200 ${
           isOpen
             ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 scale-95 -translate-y-1.5 pointer-events-none'
         }`}
       >
         <div className="px-2.5 py-1.5 border-b border-slate-100 dark:border-slate-800 mb-1 flex items-center justify-between">
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Tema Tampilan
           </span>
           <span className="text-[10px] font-semibold text-[#1D4ED8] dark:text-sky-400">

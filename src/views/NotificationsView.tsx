@@ -54,7 +54,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({ onNavigate
     <div className="space-y-6 max-w-5xl mx-auto pb-12">
       <div className="p-4 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-12 h-12 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             <Bell className="w-6 h-6" />
           </div>
           <div>
@@ -79,7 +79,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({ onNavigate
               setFilterMode(filterMode === 'all' ? 'unread' : 'all');
               setCurrentPage(1);
             }}
-            className="px-3.5 py-2 rounded-full text-xs font-bold border border-[#DBEAFE] dark:border-slate-700 bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6] cursor-pointer"
+            className="px-3.5 py-2 rounded-full text-xs font-bold border border-[#DBEAFE] dark:border-slate-700 bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 cursor-pointer"
           >
             {filterMode === 'all' ? 'Tampilkan Belum Dibaca' : 'Tampilkan Semua'}
           </button>
@@ -97,7 +97,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({ onNavigate
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800 relative z-20">
+      <div className="bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 relative z-20">
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <ModernSearchInput
             value={search}
@@ -176,9 +176,9 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({ onNavigate
           />
         ) : (
           <div className="p-10 text-center rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800">
-            <Bell className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+            <Bell className="w-10 h-10 text-slate-400 dark:text-slate-600 mx-auto mb-2" />
             <p className="text-sm font-bold text-slate-700 dark:text-slate-200">Tidak ada notifikasi</p>
-            <p className="text-xs text-slate-400 mt-1">Semua pemberitahuan yang cocok dengan filter telah terbaca atau belum tersedia.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Semua pemberitahuan yang cocok dengan filter telah terbaca atau belum tersedia.</p>
           </div>
         )
       ) : (
@@ -203,7 +203,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({ onNavigate
                   </div>
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6] border border-[#DBEAFE] dark:border-slate-700">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700">
                         {n.kategori}
                       </span>
                       {!n.dibaca && (

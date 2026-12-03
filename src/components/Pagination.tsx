@@ -55,7 +55,7 @@ export const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <div
-      className={`bubble-glass flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border border-white/60 dark:border-slate-800 shadow-sm backdrop-blur-md relative overflow-hidden ${className}`}
+      className={`bubble-glass flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm backdrop-blur-md relative overflow-hidden ${className}`}
       aria-label="Navigasi Halaman"
     >
       {/* Information text */}
@@ -84,7 +84,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             onPageChange(Math.max(1, safeCurrentPage - 1));
           }}
           disabled={safeCurrentPage <= 1}
-          className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-[#EFF6FF] hover:border-[#3B82F6] disabled:opacity-40 disabled:hover:bg-white dark:disabled:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] text-xs font-semibold transition-all shadow-2xs cursor-pointer disabled:cursor-not-allowed select-none"
+          className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 hover:border-[#3B82F6] disabled:opacity-40 disabled:hover:bg-white dark:disabled:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] dark:hover:text-sky-300 text-xs font-semibold transition-all shadow-2xs cursor-pointer disabled:cursor-not-allowed select-none"
           title="Halaman Sebelumnya"
           aria-label="Previous"
         >
@@ -108,8 +108,8 @@ export const Pagination: React.FC<PaginationProps> = ({
                 aria-current={isActive ? 'page' : undefined}
                 className={`bubble-interactive-btn min-w-8 h-8 px-2.5 text-xs font-extrabold rounded-xl transition-all shadow-2xs flex items-center justify-center cursor-pointer select-none relative overflow-hidden ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-md shadow-[#1D4ED8]/30 ring-2 ring-[#3B82F6]/50'
-                    : 'bg-white/80 dark:bg-slate-800 hover:bg-white text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] border border-[#DBEAFE]/60 dark:border-slate-700'
+                    ? 'sim-btn-primary bg-[#1D4ED8] text-white shadow-md shadow-[#1D4ED8]/30 ring-2 ring-[#3B82F6]/50'
+                    : 'bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] dark:hover:text-sky-300 border border-blue-200 dark:border-slate-700'
                 }`}
               >
                 {isActive && (
@@ -129,7 +129,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             onPageChange(Math.min(effectiveTotalPages, safeCurrentPage + 1));
           }}
           disabled={safeCurrentPage >= effectiveTotalPages}
-          className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-[#EFF6FF] hover:border-[#3B82F6] disabled:opacity-40 disabled:hover:bg-white dark:disabled:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] text-xs font-semibold transition-all shadow-2xs cursor-pointer disabled:cursor-not-allowed select-none"
+          className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 hover:border-[#3B82F6] disabled:opacity-40 disabled:hover:bg-white dark:disabled:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8] dark:hover:text-sky-300 text-xs font-semibold transition-all shadow-2xs cursor-pointer disabled:cursor-not-allowed select-none"
           title="Halaman Berikutnya"
           aria-label="Next"
         >

@@ -232,10 +232,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         badge: n.kategori === 'Umum' ? 'Pengumuman' : n.kategori,
         badgeColor:
           n.tingkat === 'critical'
-            ? 'bg-rose-100 text-rose-700'
+            ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
             : n.tingkat === 'success'
-            ? 'bg-emerald-100 text-emerald-700'
-            : 'bg-[#EFF6FF] text-[#1D4ED8]',
+            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+            : 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300',
       });
     }
 
@@ -247,7 +247,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         desc: `${j.kepalaKeluarga} (${j.alamat}) — ${j.tindakan || (j.temuanJentik ? 'Abatisasi & PSN' : 'Aman terkendali')}`,
         time: j.tanggal || 'Terkini',
         badge: 'Jumantik',
-        badgeColor: j.temuanJentik ? 'bg-rose-100 text-rose-700' : 'bg-[#EFF6FF] text-[#1D4ED8]',
+        badgeColor: j.temuanJentik
+          ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+          : 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300',
       });
     }
 
@@ -259,7 +261,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         desc: `${k.namaPetugas} (${k.statusKehadiran}): ${k.catatanPatroli || k.kondisiKeamanan}`,
         time: k.tanggal || 'Terkini',
         badge: 'Linmas',
-        badgeColor: 'bg-[#EFF6FF] text-[#1D4ED8]',
+        badgeColor: 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300',
       });
     }
 
@@ -271,7 +273,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         desc: `${kb.statusPelaksanaan} (${kb.volumeSampahEst} kg) • Kondisi TPS: ${kb.kondisiTPS}`,
         time: kb.tanggal || 'Terkini',
         badge: 'Kebersihan',
-        badgeColor: 'bg-[#EFF6FF] text-[#1D4ED8]',
+        badgeColor: 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300',
       });
     }
 
@@ -285,8 +287,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         badge: 'Aset RW',
         badgeColor:
           p.statusPeminjaman === 'Disetujui'
-            ? 'bg-emerald-100 text-emerald-700'
-            : 'bg-[#EFF6FF] text-[#1D4ED8]',
+            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+            : 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300',
       });
     }
 
@@ -298,7 +300,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         desc: `Terdata ${d.jumlahKK} KK (${d.jumlahJiwa} Jiwa), ${d.jumlahBalita} Balita & ${d.jumlahLansia} Lansia.`,
         time: d.bulanLaporan || 'Terkini',
         badge: 'Dasawisma',
-        badgeColor: 'bg-[#EFF6FF] text-[#1D4ED8]',
+        badgeColor: 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300',
       });
     }
 
@@ -360,7 +362,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return (
       <div className="space-y-6">
         {/* Admin Header */}
-        <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2f6095] to-[#1E3A8A] text-white shadow-xl relative overflow-hidden">
+        <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2f6095] to-[#1E3A8A] text-white shadow-xl relative overflow-hidden">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5 flex-wrap">
@@ -382,15 +384,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 Pantau total akun pengguna, struktur pengurus RW, data kependudukan warga & RT/KK, ringkasan layanan surat, iuran, pengaduan, serta jejak audit aktivitas sistem.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-2.5 shrink-0">
               <button
                 onClick={(e) => {
                   spawnBubbleRipple(e);
                   onNavigateTab('users');
                 }}
-                className="px-4 py-2.5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold shadow-md flex items-center gap-2 cursor-pointer bubble-interactive-btn"
+                className="px-4 py-2.5 min-h-[42px] rounded-full bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] border border-blue-200 text-xs font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer bubble-interactive-btn"
               >
-                <Users className="w-4 h-4" />
+                <Users className="w-4 h-4 shrink-0" />
                 <span>Kelola Pengguna</span>
               </button>
               <button
@@ -398,9 +400,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   spawnBubbleRipple(e);
                   onNavigateTab('system-settings');
                 }}
-                className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 min-h-[42px] rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Settings className="w-4 h-4" />
+                <Settings className="w-4 h-4 shrink-0" />
                 <span>Pengaturan Sistem</span>
               </button>
             </div>
@@ -414,16 +416,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="bubble-card p-5 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-xs hover:shadow-lg transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6]">
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                 Akun Terdaftar
               </span>
-              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 flex items-center justify-center">
                 <Users className="w-5 h-5" />
               </div>
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Akun Pengguna</p>
             <p className="text-3xl font-black text-[#1D4ED8] dark:text-cyan-400 mt-1">{allUsers.length}</p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               {activeAccountsCount} akun aktif • Role RBAC terjaga
             </p>
           </div>
@@ -436,13 +438,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300">
                 Struktur RW
               </span>
-              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 flex items-center justify-center">
                 <UserCheck className="w-5 h-5" />
               </div>
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Pengurus RW</p>
             <p className="text-3xl font-black text-slate-900 dark:text-slate-100 mt-1">{pengurusList.length}</p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               {pengurusList.filter((p) => p.statusKeaktifan === 'Aktif').length} pengurus berstatus aktif
             </p>
           </div>
@@ -452,16 +454,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="bubble-card p-5 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-xs hover:shadow-lg transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6]">
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                 Kependudukan
               </span>
-              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 flex items-center justify-center">
                 <HeartHandshake className="w-5 h-5" />
               </div>
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Total Warga Terdaftar</p>
             <p className="text-3xl font-black text-slate-900 dark:text-slate-100 mt-1">{wargaList.length}</p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               Agregat wilayah: {totalJiwa.toLocaleString('id-ID')} jiwa
             </p>
           </div>
@@ -471,10 +473,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="bubble-card p-5 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-xs hover:shadow-lg transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-[#3B82F6]">
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                 Unit Wilayah
               </span>
-              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 flex items-center justify-center">
                 <Building className="w-5 h-5" />
               </div>
             </div>
@@ -482,7 +484,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <p className="text-3xl font-black text-slate-900 dark:text-slate-100 mt-1">
               {rtUnitsList.length} RT • {keluargaList.length} KK
             </p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               Monitoring lintas RT & Kartu Keluarga
             </p>
           </div>
@@ -534,7 +536,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         {/* Service & Monitoring Summary + Admin Shortcuts */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bubble-glass p-5 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="lg:col-span-2 bubble-glass p-5 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
@@ -549,42 +551,42 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div
                 onClick={() => onNavigateTab('surat')}
-                className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer hover:border-[#3B82F6]"
+                className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer hover:border-[#3B82F6] dark:hover:border-sky-500"
               >
-                <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                   <span>Pengajuan Surat</span>
-                  <FileText className="w-4 h-4 text-[#1D4ED8]" />
+                  <FileText className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 </div>
                 <p className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">{pengajuanSuratList.length}</p>
-                <p className="text-[11px] text-amber-600 font-semibold mt-1">
+                <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-1">
                   {suratPending} menunggu • {suratSelesai} disetujui
                 </p>
               </div>
 
               <div
                 onClick={() => onNavigateTab('pembayaran')}
-                className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer hover:border-[#3B82F6]"
+                className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer hover:border-[#3B82F6] dark:hover:border-sky-500"
               >
-                <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                   <span>Pembayaran Iuran</span>
-                  <CreditCard className="w-4 h-4 text-[#1D4ED8]" />
+                  <CreditCard className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 </div>
                 <p className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">{pembayaranIuranList.length}</p>
-                <p className="text-[11px] text-emerald-600 font-semibold mt-1">
+                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1">
                   {iuranMenunggu} pending • {iuranLunas} lunas
                 </p>
               </div>
 
               <div
                 onClick={() => onNavigateTab('pengaduan')}
-                className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer hover:border-[#3B82F6]"
+                className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer hover:border-[#3B82F6] dark:hover:border-sky-500"
               >
-                <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+                <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                   <span>Laporan & Pengaduan</span>
-                  <MessageSquareWarning className="w-4 h-4 text-rose-500" />
+                  <MessageSquareWarning className="w-4 h-4 text-rose-500 dark:text-rose-400" />
                 </div>
                 <p className="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1">{pengaduanList.length}</p>
-                <p className="text-[11px] text-rose-600 font-semibold mt-1">
+                <p className="text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-1">
                   {aduanAktif} aktif ditangani
                 </p>
               </div>
@@ -615,7 +617,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{sc.desc}</p>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400 shrink-0" />
                   </button>
                 );
               })}
@@ -623,13 +625,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Admin Recent Audit Activities */}
-          <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+          <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">Aktivitas Sistem Terbaru</h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('activity-logs')}
-                className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
               >
                 Lihat Semua
               </button>
@@ -641,7 +643,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 text-xs space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8]">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                       {log.action}
                     </span>
                     <span className="text-[10px] text-slate-400">
@@ -661,16 +663,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         {/* Admin Agenda & Pengumuman Monitoring Strip */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+          <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <CalendarDays className="w-4 h-4 text-[#1D4ED8]" />
+                <CalendarDays className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 Kalender Kegiatan Terdekat
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('kegiatan')}
-                className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
               >
                 Kelola Kegiatan
               </button>
@@ -682,7 +684,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{ev.judul}</p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{ev.tanggal} • {ev.waktu} • {ev.lokasi}</p>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] shrink-0">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 shrink-0">
                     {ev.status}
                   </span>
                 </div>
@@ -691,16 +693,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
           </div>
 
-          <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+          <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Megaphone className="w-4 h-4 text-[#1D4ED8]" />
+                <Megaphone className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 Pengumuman Aktif RW
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('pengumuman')}
-                className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
               >
                 Kelola Pengumuman
               </button>
@@ -713,7 +715,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{ann.kategori} • {ann.tanggal}</p>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                    ann.prioritas === 'Darurat' ? 'bg-rose-50 text-rose-700' : ann.prioritas === 'Penting' ? 'bg-amber-50 text-amber-700' : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                    ann.prioritas === 'Darurat'
+                      ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                      : ann.prioritas === 'Penting'
+                      ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                      : 'bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300'
                   }`}>
                     {ann.prioritas}
                   </span>
@@ -747,7 +753,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     return (
       <div className="space-y-6">
         {/* Citizen Greeting Header */}
-        <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2f6095] to-[#1E3A8A] text-white shadow-xl relative overflow-hidden">
+        <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2f6095] to-[#1E3A8A] text-white shadow-xl relative overflow-hidden">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-2">
               <div className="flex items-center gap-2.5 flex-wrap">
@@ -766,15 +772,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 Akses layanan mandiri surat pengantar, tagihan & riwayat iuran keluarga, pengaduan lingkungan, pengumuman resmi, serta jadwal kegiatan RW {laporanConfig.nomorRW}.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div className="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-2.5 shrink-0">
               <button
                 onClick={(e) => {
                   spawnBubbleRipple(e);
                   onNavigateTab('surat');
                 }}
-                className="px-4 py-2.5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold shadow-md flex items-center gap-2 cursor-pointer bubble-interactive-btn"
+                className="px-4 py-2.5 min-h-[42px] rounded-full bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] border border-blue-200 text-xs font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer bubble-interactive-btn"
               >
-                <FileText className="w-4 h-4" />
+                <FileText className="w-4 h-4 shrink-0" />
                 <span>Ajukan Surat</span>
               </button>
               <button
@@ -782,9 +788,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   spawnBubbleRipple(e);
                   onNavigateTab('pembayaran');
                 }}
-                className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 min-h-[42px] rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
               >
-                <CreditCard className="w-4 h-4" />
+                <CreditCard className="w-4 h-4 shrink-0" />
                 <span>Bayar Iuran</span>
               </button>
             </div>
@@ -798,16 +804,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="bubble-card p-5 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-xs hover:shadow-lg transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8]">
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                 Data Keluarga Saya
               </span>
-              <Home className="w-5 h-5 text-[#1D4ED8]" />
+              <Home className="w-5 h-5 text-[#1D4ED8] dark:text-sky-400" />
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Kepala Keluarga</p>
             <p className="text-lg font-black text-slate-900 dark:text-slate-100 mt-1 truncate">
               {myKeluarga?.kepalaKeluarga || currentUser?.name}
             </p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               {myKeluarga ? `${myKeluarga.jumlahAnggota} anggota • ${myKeluarga.rt}` : 'Lengkapi Kartu Keluarga Anda'}
             </p>
           </div>
@@ -817,14 +823,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="bubble-card p-5 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-xs hover:shadow-lg transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8]">
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                 Layanan Surat
               </span>
-              <FileText className="w-5 h-5 text-[#1D4ED8]" />
+              <FileText className="w-5 h-5 text-[#1D4ED8] dark:text-sky-400" />
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Pengajuan Surat Saya</p>
             <p className="text-3xl font-black text-[#1D4ED8] dark:text-cyan-400 mt-1">{mySurat.length}</p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               {mySuratPending} dalam proses • {mySurat.filter((s) => s.status === 'Disetujui').length} disetujui
             </p>
           </div>
@@ -835,15 +841,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           >
             <div className="flex items-center justify-between mb-2">
               <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
-                myBillsUnpaid.length > 0 ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'
+                myBillsUnpaid.length > 0
+                  ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
+                  : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
               }`}>
                 {myBillsUnpaid.length > 0 ? 'Ada Tagihan Aktif' : 'Iuran Terkendali'}
               </span>
-              <CreditCard className="w-5 h-5 text-[#1D4ED8]" />
+              <CreditCard className="w-5 h-5 text-[#1D4ED8] dark:text-sky-400" />
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Tagihan Iuran Saya</p>
             <p className="text-3xl font-black text-slate-900 dark:text-slate-100 mt-1">{myBillsUnpaid.length} Aktif</p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               {myBillsPending.length} menunggu bayar • {myBillsPaid.length} lunas
             </p>
           </div>
@@ -853,16 +861,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             className="bubble-card p-5 rounded-3xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 shadow-xs hover:shadow-lg transition-all cursor-pointer"
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8]">
+              <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300">
                 Suara Warga
               </span>
-              <MessageSquareWarning className="w-5 h-5 text-[#1D4ED8]" />
+              <MessageSquareWarning className="w-5 h-5 text-[#1D4ED8] dark:text-sky-400" />
             </div>
             <p className="text-xs font-bold text-slate-500 dark:text-slate-400">Pengaduan & Aspirasi</p>
             <p className="text-3xl font-black text-slate-900 dark:text-slate-100 mt-1">
               {myComplaints.length + myAspirations.length}
             </p>
-            <p className="text-[11px] text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">
               {myComplaints.length} pengaduan • {myAspirations.length} aspirasi
             </p>
           </div>
@@ -879,7 +887,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div className="bubble-glass p-5 rounded-3xl border border-[#DBEAFE] dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] text-[10px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 text-[10px] font-bold">
                       <CreditCard className="w-3 h-3" />
                       PEMBAYARAN IURAN SIMULASI
                     </span>
@@ -895,13 +903,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
+                <div className="flex flex-col min-[400px]:flex-row flex-wrap items-stretch min-[400px]:items-center gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={() => onNavigateTab('pembayaran')}
-                    className="px-4 py-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold shadow-sm flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 min-h-[40px] rounded-full bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <CreditCard className="w-3.5 h-3.5" />
+                    <CreditCard className="w-3.5 h-3.5 shrink-0" />
                     <span>
                       {myBillsUnpaid.length + myBillsPending.length > 0 ? 'Bayar Sekarang (Simulasi)' : 'Lihat Riwayat Tagihan'}
                     </span>
@@ -909,7 +917,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateTab('riwayat-pembayaran')}
-                    className="px-3.5 py-2 rounded-full border border-[#DBEAFE] dark:border-slate-700 text-xs font-bold text-[#1D4ED8] hover:bg-[#EFF6FF] dark:hover:bg-slate-800 cursor-pointer"
+                    className="px-4 py-2.5 min-h-[40px] rounded-full border border-[#DBEAFE] dark:border-slate-700 text-xs font-bold text-[#1D4ED8] dark:text-sky-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer"
                   >
                     Kwitansi Simulasi
                   </button>
@@ -919,13 +927,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <div className="bubble-glass p-5 rounded-3xl border border-[#DBEAFE] dark:border-slate-800 shadow-sm space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#1D4ED8]" />
+                    <FileText className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                     Progres Surat Pengantar Terbaru
                   </h2>
                   <button
                     type="button"
                     onClick={() => onNavigateTab('riwayat-surat')}
-                    className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
                   >
                     Lihat Semua
                   </button>
@@ -941,7 +949,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       >
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{srt.jenisSurat}</p>
-                          <p className="text-[10px] text-slate-500 truncate">
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
                             {srt.tanggalPengajuan} • {srt.nomorSurat || 'Menunggu nomor surat'}
                           </p>
                         </div>
@@ -949,10 +957,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               srt.status === 'Disetujui'
-                                ? 'bg-emerald-50 text-emerald-700'
+                                ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
                                 : srt.status === 'Ditolak'
-                                ? 'bg-rose-50 text-rose-700'
-                                : 'bg-amber-50 text-amber-700'
+                                ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                                : 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300'
                             }`}
                           >
                             {srt.status}
@@ -961,7 +969,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                             <button
                               type="button"
                               onClick={() => downloadOfficialSuratPdf(srt)}
-                              className="p-1.5 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE] cursor-pointer"
+                              className="p-1.5 rounded-lg bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 cursor-pointer"
                               title="Unduh Surat Resmi (PDF)"
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -980,16 +988,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Announcements, Events & Notifications */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Pengumuman RW */}
-          <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+          <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Megaphone className="w-4 h-4 text-[#1D4ED8]" />
+                <Megaphone className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 Pengumuman RW Terbaru
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('pengumuman')}
-                className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
               >
                 Semua
               </button>
@@ -998,8 +1006,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {pengumumanList.slice(0, 3).map((ann) => (
                 <div key={ann.id} className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 space-y-1">
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className="font-bold text-[#1D4ED8]">{ann.kategori}</span>
-                    <span className="text-slate-400">{ann.tanggal}</span>
+                    <span className="font-bold text-[#1D4ED8] dark:text-sky-300">{ann.kategori}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{ann.tanggal}</span>
                   </div>
                   <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{ann.judul}</p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">{ann.isi}</p>
@@ -1009,16 +1017,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Jadwal Kegiatan */}
-          <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+          <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <CalendarDays className="w-4 h-4 text-[#1D4ED8]" />
+                <CalendarDays className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 Agenda Kegiatan RW
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('kegiatan')}
-                className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
               >
                 Semua
               </button>
@@ -1027,8 +1035,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {kegiatanList.slice(0, 3).map((ev) => (
                 <div key={ev.id} className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 space-y-1">
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className="font-bold text-emerald-600">{ev.status}</span>
-                    <span className="text-slate-400">{ev.tanggal}</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{ev.status}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{ev.tanggal}</span>
                   </div>
                   <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{ev.judul}</p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">{ev.waktu} • {ev.lokasi}</p>
@@ -1038,16 +1046,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Notifikasi Terbaru */}
-          <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+          <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#1D4ED8]" />
+                <Bell className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                 Notifikasi Terbaru
               </h2>
               <button
                 type="button"
                 onClick={() => onNavigateTab('notifikasi')}
-                className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
               >
                 Buka Semua
               </button>
@@ -1056,7 +1064,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {notifications.slice(0, 3).map((n) => (
                 <div key={n.id} className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 space-y-1">
                   <div className="flex items-center justify-between text-[10px]">
-                    <span className="font-bold text-[#1D4ED8]">{n.kategori}</span>
+                    <span className="font-bold text-[#1D4ED8] dark:text-sky-300">{n.kategori}</span>
                     <span className="text-slate-400">{n.waktu}</span>
                   </div>
                   <p className="text-xs font-extrabold text-slate-900 dark:text-slate-100">{n.judul}</p>
@@ -1084,7 +1092,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. COMMAND CENTER HEADER BAR */}
-      <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-gradient-to-r from-[#1D4ED8] via-[#2f6095] to-[#1E3A8A] text-white shadow-xl relative z-30">
+      <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2f6095] to-[#1E3A8A] text-white shadow-xl relative z-30">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -1131,7 +1139,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 spawnBubbleRipple(e);
                 setIsBroadcastModalOpen(true);
               }}
-              className="px-4 py-2.5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer bubble-interactive-btn"
+              className="px-4 py-2.5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#1D4ED8] border border-blue-200 text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer bubble-interactive-btn"
             >
               <Zap className="w-4 h-4 fill-[#1D4ED8] text-[#1D4ED8]" />
               <span>Broadcast Komando WA</span>
@@ -1141,7 +1149,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* OPERASIONAL LAYANAN RW QUICK SUMMARY STRIP (PENGURUS RW) */}
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
+      <div className="grid grid-cols-1 min-[340px]:grid-cols-2 lg:grid-cols-6 gap-3">
         <div
           onClick={() => onNavigateTab('warga')}
           className="bubble-card p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#DBEAFE] dark:border-slate-800 cursor-pointer"
@@ -1226,7 +1234,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 mt-3 overflow-hidden relative z-10">
             <div
               className={`h-full rounded-full transition-all duration-700 ${
-                isAbjSafe ? 'bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6]' : 'bg-rose-500'
+                isAbjSafe ? 'bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6]' : 'bg-rose-500'
               }`}
               style={{ width: `${Math.min(100, abjTotal)}%` }}
             />
@@ -1322,7 +1330,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 mt-3 overflow-hidden relative z-10">
             <div
-              className="h-full bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] rounded-full transition-all duration-700"
+              className="h-full bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#3B82F6] rounded-full transition-all duration-700"
               style={{ width: `${tingkatKesiagaan}%` }}
             />
           </div>
@@ -1382,16 +1390,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* ANTREAN LAYANAN PRIORITAS & GRAFIK IURAN PENGURUS RW */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+        <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[#1D4ED8]" />
+              <FileText className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
               Antrean Verifikasi Surat
             </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('verifikasi-surat')}
-              className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+              className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
             >
               Proses ({suratMenungguVerif})
             </button>
@@ -1404,33 +1412,33 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div
                   key={s.id}
                   onClick={() => onNavigateTab('verifikasi-surat')}
-                  className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 hover:border-[#3B82F6] cursor-pointer flex items-center justify-between gap-2"
+                  className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 hover:border-[#3B82F6] dark:hover:border-sky-500 cursor-pointer flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{s.namaPemohon} ({s.rt})</p>
-                    <p className="text-[11px] text-slate-500 truncate">{s.jenisSurat}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{s.jenisSurat}</p>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 shrink-0">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 shrink-0">
                     {s.status}
                   </span>
                 </div>
               ))}
             {suratMenungguVerif === 0 && (
-              <p className="text-xs text-slate-400 text-center py-6">Tidak ada antrean surat menunggu verifikasi.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-6">Tidak ada antrean surat menunggu verifikasi.</p>
             )}
           </div>
         </div>
 
-        <div className="bubble-glass p-5 rounded-3xl border border-white/60 dark:border-slate-800 shadow-sm space-y-3">
+        <div className="bubble-glass p-5 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <MessageSquareWarning className="w-4 h-4 text-rose-500" />
+              <MessageSquareWarning className="w-4 h-4 text-rose-500 dark:text-rose-400" />
               Pengaduan Masuk Prioritas
             </h3>
             <button
               type="button"
               onClick={() => onNavigateTab('pengaduan')}
-              className="text-[11px] font-bold text-[#1D4ED8] hover:underline cursor-pointer"
+              className="text-[11px] font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline cursor-pointer"
             >
               Tindak Lanjut ({aduanBelumDitangani})
             </button>
@@ -1443,21 +1451,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <div
                   key={p.id}
                   onClick={() => onNavigateTab('pengaduan')}
-                  className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 hover:border-[#3B82F6] cursor-pointer flex items-center justify-between gap-2"
+                  className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 hover:border-[#3B82F6] dark:hover:border-sky-500 cursor-pointer flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{p.judul}</p>
-                    <p className="text-[11px] text-slate-500 truncate">{p.namaPelapor} • {p.rt}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{p.namaPelapor} • {p.rt}</p>
                   </div>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
-                    p.status === 'Baru' ? 'bg-rose-50 text-rose-700' : 'bg-blue-50 text-[#1D4ED8]'
+                    p.status === 'Baru' ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300' : 'bg-blue-50 dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300'
                   }`}>
                     {p.status}
                   </span>
                 </div>
               ))}
             {pengaduanList.filter((p) => p.status === 'Baru' || p.status === 'Ditindaklanjuti').length === 0 && (
-              <p className="text-xs text-slate-400 text-center py-6">Seluruh pengaduan warga telah ditangani.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-6">Seluruh pengaduan warga telah ditangani.</p>
             )}
           </div>
         </div>
@@ -1495,7 +1503,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-white dark:bg-slate-800 text-[#1D4ED8] shadow-2xs">
+              <span className="p-1.5 rounded-xl bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 shadow-2xs">
                 <MapPin className="w-4 h-4" />
               </span>
               <h2 className="text-base sm:text-lg font-black text-[#1D4ED8] dark:text-white">
@@ -1585,19 +1593,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* 4. VISUAL CHART & MONITORING ANALYTICS ROW (NON-STANDARD SVG CHARTS) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Interactive ABJ Bar Radar Chart for all 17 RTs (2 Cols) */}
-        <div className="lg:col-span-2 p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#EFF6FF] border border-[#DBEAFE] shadow-xs space-y-4">
+        <div className="lg:col-span-2 p-4 sm:p-6 lg:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="font-extrabold text-base text-[#1D4ED8]">
+              <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-white">
                 Visualisasi Angka Bebas Jentik (ABJ) Lintas Wilayah RT
               </h3>
-              <p className="text-xs text-[#3B82F6]">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Garis merah putus-putus merupakan ambang batas standar Kemenkes RI (95%)
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <span className="text-slate-500">Capaian RW 08:</span>
-              <span className={`px-2.5 py-0.5 rounded-full font-bold ${isAbjSafe ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+              <span className="text-slate-600 dark:text-slate-400">Capaian RW 08:</span>
+              <span className={`px-2.5 py-0.5 rounded-full font-bold ${isAbjSafe ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'}`}>
                 {abjTotal}%
               </span>
             </div>
@@ -1606,20 +1614,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {/* SVG Multi-Bar with Threshold Marker */}
           <div className="pt-2">
             <div className="overflow-x-auto pb-2">
-              <div className="h-60 min-w-[480px] sm:min-w-0 w-full relative flex items-end justify-between gap-1 sm:gap-2 px-1 pt-6 pb-2 border-b border-[#DBEAFE]">
+              <div className="h-60 min-w-[480px] sm:min-w-0 w-full relative flex items-end justify-between gap-1 sm:gap-2 px-1 pt-6 pb-2 border-b border-[#DBEAFE] dark:border-slate-700">
               {/* Threshold 95% line */}
               <div
                 className="absolute left-0 right-0 border-t-2 border-dashed border-rose-400/80 z-10 pointer-events-none flex items-center justify-end pr-1"
                 style={{ bottom: '95%' }}
               >
-                <span className="bg-rose-50 text-rose-700 text-[9px] font-bold px-1.5 py-0.5 rounded shadow-2xs">
+                <span className="bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 text-[9px] font-bold px-1.5 py-0.5 rounded shadow-2xs">
                   Target 95%
                 </span>
               </div>
 
               {/* 50% line */}
               <div
-                className="absolute left-0 right-0 border-t border-[#DBEAFE] z-0 pointer-events-none"
+                className="absolute left-0 right-0 border-t border-[#DBEAFE] dark:border-slate-700 z-0 pointer-events-none"
                 style={{ bottom: '50%' }}
               />
 
@@ -1637,18 +1645,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       </p>
                     </div>
 
-                    <span className="text-[9px] font-bold text-[#3B82F6] mb-1 hidden sm:block">
+                    <span className="text-[9px] font-bold text-[#1D4ED8] dark:text-sky-400 mb-1 hidden sm:block">
                       {d.abj}%
                     </span>
                     <div
                       className={`w-full max-w-[24px] rounded-t-lg transition-all duration-300 ${
                         isSafe
-                          ? 'bg-[#1D4ED8] hover:bg-[#1E3A8A] shadow-2xs'
+                          ? 'bg-[#1D4ED8] dark:bg-sky-500 hover:bg-[#1E3A8A] dark:hover:bg-sky-400 shadow-2xs'
                           : 'bg-rose-500 hover:bg-rose-600 shadow-2xs'
                       }`}
                       style={{ height: `${Math.max(8, d.abj)}%` }}
                     />
-                    <span className="text-[9px] font-bold text-[#3B82F6] mt-2 rotate-45 sm:rotate-0 origin-left">
+                    <span className="text-[9px] font-bold text-slate-600 dark:text-slate-300 mt-2 rotate-45 sm:rotate-0 origin-left">
                       {d.rt.replace('RT ', '')}
                     </span>
                   </div>
@@ -1656,25 +1664,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               })}
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-[#3B82F6] px-1 pt-3">
-              <span>Indikator Hijau = Aman • Indikator Merah = Siaga Nyamuk DBD</span>
+            <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-600 dark:text-slate-400 px-1 pt-3">
+              <span>Indikator Biru = Aman • Indikator Merah = Siaga Nyamuk DBD</span>
               <span>Periode: {laporanConfig.periodeBulan}</span>
             </div>
           </div>
         </div>
 
         {/* Operational Quick Controls & Demography Card */}
-        <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#EFF6FF] border border-[#DBEAFE] shadow-xs space-y-4 flex flex-col justify-between">
+        <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-xs space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-extrabold text-base text-[#1D4ED8]">
+              <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-white">
                 Pilar Pelayanan Lingkungan
               </h3>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 border border-[#DBEAFE] dark:border-slate-700">
                 6 Modul Aktif
               </span>
             </div>
-            <p className="text-xs text-[#3B82F6] mb-4">
+            <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
               Status kesiagaan unit pengurus dan posko pelayanan warga RW 08
             </p>
 
@@ -1682,18 +1690,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Seksi Jumantik */}
               <div
                 onClick={() => onNavigateTab('jumantik')}
-                className="p-3 rounded-2xl bg-[#EFF6FF] hover:bg-[#EFF6FF] border border-[#DBEAFE] transition-colors flex items-center justify-between cursor-pointer"
+                className="p-3 rounded-2xl bg-[#EFF6FF]/70 dark:bg-slate-800/80 hover:bg-[#DBEAFE]/70 dark:hover:bg-slate-800 border border-[#DBEAFE] dark:border-slate-700 transition-colors flex items-center justify-between cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 flex items-center justify-center">
                     <Bug className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#1D4ED8]">Kader Jumantik</p>
-                    <p className="text-[10px] text-[#3B82F6]">{totalDiperiksa} Rumah diperiksa</p>
+                    <p className="text-xs font-bold text-[#1D4ED8] dark:text-slate-100">Kader Jumantik</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400">{totalDiperiksa} Rumah diperiksa</p>
                   </div>
                 </div>
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isAbjSafe ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'bg-[#EFF6FF] text-[#1D4ED8]'}`}>
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${isAbjSafe ? 'bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300 border-[#DBEAFE] dark:border-slate-700' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'}`}>
                   {abjTotal}% ABJ
                 </span>
               </div>
@@ -1701,18 +1709,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Seksi Kamtibmas */}
               <div
                 onClick={() => onNavigateTab('keamanan')}
-                className="p-3 rounded-2xl bg-[#EFF6FF] hover:bg-[#EFF6FF] border border-[#DBEAFE] transition-colors flex items-center justify-between cursor-pointer"
+                className="p-3 rounded-2xl bg-[#EFF6FF]/70 dark:bg-slate-800/80 hover:bg-[#DBEAFE]/70 dark:hover:bg-slate-800 border border-[#DBEAFE] dark:border-slate-700 transition-colors flex items-center justify-between cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 flex items-center justify-center">
                     <Shield className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#1D4ED8]">Linmas Siskamling</p>
-                    <p className="text-[10px] text-[#3B82F6]">{securityActive} Personel jaga aktif</p>
+                    <p className="text-xs font-bold text-[#1D4ED8] dark:text-slate-100">Linmas Siskamling</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400">{securityActive} Personel jaga aktif</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300 border border-[#DBEAFE] dark:border-slate-700">
                   {tingkatKesiagaan}% Siaga
                 </span>
               </div>
@@ -1720,18 +1728,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Seksi Kebersihan */}
               <div
                 onClick={() => onNavigateTab('kebersihan')}
-                className="p-3 rounded-2xl bg-[#EFF6FF] hover:bg-[#EFF6FF] border border-[#DBEAFE] transition-colors flex items-center justify-between cursor-pointer"
+                className="p-3 rounded-2xl bg-[#EFF6FF]/70 dark:bg-slate-800/80 hover:bg-[#DBEAFE]/70 dark:hover:bg-slate-800 border border-[#DBEAFE] dark:border-slate-700 transition-colors flex items-center justify-between cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 flex items-center justify-center">
                     <Trash2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#1D4ED8]">TPS & Armada</p>
-                    <p className="text-[10px] text-[#3B82F6]">{kebersihanList.length} Armada operasional</p>
+                    <p className="text-xs font-bold text-[#1D4ED8] dark:text-slate-100">TPS & Armada</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400">{kebersihanList.length} Armada operasional</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300 border border-[#DBEAFE] dark:border-slate-700">
                   {totalSampah} kg
                 </span>
               </div>
@@ -1739,34 +1747,34 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               {/* Seksi Aset */}
               <div
                 onClick={() => onNavigateTab('aset')}
-                className="p-3 rounded-2xl bg-[#EFF6FF] hover:bg-[#EFF6FF] border border-[#DBEAFE] transition-colors flex items-center justify-between cursor-pointer"
+                className="p-3 rounded-2xl bg-[#EFF6FF]/70 dark:bg-slate-800/80 hover:bg-[#DBEAFE]/70 dark:hover:bg-slate-800 border border-[#DBEAFE] dark:border-slate-700 transition-colors flex items-center justify-between cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-400 border border-[#DBEAFE] dark:border-slate-700 flex items-center justify-center">
                     <Package className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#1D4ED8]">Aset & Sarpras</p>
-                    <p className="text-[10px] text-[#3B82F6]">{totalAsetTersedia} unit siap pinjam</p>
+                    <p className="text-xs font-bold text-[#1D4ED8] dark:text-slate-100">Aset & Sarpras</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400">{totalAsetTersedia} unit siap pinjam</p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300 border border-[#DBEAFE] dark:border-slate-700">
                   {asetDipinjam} Dipinjam
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#DBEAFE] flex items-center justify-between">
+          <div className="pt-3 border-t border-[#DBEAFE] dark:border-slate-800 flex items-center justify-between">
             <button
               onClick={() => onNavigateTab('laporan')}
-              className="text-xs font-bold text-[#1D4ED8] hover:text-[#1D4ED8] flex items-center gap-1"
+              className="text-xs font-bold text-[#1D4ED8] dark:text-sky-400 hover:underline flex items-center gap-1 cursor-pointer"
             >
               Cetak Rekap Bulanan PDF →
             </button>
             <button
               onClick={onOpenWhatsApp}
-              className="p-2 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#EFF6FF] transition-colors"
+              className="p-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 transition-colors cursor-pointer"
               title="Kirim pesan koordinasi WhatsApp"
             >
               <MessageCircle className="w-4 h-4" />
@@ -1776,17 +1784,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       </div>
 
       {/* 5. LIVE ACTIVITY FEED & LOG CATATAN (NON-TABEL STREAM) */}
-      <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#EFF6FF] border border-[#DBEAFE] shadow-sm space-y-5">
+      <div className="p-4 sm:p-6 lg:p-7 rounded-3xl bg-[#EFF6FF] dark:bg-slate-900/90 border border-[#DBEAFE] dark:border-slate-800 shadow-sm space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
-              <Activity className="w-4 h-4 text-[#3B82F6]" />
+            <span className="p-1.5 rounded-xl bg-white dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-400 shadow-2xs">
+              <Activity className="w-4 h-4" />
             </span>
             <div>
-              <h3 className="font-extrabold text-base text-[#1D4ED8]">
+              <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-white">
                 Log Catatan & Aktivitas Terkini Wilayah RW 08
               </h3>
-              <p className="text-xs text-[#3B82F6]">
+              <p className="text-xs text-slate-600 dark:text-slate-400">
                 Aliran pembaruan real-time dari seluruh kader dan petugas lapangan
               </p>
             </div>
@@ -1803,8 +1811,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 }}
                 className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold capitalize transition-all cursor-pointer bubble-interactive-btn ${
                   activeTabCategory === cat
-                    ? 'bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white shadow-sm shadow-[#1D4ED8]/25'
-                    : 'bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 border border-[#DBEAFE] dark:border-slate-700'
+                    ? 'sim-btn-primary bg-[#1D4ED8] text-white shadow-sm shadow-[#1D4ED8]/25'
+                    : 'bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 border border-[#DBEAFE] dark:border-slate-700'
                 }`}
               >
                 {cat}
@@ -1818,14 +1826,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           {paginatedLogs.map((log) => (
             <div
               key={log.id}
-              className="bubble-card p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs border border-[#DBEAFE] dark:border-slate-800 hover:shadow-md transition-all flex flex-col justify-between space-y-2 group"
+              className="bubble-card p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border border-[#DBEAFE] dark:border-slate-800 hover:shadow-md transition-all flex flex-col justify-between space-y-2 group"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shadow-2xs ${log.badgeColor}`}>
                     {log.badge}
                   </span>
-                  <span className="text-[10px] text-slate-400 dark:text-slate-500 flex items-center gap-1 font-mono">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1 font-mono">
                     <Clock className="w-3 h-3" />
                     {log.time}
                   </span>
@@ -1836,14 +1844,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{log.desc}</p>
               </div>
 
-              <div className="pt-2 border-t border-[#DBEAFE] flex items-center justify-between text-[11px]">
-                <span className="text-[#3B82F6]">Verifikasi: Terdata</span>
+              <div className="pt-2 border-t border-[#DBEAFE] dark:border-slate-800 flex items-center justify-between text-[11px]">
+                <span className="text-slate-500 dark:text-slate-400">Verifikasi: Terdata</span>
                 <button
                   onClick={() => {
                     const text = `Halo, menanggapi aktivitas: ${log.title}. Mohon koordinasikan lebih lanjut.`;
                     broadcastWhatsApp(text);
                   }}
-                  className="text-[#1D4ED8] font-bold hover:underline flex items-center gap-1"
+                  className="text-[#1D4ED8] dark:text-sky-400 font-bold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <MessageCircle className="w-3 h-3" />
                   Koordinasi
@@ -1866,13 +1874,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* INSPECTION POPOVER DRAWER / MODAL FOR SPECIFIC RT CLICKED */}
       {inspectedRT && (
-        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-[#1D4ED8]/60 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto animate-in fade-in">
-          <div className="w-full max-w-lg my-auto rounded-3xl bg-[#EFF6FF] shadow-2xl border border-[#DBEAFE] overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto animate-in fade-in">
+          <div className="w-full max-w-lg my-auto rounded-3xl bg-white dark:bg-slate-900 shadow-2xl border border-[#DBEAFE] dark:border-slate-800 overflow-hidden">
             <div className={`p-5 text-white flex items-center justify-between ${
               inspectedRT.status === 'danger'
                 ? 'bg-[#1D4ED8]'
                 : inspectedRT.status === 'warning'
-                ? 'bg-[#3B82F6]'
+                ? 'bg-[#2563EB]'
                 : 'bg-[#1D4ED8]'
             }`}>
               <div className="flex items-center gap-3">
@@ -1880,7 +1888,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   {inspectedRT.rt.replace('RT ', '')}
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-base">Inspeksi Cepat {inspectedRT.rt}</h3>
+                  <h3 className="font-extrabold text-base text-white">Inspeksi Cepat {inspectedRT.rt}</h3>
                   <p className="text-xs text-white/90">Status Wilayah: {inspectedRT.alertReason}</p>
                 </div>
               </div>
@@ -1895,34 +1903,34 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="p-4 sm:p-6 space-y-4">
               {/* Key Indicators of this RT */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE]">
-                  <span className="text-[10px] text-[#3B82F6] block font-semibold">Capaian ABJ</span>
-                  <strong className={`text-xl font-black ${inspectedRT.abj >= 95 ? 'text-[#1D4ED8]' : 'text-[#3B82F6]'}`}>
+                <div className="p-3 rounded-2xl bg-[#EFF6FF]/80 dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
+                  <span className="text-[10px] text-slate-600 dark:text-slate-400 block font-semibold">Capaian ABJ</span>
+                  <strong className={`text-xl font-black ${inspectedRT.abj >= 95 ? 'text-[#1D4ED8] dark:text-sky-400' : 'text-rose-600 dark:text-rose-400'}`}>
                     {inspectedRT.abj}%
                   </strong>
-                  <span className="text-[10px] text-[#3B82F6] block mt-0.5">
+                  <span className="text-[10px] text-slate-600 dark:text-slate-400 block mt-0.5">
                     {inspectedRT.totalRumah} rumah ({inspectedRT.positifJentik} jentik)
                   </span>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE]">
-                  <span className="text-[10px] text-[#3B82F6] block font-semibold">Kependudukan Warga</span>
-                  <strong className="text-xl font-black text-[#1D4ED8]">
+                <div className="p-3 rounded-2xl bg-[#EFF6FF]/80 dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
+                  <span className="text-[10px] text-slate-600 dark:text-slate-400 block font-semibold">Kependudukan Warga</span>
+                  <strong className="text-xl font-black text-[#1D4ED8] dark:text-sky-400">
                     {inspectedRT.totalJiwa} Jiwa
                   </strong>
-                  <span className="text-[10px] text-[#3B82F6] block mt-0.5">
+                  <span className="text-[10px] text-slate-600 dark:text-slate-400 block mt-0.5">
                     {inspectedRT.totalKK} Kepala Keluarga
                   </span>
                 </div>
               </div>
 
               {/* Demography breakdown */}
-              <div className="p-3.5 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] text-xs space-y-1.5">
-                <div className="flex items-center justify-between font-bold text-[#1D4ED8]">
+              <div className="p-3.5 rounded-2xl bg-[#EFF6FF]/80 dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700 text-xs space-y-1.5">
+                <div className="flex items-center justify-between font-bold text-[#1D4ED8] dark:text-sky-300">
                   <span>Data Gizi & Kelompok Rentan:</span>
                   <span>{inspectedRT.totalBalita} Balita • {inspectedRT.totalLansia} Lansia</span>
                 </div>
-                <p className="text-[11px] text-[#1D4ED8]">
+                <p className="text-[11px] text-slate-700 dark:text-slate-300">
                   {inspectedRT.totalStuntingRisk > 0
                     ? `⚠️ ${inspectedRT.totalStuntingRisk} balita terpantau perlu pemantauan PMT intensif posyandu.`
                     : '✅ Seluruh balita terpantau dalam status gizi baik.'}
@@ -1931,12 +1939,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               {/* Cadres & Officers in this RT */}
               <div>
-                <p className="text-xs font-bold text-[#1D4ED8] mb-1.5">Pengurus / Kader Bertugas:</p>
+                <p className="text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1.5">Pengurus / Kader Bertugas:</p>
                 <div className="space-y-1">
                   {inspectedRT.petugasKader.map((pk, idx) => (
-                    <div key={idx} className="p-2 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] flex items-center justify-between">
+                    <div key={idx} className="p-2 rounded-xl bg-[#EFF6FF]/80 dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between">
                       <span>{pk}</span>
-                      <span className="text-[10px] text-[#1D4ED8] font-bold">Siaga</span>
+                      <span className="text-[10px] text-[#1D4ED8] dark:text-sky-400 font-bold">Siaga</span>
                     </div>
                   ))}
                 </div>
@@ -1947,7 +1955,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setInspectedRTName(null)}
-                  className="px-4 py-2 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   Tutup
                 </button>
@@ -1958,7 +1966,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     broadcastWhatsApp(text);
                     setInspectedRTName(null);
                   }}
-                  className="px-4 py-2 text-xs font-bold text-white bg-[#1D4ED8] hover:bg-[#1E3A8A] rounded-xl shadow-xs flex items-center gap-1.5"
+                  className="sim-btn-primary px-4 py-2 text-xs font-bold text-white bg-[#1D4ED8] hover:bg-[#1E3A8A] rounded-xl shadow-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   Hubungi Ketua {inspectedRT.rt}
@@ -1971,16 +1979,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* QUICK COMMAND BROADCAST MODAL */}
       {isBroadcastModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-[#1D4ED8]/60 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto animate-in fade-in">
-          <div className="w-full max-w-md my-auto rounded-3xl bg-[#EFF6FF] shadow-2xl border border-[#DBEAFE] overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 p-3 sm:p-4 backdrop-blur-xs overflow-y-auto animate-in fade-in">
+          <div className="w-full max-w-md my-auto rounded-3xl bg-white dark:bg-slate-900 shadow-2xl border border-[#DBEAFE] dark:border-slate-800 overflow-hidden">
             <div className="p-5 bg-[#1D4ED8] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-[#3B82F6]" />
-                <h3 className="font-extrabold text-base">Broadcast Siaga Komando RW</h3>
+                <Zap className="w-5 h-5 text-amber-300" />
+                <h3 className="font-extrabold text-base text-white">Broadcast Siaga Komando RW</h3>
               </div>
               <button
                 onClick={() => setIsBroadcastModalOpen(false)}
-                className="p-1 rounded-lg text-[#3B82F6] hover:text-white"
+                className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1988,15 +1996,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
             <div className="p-4 sm:p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-2">Pilih Topik Peringatan:</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-2">Pilih Topik Peringatan:</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setBroadcastType('dbd')}
-                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all ${
+                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all cursor-pointer ${
                       broadcastType === 'dbd'
-                        ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                        : 'border-[#DBEAFE] text-[#1D4ED8]'
+                        ? 'border-[#1D4ED8] dark:border-sky-400 bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300'
+                        : 'border-[#DBEAFE] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     🚨 Waspada DBD / PSN
@@ -2004,10 +2012,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setBroadcastType('ronda')}
-                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all ${
+                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all cursor-pointer ${
                       broadcastType === 'ronda'
-                        ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                        : 'border-[#DBEAFE] text-[#1D4ED8]'
+                        ? 'border-[#1D4ED8] dark:border-sky-400 bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300'
+                        : 'border-[#DBEAFE] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     🛡️ Siskamling Malam
@@ -2015,10 +2023,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setBroadcastType('sampah')}
-                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all ${
+                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all cursor-pointer ${
                       broadcastType === 'sampah'
-                        ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                        : 'border-[#DBEAFE] text-[#1D4ED8]'
+                        ? 'border-[#1D4ED8] dark:border-sky-400 bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300'
+                        : 'border-[#DBEAFE] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     🚛 Kerja Bakti / TPS
@@ -2026,10 +2034,10 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setBroadcastType('umum')}
-                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all ${
+                    className={`p-2.5 rounded-xl text-xs font-bold border text-left transition-all cursor-pointer ${
                       broadcastType === 'umum'
-                        ? 'border-[#1D4ED8] bg-[#EFF6FF] text-[#1D4ED8]'
-                        : 'border-[#DBEAFE] text-[#1D4ED8]'
+                        ? 'border-[#1D4ED8] dark:border-sky-400 bg-[#EFF6FF] dark:bg-sky-950/60 text-[#1D4ED8] dark:text-sky-300'
+                        : 'border-[#DBEAFE] dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     📢 Pesan Kustom
@@ -2039,18 +2047,18 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
               {broadcastType === 'umum' && (
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Teks Pesan Siaga:</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Teks Pesan Siaga:</label>
                   <textarea
                     rows={3}
                     value={customBroadcastMsg}
                     onChange={(e) => setCustomBroadcastMsg(e.target.value)}
                     placeholder="Tulis instruksi komando pengurus..."
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-emerald-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-[#1D4ED8]"
                   />
                 </div>
               )}
 
-              <div className="p-3 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] text-xs text-[#3B82F6]">
+              <div className="p-3 rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
                 Pesan akan diformat otomatis dan dikirimkan ke grup koordinasi WhatsApp pengurus & warga RW {laporanConfig.nomorRW}.
               </div>
 
@@ -2058,14 +2066,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsBroadcastModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] rounded-xl"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={handleSendBroadcast}
-                  className="px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] hover:bg-[#1E3A8A] rounded-xl shadow-xs flex items-center gap-1.5"
+                  className="sim-btn-primary px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] hover:bg-[#1E3A8A] rounded-xl shadow-xs flex items-center gap-1.5 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                   Kirim Sekarang

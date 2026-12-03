@@ -9,6 +9,244 @@
   --color-cream: #EFF6FF;
 }
 
+/* ============================================================================
+   CENTRALIZED SEMANTIC COLOR TOKENS (LIGHT MODE & DARK MODE)
+   ============================================================================ */
+:root {
+  color-scheme: light;
+  --sim-bg-page: #EFF6FF;
+  --sim-bg-surface: #FFFFFF;
+  --sim-bg-surface-muted: #F8FAFC;
+  --sim-bg-surface-accent: #EFF6FF;
+  --sim-bg-glass: rgba(255, 255, 255, 0.94);
+  --sim-bg-glass-soft: rgba(255, 255, 255, 0.84);
+  --sim-text-primary: #0F172A;
+  --sim-text-secondary: #1E293B;
+  --sim-text-muted: #475569;
+  --sim-text-accent: #1D4ED8;
+  --sim-text-accent-strong: #1E3A8A;
+  --sim-border: #CBD5E1;
+  --sim-border-accent: #BFDBFE;
+  --sim-border-glass: rgba(147, 197, 253, 0.72);
+  --sim-input-bg: #FFFFFF;
+  --sim-input-text: #0F172A;
+  --sim-input-border: #CBD5E1;
+  --sim-primary: #1D4ED8;
+  --sim-primary-hover: #1E3A8A;
+  --sim-primary-text: #FFFFFF;
+  --sim-shadow-accent: rgba(29, 78, 216, 0.10);
+}
+
+html.dark {
+  color-scheme: dark;
+  --sim-bg-page: #020617;
+  --sim-bg-surface: #0F172A;
+  --sim-bg-surface-muted: #1E293B;
+  --sim-bg-surface-accent: rgba(30, 58, 138, 0.35);
+  --sim-bg-glass: rgba(15, 23, 42, 0.92);
+  --sim-bg-glass-soft: rgba(15, 23, 42, 0.80);
+  --sim-text-primary: #F8FAFC;
+  --sim-text-secondary: #E2E8F0;
+  --sim-text-muted: #94A3B8;
+  --sim-text-accent: #38BDF8;
+  --sim-text-accent-strong: #7DD3FC;
+  --sim-border: #334155;
+  --sim-border-accent: #1E293B;
+  --sim-border-glass: rgba(51, 65, 85, 0.92);
+  --sim-input-bg: #1E293B;
+  --sim-input-text: #F8FAFC;
+  --sim-input-border: #334155;
+  --sim-primary: #2563EB;
+  --sim-primary-hover: #1D4ED8;
+  --sim-primary-text: #FFFFFF;
+  --sim-shadow-accent: rgba(0, 0, 0, 0.55);
+}
+
+/* ============================================================================
+   MOBILE BROWSER / WEBVIEW FALLBACKS FOR TAILWIND v4 OKLAB & OKLCH
+   Ensures gradients, borders, and color utilities never turn transparent or invisible
+   on older iOS Safari (<16.4) or Android WebViews (<111).
+   ============================================================================ */
+@supports not (background-image: linear-gradient(to right in oklab, red, blue)) {
+  :root,
+  :host,
+  * {
+    --tw-gradient-from-position: 0%;
+    --tw-gradient-via-position: 50%;
+    --tw-gradient-to-position: 100%;
+    --tw-border-style: solid;
+  }
+  .bg-gradient-to-t { --tw-gradient-position: to top; }
+  .bg-gradient-to-tr { --tw-gradient-position: to top right; }
+  .bg-gradient-to-r { --tw-gradient-position: to right; }
+  .bg-gradient-to-br { --tw-gradient-position: to bottom right; }
+  .bg-gradient-to-b { --tw-gradient-position: to bottom; }
+  .bg-gradient-to-bl { --tw-gradient-position: to bottom left; }
+  .bg-gradient-to-l { --tw-gradient-position: to left; }
+  .bg-gradient-to-tl { --tw-gradient-position: to top left; }
+}
+
+@supports not (color: oklch(0.5 0.1 200)) {
+  :root,
+  :host {
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-slate-950: #020617;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-300: #d1d5db;
+    --color-gray-400: #9ca3af;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    --color-gray-700: #374151;
+    --color-gray-800: #1f2937;
+    --color-gray-900: #111827;
+    --color-blue-50: #eff6ff;
+    --color-blue-100: #dbeafe;
+    --color-blue-200: #bfdbfe;
+    --color-blue-300: #93c5fd;
+    --color-blue-400: #60a5fa;
+    --color-blue-500: #3b82f6;
+    --color-blue-600: #2563eb;
+    --color-blue-700: #1d4ed8;
+    --color-blue-800: #1e40af;
+    --color-blue-900: #1e3a8a;
+    --color-blue-950: #172554;
+    --color-sky-50: #f0f9ff;
+    --color-sky-100: #e0f2fe;
+    --color-sky-200: #bae6fd;
+    --color-sky-300: #7dd3fc;
+    --color-sky-400: #38bdf8;
+    --color-sky-500: #0ea5e9;
+    --color-sky-600: #0284c7;
+    --color-sky-700: #0369a1;
+    --color-sky-800: #075985;
+    --color-sky-900: #0c4a6e;
+    --color-sky-950: #082f49;
+    --color-cyan-50: #ecfeff;
+    --color-cyan-100: #cffafe;
+    --color-cyan-200: #a5f3fc;
+    --color-cyan-300: #67e8f9;
+    --color-cyan-400: #22d3ee;
+    --color-cyan-500: #06b6d4;
+    --color-cyan-600: #0891b2;
+    --color-cyan-700: #0e7490;
+    --color-cyan-800: #155e75;
+    --color-cyan-900: #164e63;
+    --color-cyan-950: #083344;
+    --color-indigo-50: #eef2ff;
+    --color-indigo-100: #e0e7ff;
+    --color-indigo-200: #c7d2fe;
+    --color-indigo-300: #a5b4fc;
+    --color-indigo-400: #818cf8;
+    --color-indigo-500: #6366f1;
+    --color-indigo-600: #4f46e5;
+    --color-indigo-700: #4338ca;
+    --color-indigo-800: #3730a3;
+    --color-indigo-900: #312e81;
+    --color-indigo-950: #1e1b4b;
+    --color-violet-50: #f5f3ff;
+    --color-violet-100: #ede9fe;
+    --color-violet-200: #ddd6fe;
+    --color-violet-400: #a78bfa;
+    --color-violet-500: #8b5cf6;
+    --color-violet-600: #7c3aed;
+    --color-violet-700: #6d28d9;
+    --color-violet-950: #2e1065;
+    --color-emerald-50: #ecfdf5;
+    --color-emerald-100: #d1fae5;
+    --color-emerald-200: #a7f3d0;
+    --color-emerald-300: #6ee7b7;
+    --color-emerald-400: #34d399;
+    --color-emerald-500: #10b981;
+    --color-emerald-600: #059669;
+    --color-emerald-700: #047857;
+    --color-emerald-800: #065f46;
+    --color-emerald-900: #064e3b;
+    --color-emerald-950: #022c22;
+    --color-green-50: #f0fdf4;
+    --color-green-100: #dcfce7;
+    --color-green-200: #bbf7d0;
+    --color-green-400: #4ade80;
+    --color-green-500: #22c55e;
+    --color-green-600: #16a34a;
+    --color-green-700: #15803d;
+    --color-green-800: #166534;
+    --color-green-950: #052e16;
+    --color-amber-50: #fffbeb;
+    --color-amber-100: #fef3c7;
+    --color-amber-200: #fde68a;
+    --color-amber-300: #fcd34d;
+    --color-amber-400: #fbbf24;
+    --color-amber-500: #f59e0b;
+    --color-amber-600: #d97706;
+    --color-amber-700: #b45309;
+    --color-amber-800: #92400e;
+    --color-amber-900: #78350f;
+    --color-amber-950: #451a03;
+    --color-orange-50: #fff7ed;
+    --color-orange-100: #ffedd5;
+    --color-orange-200: #fed7aa;
+    --color-orange-400: #fb923c;
+    --color-orange-500: #f97316;
+    --color-orange-600: #ea580c;
+    --color-orange-700: #c2410c;
+    --color-orange-950: #431407;
+    --color-rose-50: #fff1f2;
+    --color-rose-100: #ffe4e6;
+    --color-rose-200: #fecdd3;
+    --color-rose-300: #fda4af;
+    --color-rose-400: #fb7185;
+    --color-rose-500: #f43f5e;
+    --color-rose-600: #e11d48;
+    --color-rose-700: #be123c;
+    --color-rose-800: #9f1239;
+    --color-rose-900: #881337;
+    --color-rose-950: #4c0519;
+    --color-red-50: #fef2f2;
+    --color-red-100: #fee2e2;
+    --color-red-200: #fecaca;
+    --color-red-400: #f87171;
+    --color-red-500: #ef4444;
+    --color-red-600: #dc2626;
+    --color-red-700: #b91c1c;
+    --color-red-950: #450a0a;
+    --color-teal-50: #f0fdfa;
+    --color-teal-100: #ccfbf1;
+    --color-teal-200: #99f6e4;
+    --color-teal-400: #2dd4bf;
+    --color-teal-500: #14b8a6;
+    --color-teal-600: #0d9488;
+    --color-teal-700: #0f766e;
+    --color-teal-950: #042f2e;
+    --color-purple-50: #faf5ff;
+    --color-purple-100: #f3e8ff;
+    --color-purple-200: #e9d5ff;
+    --color-purple-400: #c084fc;
+    --color-purple-600: #9333ea;
+    --color-purple-700: #7e22ce;
+    --color-purple-950: #3b0764;
+    --color-pink-50: #fdf2f8;
+    --color-pink-100: #fce7f3;
+    --color-pink-200: #fbcfe8;
+    --color-pink-400: #f472b6;
+    --color-pink-600: #db2777;
+    --color-pink-700: #be185d;
+    --color-pink-950: #500724;
+  }
+}
+
 @layer base {
   html,
   body {
@@ -17,13 +255,76 @@
   }
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #EFF6FF;
-    color: #1E3A8A;
+    background-color: var(--sim-bg-page);
+    color: var(--sim-text-primary);
     transition: background-color 0.2s ease, color 0.2s ease;
   }
-  html.dark body {
-    background-color: #0f172a;
-    color: #f8fafc;
+}
+
+/* ============================================================================
+   CENTRALIZED HIGH-CONTRAST COMPONENT PRIMITIVES (DESKTOP + MOBILE GUARANTEED)
+   ============================================================================ */
+.sim-btn-primary {
+  background-color: var(--sim-primary, #1D4ED8);
+  background-image: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%);
+  color: #FFFFFF;
+  border: 1px solid #1D4ED8;
+}
+.sim-btn-primary:hover:not(:disabled) {
+  background-color: #1E3A8A;
+  background-image: linear-gradient(135deg, #1E3A8A 0%, #172554 100%);
+  color: #FFFFFF;
+}
+html.dark .sim-btn-primary {
+  background-color: #2563EB;
+  background-image: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  color: #FFFFFF;
+  border-color: #3B82F6;
+}
+html.dark .sim-btn-primary:hover:not(:disabled) {
+  background-color: #1D4ED8;
+  background-image: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+}
+
+.sim-btn-secondary {
+  background-color: var(--sim-bg-surface, #FFFFFF);
+  color: var(--sim-text-primary, #0F172A);
+  border: 1px solid var(--sim-border-accent, #BFDBFE);
+}
+.sim-btn-secondary:hover:not(:disabled) {
+  background-color: var(--sim-bg-surface-accent, #EFF6FF);
+}
+
+.sim-logo-badge {
+  background-color: #1D4ED8;
+  background-image: linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #3B82F6 100%);
+  color: #FFFFFF;
+}
+html.dark .sim-logo-badge {
+  background-color: #2563EB;
+  background-image: linear-gradient(135deg, #2563EB 0%, #1D4ED8 55%, #38BDF8 100%);
+  color: #FFFFFF;
+}
+
+/* Brand gradient headline with guaranteed visible solid fallback on all mobile browsers */
+.sim-gradient-text {
+  color: #1E3A8A;
+}
+html.dark .sim-gradient-text {
+  color: #7DD3FC;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .sim-gradient-text {
+    background-image: linear-gradient(to right, #1E3A8A, #1D4ED8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  html.dark .sim-gradient-text {
+    background-image: linear-gradient(to right, #7DD3FC, #38BDF8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
@@ -120,33 +421,18 @@
 }
 
 .bubble-glass {
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--sim-bg-glass);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 10px 30px -10px rgba(51, 104, 160, 0.08), 0 4px 6px -2px rgba(51, 104, 160, 0.03);
-}
-
-html.dark .bubble-glass {
-  background: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--sim-border-glass);
+  box-shadow: 0 10px 30px -10px var(--sim-shadow-accent), 0 4px 6px -2px rgba(29, 78, 216, 0.04);
 }
 
 .bubble-glass-soft {
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--sim-bg-glass-soft);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(200, 223, 219, 0.6);
-}
-
-html.dark .bubble-glass-soft {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(51, 104, 160, 0.25);
+  border: 1px solid var(--sim-border-accent);
 }
 
 .bubble-card {
@@ -156,11 +442,11 @@ html.dark .bubble-glass-soft {
 
 .bubble-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 24px -6px rgba(51, 104, 160, 0.12), 0 0 0 1px rgba(102, 163, 191, 0.35);
+  box-shadow: 0 12px 24px -6px rgba(29, 78, 216, 0.14), 0 0 0 1px rgba(59, 130, 246, 0.35);
 }
 
 html.dark .bubble-card:hover {
-  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(51, 104, 160, 0.5);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(56, 189, 248, 0.4);
 }
 
 .bubble-interactive-btn {
@@ -201,15 +487,15 @@ html.dark .bubble-card:hover {
 
 .bubble-orb {
   border-radius: 9999px;
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(102, 163, 191, 0.4) 45%, rgba(51, 104, 160, 0.18) 75%, rgba(200, 223, 219, 0.25) 100%);
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(51, 104, 160, 0.2), 0 4px 14px rgba(102, 163, 191, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85) 0%, rgba(59, 130, 246, 0.35) 45%, rgba(29, 78, 216, 0.18) 75%, rgba(219, 234, 254, 0.25) 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(29, 78, 216, 0.2), 0 4px 14px rgba(59, 130, 246, 0.18);
+  border: 1px solid rgba(191, 219, 254, 0.75);
 }
 
 html.dark .bubble-orb {
-  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.3) 0%, rgba(102, 163, 191, 0.2) 45%, rgba(51, 104, 160, 0.15) 75%, rgba(15, 23, 42, 0.2) 100%);
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(51, 104, 160, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.28) 0%, rgba(56, 189, 248, 0.18) 45%, rgba(29, 78, 216, 0.16) 75%, rgba(15, 23, 42, 0.2) 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), inset 0 -3px 6px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(29, 78, 216, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {

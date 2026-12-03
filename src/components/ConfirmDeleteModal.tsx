@@ -26,12 +26,12 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
   return (
     <div className="fixed inset-0 z-[9999] flex items-start sm:items-center justify-center bg-black/60 p-3 sm:p-4 backdrop-blur-sm overflow-y-auto animate-in fade-in duration-150 no-print">
       <div
-        className="bubble-glass w-full max-w-md my-auto rounded-3xl bg-white/90 dark:bg-slate-900/90 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden transform transition-all animate-in zoom-in-95 duration-150 relative"
+        className="bubble-glass w-full max-w-md my-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 overflow-hidden transform transition-all animate-in zoom-in-95 duration-150 relative"
         role="dialog"
         aria-modal="true"
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-rose-50/80 to-rose-100/40 dark:from-rose-950/40 dark:to-slate-900/40 border-b border-rose-100 dark:border-rose-900/30 flex items-start justify-between gap-3 relative z-10">
+        <div className="p-4 sm:p-5 bg-rose-50 dark:bg-rose-950/40 bg-gradient-to-r from-rose-50/80 to-rose-100/40 dark:from-rose-950/40 dark:to-slate-900/40 border-b border-rose-100 dark:border-rose-900/30 flex items-start justify-between gap-3 relative z-10">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-rose-600/30 ring-4 ring-rose-200/50 dark:ring-rose-900/40">
               <Trash2 className="w-5 h-5" />
@@ -100,7 +100,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
               onConfirm();
               onClose();
             }}
-            className="bubble-interactive-btn flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 rounded-xl shadow-md shadow-rose-600/30 transition-all cursor-pointer"
+            className="bubble-interactive-btn flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 rounded-xl shadow-md shadow-rose-600/30 transition-all cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Ya, Hapus Sekarang

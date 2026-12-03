@@ -150,9 +150,9 @@ export const DataRWView: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
-      <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-white/60 dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bubble-glass p-4 sm:p-6 rounded-3xl border border-[#BFDBFE] dark:border-slate-800 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-2xl bg-[#1D4ED8] bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] flex items-center justify-center text-white shadow-sm ring-4 ring-[#DBEAFE]/50 dark:ring-slate-800">
             <Building2 className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <div className="min-w-0">
@@ -176,7 +176,7 @@ export const DataRWView: React.FC = () => {
               spawnBubbleRipple(e);
               openAdd();
             }}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 cursor-pointer shrink-0 bubble-interactive-btn"
+            className="sim-btn-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#1D4ED8] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 cursor-pointer shrink-0 bubble-interactive-btn"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Unit RT</span>
@@ -207,7 +207,7 @@ export const DataRWView: React.FC = () => {
       </div>
 
       {/* Filter & Sort Bar */}
-      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-white/60 dark:border-slate-800">
+      <div className="relative z-20 bubble-glass p-4 rounded-3xl border border-[#BFDBFE] dark:border-slate-800">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <ModernSearchInput
             value={search}
@@ -311,7 +311,7 @@ export const DataRWView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setDetailRT(item)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-[#EFF6FF] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Detail</span>
@@ -321,7 +321,7 @@ export const DataRWView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openEdit(item)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-[#1D4ED8] dark:text-cyan-400 bg-[#EFF6FF] dark:bg-slate-800 hover:bg-[#DBEAFE] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-[#1D4ED8] dark:text-cyan-400 bg-[#EFF6FF] dark:bg-slate-800 hover:bg-[#DBEAFE] dark:hover:bg-slate-700 transition-colors cursor-pointer"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -330,7 +330,7 @@ export const DataRWView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setDeleteTarget(item)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Hapus</span>
@@ -354,8 +354,8 @@ export const DataRWView: React.FC = () => {
 
       {/* Add/Edit Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-          <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+        <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+          <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
             <div className="px-5 py-4 bg-[#1D4ED8] text-white flex items-center justify-between">
               <h3 className="font-bold text-sm sm:text-base">{editing ? `Edit Data ${editing.nomorRT}` : 'Tambah Unit RT Baru'}</h3>
               <button type="button" onClick={() => setIsModalOpen(false)} className="p-1 rounded-lg hover:bg-white/15 cursor-pointer">
@@ -365,22 +365,22 @@ export const DataRWView: React.FC = () => {
             <form onSubmit={handleSubmit} className="p-5 space-y-3.5 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold mb-1">Nomor RT *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Nomor RT *</label>
                   <input
                     type="text"
                     required
                     disabled={isKetuaRT}
                     value={form.nomorRT}
                     onChange={(e) => setForm({ ...form, nomorRT: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-60 disabled:cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Status Posko</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Status Posko</label>
                   <select
                     value={form.statusPos}
                     onChange={(e) => setForm({ ...form, statusPos: e.target.value as any })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   >
                     <option value="Aktif">Aktif</option>
                     <option value="Dalam Pembinaan">Dalam Pembinaan</option>
@@ -389,70 +389,70 @@ export const DataRWView: React.FC = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold mb-1">Nama Ketua RT *</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Nama Ketua RT *</label>
                   <input
                     type="text"
                     required
                     value={form.ketuaRT}
                     onChange={(e) => setForm({ ...form, ketuaRT: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">No. HP / WhatsApp</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">No. HP / WhatsApp</label>
                   <input
                     type="text"
                     value={form.noHpKetua}
                     onChange={(e) => setForm({ ...form, noHpKetua: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold mb-1">Target Jumlah KK</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Target Jumlah KK</label>
                   <input
                     type="number"
                     min={0}
                     value={form.jumlahKKTarget}
                     onChange={(e) => setForm({ ...form, jumlahKKTarget: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold mb-1">Jumlah Warga Terdata</label>
+                  <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Jumlah Warga Terdata</label>
                   <input
                     type="number"
                     min={0}
                     value={form.jumlahWargaTerdata}
                     onChange={(e) => setForm({ ...form, jumlahWargaTerdata: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                    className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
               <div>
-                <label className="block font-bold mb-1">Alamat Sekretariat / Pos RT</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Alamat Sekretariat / Pos RT</label>
                 <input
                   type="text"
                   value={form.alamatSekretariat}
                   onChange={(e) => setForm({ ...form, alamatSekretariat: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
               <div>
-                <label className="block font-bold mb-1">Catatan Koordinasi</label>
+                <label className="block font-bold text-slate-700 dark:text-slate-200 mb-1">Catatan Koordinasi</label>
                 <textarea
                   rows={2}
                   value={form.catatan}
                   onChange={(e) => setForm({ ...form, catatan: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800"
+                  className="w-full px-3 py-2 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold cursor-pointer">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold cursor-pointer">
                   Batal
                 </button>
-                <button type="submit" className="px-5 py-2 rounded-xl bg-[#1D4ED8] text-white font-bold cursor-pointer">
+                <button type="submit" className="sim-btn-primary px-5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white font-bold cursor-pointer">
                   Simpan Data RT
                 </button>
               </div>
@@ -470,9 +470,9 @@ export const DataRWView: React.FC = () => {
         const abjRate = totalDiperiksa > 0 ? Math.round((totalBebas / totalDiperiksa) * 100) : 100;
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
-            <div className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
-              <div className="px-5 py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
+          <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+            <div className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-[#DBEAFE] dark:border-slate-800 shadow-2xl my-auto">
+              <div className="px-5 py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-sm sm:text-base">Profil Wilayah {detailRT.nomorRT}</h3>
                   <p className="text-[11px] text-blue-100">Ketua RT: {detailRT.ketuaRT} • {detailRT.statusPos}</p>
@@ -503,10 +503,10 @@ export const DataRWView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5">
-                  <p className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-[#1D4ED8]" /> Kontak Ketua RT: <strong>{detailRT.noHpKetua || '-'}</strong></p>
-                  <p className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-[#1D4ED8]" /> Sekretariat: <strong>{detailRT.alamatSekretariat || '-'}</strong></p>
-                  <p className="flex items-center gap-2"><ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Laporan Jumantik Wilayah: <strong>{rtJumantik.length} laporan</strong></p>
+                <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-200 space-y-1.5">
+                  <p className="flex items-center gap-2"><Phone className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" /> Kontak Ketua RT: <strong>{detailRT.noHpKetua || '-'}</strong></p>
+                  <p className="flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-sky-400" /> Sekretariat: <strong>{detailRT.alamatSekretariat || '-'}</strong></p>
+                  <p className="flex items-center gap-2"><ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Laporan Jumantik Wilayah: <strong>{rtJumantik.length} laporan</strong></p>
                 </div>
 
                 {detailRT.catatan && (

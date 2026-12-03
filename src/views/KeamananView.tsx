@@ -206,12 +206,12 @@ export const KeamananView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-sky-400 tracking-tight">
               Data Petugas Keamanan, Linmas & Siskamling RW 08
             </h2>
             <span className="w-2.5 h-2.5 rounded-full bg-[#3B82F6] animate-ping" />
           </div>
-          <p className="text-xs sm:text-sm text-[#3B82F6] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#3B82F6] dark:text-slate-300 mt-0.5">
             Jadwal 3 shift ronda poskamling, presensi jaga, log patroli, dan mitigasi insiden lingkungan
           </p>
         </div>
@@ -222,9 +222,9 @@ export const KeamananView: React.FC = () => {
               spawnBubbleRipple(e);
               handleBroadcastKeamanan();
             }}
-            className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#DBEAFE] bg-white/80 hover:bg-white text-[#1D4ED8] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+            className="bubble-interactive-btn inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-sky-300 text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 fill-[#1D4ED8] text-[#1D4ED8]" />
+            <MessageCircle className="w-4 h-4 fill-current" />
             Laporan Situasi WA
           </button>
 
@@ -234,7 +234,7 @@ export const KeamananView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleOpenAdd();
               }}
-              className="bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
+              className="sim-btn-primary bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Catat Presensi & Log Jaga
@@ -245,39 +245,39 @@ export const KeamananView: React.FC = () => {
 
       {/* Metric Cards with bubble-card & bubble-glass */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500/10 to-transparent blur-xs pointer-events-none" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Petugas Bertugas Hari Ini</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Petugas Bertugas Hari Ini</span>
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           </div>
-          <p className="text-2xl font-black text-[#1D4ED8]">{hadirCount} Personil</p>
-          <p className="text-[11px] text-slate-500">Regu Rajawali, Garuda, Cendrawasih</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-sky-400">{hadirCount} Personil</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Regu Rajawali, Garuda, Cendrawasih</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-gradient-to-br from-[#3B82F6]/15 to-transparent blur-xs pointer-events-none" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Status Portal & Pos Kamling</span>
-            <Radio className="w-4 h-4 text-[#3B82F6] animate-pulse" />
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Status Portal & Pos Kamling</span>
+            <Radio className="w-4 h-4 text-[#3B82F6] dark:text-sky-400 animate-pulse" />
           </div>
-          <p className="text-2xl font-black text-[#1D4ED8]">3 Pos Pantau</p>
-          <p className="text-[11px] text-slate-500">Pos Utama, Pos RT 03, Pos Lapangan</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-sky-400">3 Pos Pantau</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Pos Utama, Pos RT 03, Pos Lapangan</p>
         </div>
 
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/70 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm relative overflow-hidden backdrop-blur-md space-y-1">
           <div className="absolute -top-6 -right-6 w-16 h-16 rounded-full bg-gradient-to-br from-amber-500/10 to-transparent blur-xs pointer-events-none" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">Catatan Insiden Khusus</span>
-            <AlertTriangle className={`w-4 h-4 ${insidenCount > 0 ? 'text-amber-500' : 'text-slate-400'}`} />
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Catatan Insiden Khusus</span>
+            <AlertTriangle className={`w-4 h-4 ${insidenCount > 0 ? 'text-amber-500 dark:text-amber-400' : 'text-slate-400'}`} />
           </div>
-          <p className="text-2xl font-black text-[#1D4ED8]">{insidenCount} Catatan</p>
-          <p className="text-[11px] text-slate-500 font-semibold">Semua insiden tertangani baik</p>
+          <p className="text-2xl font-black text-[#1D4ED8] dark:text-sky-400">{insidenCount} Catatan</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400 font-semibold">Semua insiden tertangani baik</p>
         </div>
       </div>
 
       {/* Emergency Contacts Strip with Bubble Glassmorphism */}
-      <div className="bubble-glass p-4 rounded-3xl border border-white/80 bg-gradient-to-r from-[#1D4ED8]/90 to-[#1E3A8A]/90 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-md relative overflow-hidden z-10 backdrop-blur-md">
+      <div className="bubble-glass p-4 rounded-3xl border border-[#BFDBFE]/60 dark:border-slate-700/60 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8]/90 to-[#1E3A8A]/90 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-md relative overflow-hidden z-10 backdrop-blur-md">
         <div className="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/10 blur-md pointer-events-none" />
         <div className="flex items-center gap-3 relative z-10">
           <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center ring-2 ring-white/30 shadow-xs">
@@ -295,9 +295,9 @@ export const KeamananView: React.FC = () => {
               spawnBubbleRipple(e);
               sendWhatsAppMessage('081234567805', '🚨 DARURAT KEAMANAN: Membutuhkan kehadiran petugas Linmas RW 08 segera!');
             }}
-            className="bubble-interactive-btn px-3 py-1.5 rounded-xl bg-white text-[#1D4ED8] hover:bg-slate-100 text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+            className="bubble-interactive-btn px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 text-[#1D4ED8] dark:text-sky-300 border border-blue-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
           >
-            <MessageCircle className="w-3.5 h-3.5 fill-[#1D4ED8]" />
+            <MessageCircle className="w-3.5 h-3.5 fill-current" />
             Danru Linmas (Joko)
           </button>
 
@@ -314,7 +314,7 @@ export const KeamananView: React.FC = () => {
       </div>
 
       {/* Filter and Search Bar with Select All */}
-      <div className="bubble-glass-soft p-4 rounded-2xl border border-white/60 dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
+      <div className="bubble-glass-soft p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-800 shadow-2xs backdrop-blur-md relative z-20">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 flex-1 min-w-0">
             {canEdit && filteredList.length > 0 && (
@@ -323,7 +323,7 @@ export const KeamananView: React.FC = () => {
                   spawnBubbleRipple(e);
                   handleSelectAll();
                 }}
-                className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white text-[#1D4ED8] dark:text-sky-300 text-xs font-bold transition-all shrink-0 cursor-pointer shadow-2xs"
+                className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 text-[#1D4ED8] dark:text-sky-300 text-xs font-bold transition-all shrink-0 cursor-pointer shadow-2xs"
                 title={selectedIds.length === filteredList.length ? 'Batalkan Semua' : 'Pilih Semua'}
               >
                 {selectedIds.length === filteredList.length && filteredList.length > 0 ? (
@@ -407,18 +407,18 @@ export const KeamananView: React.FC = () => {
 
       {/* Multi-delete notification bar */}
       {selectedIds.length > 0 && canEdit && (
-        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 bg-rose-50/80 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 relative z-10 backdrop-blur-md shadow-sm">
+        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 relative z-10 backdrop-blur-md shadow-sm">
           <div className="flex items-center gap-2">
             <span className="w-6 h-6 rounded-full bg-[#1D4ED8] text-white text-xs font-bold flex items-center justify-center shadow-xs">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-[#1D4ED8]">Data log keamanan dipilih</span>
+            <span className="text-xs font-bold text-[#1D4ED8] dark:text-rose-200">Data log keamanan dipilih</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelectedIds([])}
-              className="px-3 py-1.5 rounded-lg border border-[#DBEAFE] bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
             >
               Batal
             </button>
@@ -427,7 +427,7 @@ export const KeamananView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleDeleteSelected();
               }}
-              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Hapus Terpilih ({selectedIds.length})
@@ -457,11 +457,11 @@ export const KeamananView: React.FC = () => {
               key={item.id}
               className={`bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between relative overflow-hidden backdrop-blur-md ${
                 isSelected
-                  ? 'border-[#1D4ED8] ring-2 ring-[#3B82F6]/40 shadow-md bg-white/95'
-                  : 'border-white/70 hover:border-[#3B82F6]/50 shadow-sm'
+                  ? 'border-[#1D4ED8] ring-2 ring-[#3B82F6]/40 shadow-md bg-white/95 dark:bg-slate-800/95'
+                  : 'border-[#BFDBFE] dark:border-slate-700/60 hover:border-[#3B82F6]/50 dark:hover:border-sky-500/50 shadow-sm'
               }`}
             >
-              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-gradient-to-br from-[#3B82F6]/15 via-white/20 to-transparent blur-xs pointer-events-none" />
+              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-gradient-to-br from-[#3B82F6]/15 via-white/20 dark:via-sky-500/10 to-transparent blur-xs pointer-events-none" />
 
               <div className="space-y-3 relative z-10">
                 <div className="flex items-start justify-between gap-2">
@@ -473,47 +473,47 @@ export const KeamananView: React.FC = () => {
                           spawnBubbleRipple(e);
                           handleToggleSelect(item.id);
                         }}
-                        className="mt-1 text-[#3B82F6] hover:text-[#1D4ED8] transition-colors cursor-pointer"
+                        className="mt-1 text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
                       >
                         {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#1D4ED8]" />
+                          <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
                       </button>
                     )}
                     <div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8] border border-[#1D4ED8]/20">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#1D4ED8]/10 dark:bg-sky-900/50 text-[#1D4ED8] dark:text-sky-300 border border-[#1D4ED8]/20 dark:border-sky-700/50">
                         {item.shift.split(' ')[0]} Shift
                       </span>
-                      <h3 className="font-extrabold text-base text-[#1D4ED8] mt-1.5">{item.namaPetugas}</h3>
-                      <p className="text-xs text-slate-500 font-semibold">{item.regu}</p>
+                      <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-slate-100 mt-1.5">{item.namaPetugas}</h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">{item.regu}</p>
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-0.8 rounded-full shadow-2xs ${
+                    className={`text-[10px] font-bold px-2.5 py-0.8 rounded-full shadow-2xs shrink-0 ${
                       item.kondisiKeamanan === 'Aman Terkendali'
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                        : 'bg-amber-100 text-amber-800 border border-amber-300'
+                        ? 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60'
+                        : 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60'
                     }`}
                   >
                     {item.kondisiKeamanan}
                   </span>
                 </div>
 
-                <div className="space-y-1.5 text-xs text-slate-500">
+                <div className="space-y-1.5 text-xs text-slate-500 dark:text-slate-300">
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#3B82F6] dark:text-sky-400 shrink-0" />
                     <span>{item.lokasiPos}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Clock className="w-3.5 h-3.5 text-[#3B82F6] shrink-0" />
+                    <Clock className="w-3.5 h-3.5 text-[#3B82F6] dark:text-sky-400 shrink-0" />
                     <span>{item.tanggal} • {item.shift}</span>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/60 border border-[#DBEAFE]/60 text-xs text-slate-700 backdrop-blur-xs">
-                  <strong className="text-[#1D4ED8] block mb-0.5">Catatan Patroli:</strong>
+                <div className="p-3 rounded-xl bg-white/60 dark:bg-slate-800/70 border border-[#DBEAFE]/60 dark:border-slate-700/60 text-xs text-slate-700 dark:text-slate-300 backdrop-blur-xs">
+                  <strong className="text-[#1D4ED8] dark:text-sky-400 block mb-0.5">Catatan Patroli:</strong>
                   <p className="leading-relaxed">{item.catatanPatroli}</p>
                 </div>
 
@@ -521,7 +521,7 @@ export const KeamananView: React.FC = () => {
                   {item.kelengkapanJaga.map((eq, i) => (
                     <span
                       key={i}
-                      className="px-2 py-0.5 rounded-md bg-[#3B82F6]/10 text-[#1D4ED8] text-[10px] font-semibold border border-[#3B82F6]/20"
+                      className="px-2 py-0.5 rounded-md bg-[#3B82F6]/10 dark:bg-slate-800 text-[#1D4ED8] dark:text-sky-300 text-[10px] font-semibold border border-[#3B82F6]/20 dark:border-slate-700"
                     >
                       ✓ {eq}
                     </span>
@@ -529,16 +529,16 @@ export const KeamananView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-3.5 mt-3.5 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2 relative z-10">
+              <div className="pt-3.5 mt-3.5 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 relative z-10">
                 <button
                   onClick={(e) => {
                     spawnBubbleRipple(e);
                     const text = `Halo Pak ${item.namaPetugas}, koordinasi piket ronda pos keamanan RW 08.`;
                     sendWhatsAppMessage(item.noHp, text);
                   }}
-                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-[#DBEAFE] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+                  className="group bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-[#1D4ED8] dark:hover:bg-[#1D4ED8] text-[#1D4ED8] dark:text-sky-300 hover:text-white dark:hover:text-white border border-[#DBEAFE] dark:border-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 fill-[#1D4ED8] group-hover:fill-white text-[#1D4ED8]" />
+                  <MessageCircle className="w-3.5 h-3.5 fill-current" />
                   WhatsApp Petugas
                 </button>
 
@@ -549,7 +549,7 @@ export const KeamananView: React.FC = () => {
                         spawnBubbleRipple(e);
                         handleOpenEdit(item);
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 hover:text-[#1D4ED8] hover:bg-white/80 transition-colors cursor-pointer"
+                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 hover:bg-white/80 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                       title="Edit Log Jaga"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -564,7 +564,7 @@ export const KeamananView: React.FC = () => {
                           name: `Petugas ${item.namaPetugas}`,
                         });
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      className="bubble-interactive-btn p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
                       title="Hapus Satuan"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -591,8 +591,8 @@ export const KeamananView: React.FC = () => {
       {/* Modal Add / Edit Presensi with Bubble Glass */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/50 p-3 sm:p-4 backdrop-blur-sm overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between relative z-10">
+          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 overflow-hidden my-auto relative max-h-[92dvh] overflow-y-auto">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] text-white flex items-center justify-between relative z-10">
               <h3 className="font-bold text-base flex items-center gap-2">
                 <Shield className="w-5 h-5 text-cyan-300 shrink-0" />
                 <span>{editingId ? 'Edit Presensi & Log Jaga Keamanan' : 'Catat Presensi & Log Jaga Keamanan'}</span>
@@ -607,24 +607,24 @@ export const KeamananView: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Petugas Linmas</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Nama Petugas Linmas</label>
                 <input
                   type="text"
                   required
                   placeholder="Contoh: Joko Susilo / Mulyadi"
                   value={formData.namaPetugas}
                   onChange={(e) => setFormData({ ...formData, namaPetugas: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-blue-600"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Regu Linmas</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Regu Linmas</label>
                   <select
                     value={formData.regu}
                     onChange={(e) => setFormData({ ...formData, regu: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-blue-600"
                   >
                     <option value="Regu Rajawali (Shift 1)">Regu Rajawali (Shift 1)</option>
                     <option value="Regu Garuda (Shift 2)">Regu Garuda (Shift 2)</option>
@@ -633,7 +633,7 @@ export const KeamananView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Waktu Shift</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Waktu Shift</label>
                   <select
                     value={formData.shift}
                     onChange={(e) =>
@@ -642,7 +642,7 @@ export const KeamananView: React.FC = () => {
                         shift: e.target.value as KeamananRecord['shift'],
                       })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-blue-600"
                   >
                     <option value="Pagi (07:00 - 15:00)">Pagi (07:00 - 15:00)</option>
                     <option value="Sore (15:00 - 23:00)">Sore (15:00 - 23:00)</option>
@@ -653,11 +653,11 @@ export const KeamananView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Lokasi Pos Jaga</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Lokasi Pos Jaga</label>
                   <select
                     value={formData.lokasiPos}
                     onChange={(e) => setFormData({ ...formData, lokasiPos: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-blue-600"
                   >
                     <option value="Pos Utama Gerbang Utama">Pos Utama Gerbang Utama</option>
                     <option value="Pos Ronda RT 03">Pos Ronda RT 03</option>
@@ -667,7 +667,7 @@ export const KeamananView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Kondisi Keamanan</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Kondisi Keamanan</label>
                   <select
                     value={formData.kondisiKeamanan}
                     onChange={(e) =>
@@ -676,7 +676,7 @@ export const KeamananView: React.FC = () => {
                         kondisiKeamanan: e.target.value as KeamananRecord['kondisiKeamanan'],
                       })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-blue-600"
                   >
                     <option value="Aman Terkendali">Aman Terkendali</option>
                     <option value="Tamu Wajib Lapor">Tamu Wajib Lapor</option>
@@ -687,26 +687,26 @@ export const KeamananView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">No. WhatsApp Petugas</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">No. WhatsApp Petugas</label>
                 <input
                   type="text"
                   required
                   placeholder="08123456789"
                   value={formData.noHp}
                   onChange={(e) => setFormData({ ...formData, noHp: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-blue-600"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Catatan Patroli / Kejadian</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-400 mb-1">Catatan Patroli / Kejadian</label>
                 <textarea
                   rows={3}
                   required
                   placeholder="Tuliskan hasil pemantauan lingkungan, portal, dan situasi warga..."
                   value={formData.catatanPatroli}
                   onChange={(e) => setFormData({ ...formData, catatanPatroli: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] focus:outline-blue-600"
+                  className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-blue-600"
                 />
               </div>
 
@@ -714,14 +714,14 @@ export const KeamananView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
+                  className="bubble-interactive-btn px-5 py-2 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1c3857] rounded-xl shadow-md shadow-[#1D4ED8]/25 cursor-pointer"
                 >
                   {editingId ? 'Simpan Pembaruan' : 'Simpan Log'}
                 </button>

@@ -243,11 +243,11 @@ export const EvaluasiView: React.FC = () => {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] tracking-tight flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-black text-[#1D4ED8] dark:text-sky-400 tracking-tight flex items-center gap-2">
             <span>Evaluasi Berbasis Kinerja (KPI) Aparatur & Kader RW 08</span>
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(102,163,191,0.6)] animate-pulse" />
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] dark:bg-sky-400 shadow-[0_0_8px_rgba(102,163,191,0.6)] animate-pulse" />
           </h2>
-          <p className="text-xs sm:text-sm text-[#3B82F6]">
+          <p className="text-xs sm:text-sm text-[#3B82F6] dark:text-slate-300">
             Penilaian objektif bulanan berdasarkan 4 pilar: Kedisiplinan (25%), Kualitas (35%), Inisiatif (20%), dan Kepuasan Warga (20%)
           </p>
         </div>
@@ -258,7 +258,7 @@ export const EvaluasiView: React.FC = () => {
               spawnBubbleRipple(e);
               handleOpenAdd();
             }}
-            className="bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all"
+            className="sim-btn-primary bubble-interactive-btn inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] text-white text-xs font-bold shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Input Penilaian Kinerja
@@ -268,50 +268,50 @@ export const EvaluasiView: React.FC = () => {
 
       {/* Top Banner / Highlights */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm space-y-1 relative overflow-hidden group">
+          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 dark:from-sky-400/10 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3B82F6]">Rata-Rata Kinerja RW</span>
-            <div className="w-8 h-8 rounded-full bg-[#BFD8C0]/30 flex items-center justify-center shrink-0">
-              <TrendingUp className="w-4 h-4 text-[#1D4ED8]" />
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Rata-Rata Kinerja RW</span>
+            <div className="w-8 h-8 rounded-full bg-[#DBEAFE]/60 dark:bg-sky-900/40 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
             </div>
           </div>
-          <p className="text-3xl font-black text-[#1D4ED8]">{avgScore} / 100</p>
-          <p className="text-[11px] text-[#3B82F6]">Predikat Keseluruhan: Sangat Baik (A)</p>
+          <p className="text-3xl font-black text-[#1D4ED8] dark:text-white">{avgScore} / 100</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Predikat Keseluruhan: Sangat Baik (A)</p>
         </div>
 
         {topPerformer && (
-          <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#1D4ED8]/30 bg-gradient-to-br from-[#1D4ED8]/10 via-[#3B82F6]/15 to-[#BFD8C0]/20 shadow-sm space-y-1 relative overflow-hidden group">
-            <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-white/40 pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+          <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#1D4ED8]/30 dark:border-sky-600/40 bg-gradient-to-br from-[#1D4ED8]/10 via-[#3B82F6]/15 to-[#BFD8C0]/20 dark:from-sky-950/60 dark:via-slate-800/80 dark:to-emerald-950/30 shadow-sm space-y-1 relative overflow-hidden group">
+            <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-white/40 dark:bg-sky-400/10 pointer-events-none blur-md group-hover:scale-125 transition-transform" />
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#1D4ED8] flex items-center gap-1.5">
+              <span className="text-xs font-bold text-[#1D4ED8] dark:text-sky-300 flex items-center gap-1.5">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500 shrink-0" />
                 Aparatur Teladan Bulan Ini
               </span>
-              <Sparkles className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+              <Sparkles className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400 shrink-0" />
             </div>
-            <p className="text-lg font-black text-[#1D4ED8]">{topPerformer.nama}</p>
-            <p className="text-xs font-semibold text-[#1E3A8A]">
+            <p className="text-lg font-black text-[#1D4ED8] dark:text-white">{topPerformer.nama}</p>
+            <p className="text-xs font-semibold text-[#1E3A8A] dark:text-sky-200">
               {topPerformer.roleTipe} • Skor {topPerformer.skorAkhir} ({topPerformer.predikat})
             </p>
           </div>
         )}
 
-        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-sm space-y-1 relative overflow-hidden group">
-          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
+        <div className="bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/60 shadow-sm space-y-1 relative overflow-hidden group">
+          <div className="absolute top-2 right-2 w-16 h-16 rounded-full bg-gradient-to-br from-white/40 dark:from-sky-400/10 to-transparent pointer-events-none blur-md group-hover:scale-125 transition-transform" />
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#3B82F6]">Total Personel Terevaluasi</span>
-            <div className="w-8 h-8 rounded-full bg-[#BFD8C0]/30 flex items-center justify-center shrink-0">
-              <Award className="w-4 h-4 text-[#1D4ED8]" />
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Total Personel Terevaluasi</span>
+            <div className="w-8 h-8 rounded-full bg-[#DBEAFE]/60 dark:bg-sky-900/40 flex items-center justify-center shrink-0">
+              <Award className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
             </div>
           </div>
-          <p className="text-3xl font-black text-[#1D4ED8]">{evaluasiList.length} Orang</p>
-          <p className="text-[11px] text-[#3B82F6]">Pengurus, Jumantik, PKK, Linmas, Kebersihan</p>
+          <p className="text-3xl font-black text-[#1D4ED8] dark:text-white">{evaluasiList.length} Orang</p>
+          <p className="text-[11px] text-slate-600 dark:text-slate-400">Pengurus, Jumantik, PKK, Linmas, Kebersihan</p>
         </div>
       </div>
 
       {/* Filter, Search & Select All Bar */}
-      <div className="bubble-glass-soft p-4 rounded-2xl border border-white/60 dark:border-slate-700/50 shadow-xs backdrop-blur-md relative z-20">
+      <div className="bubble-glass-soft p-4 rounded-2xl border border-[#BFDBFE] dark:border-slate-700/50 shadow-xs backdrop-blur-md relative z-20">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 flex-1 min-w-0">
             {canEdit && filteredList.length > 0 && (
@@ -387,18 +387,18 @@ export const EvaluasiView: React.FC = () => {
 
       {/* Multi-delete notification bar */}
       {selectedIds.length > 0 && canEdit && (
-        <div className="bubble-glass p-3 px-4 rounded-2xl border border-white/60 dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 shadow-sm">
+        <div className="bubble-glass p-3 px-4 rounded-2xl border border-rose-200/80 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 flex flex-wrap items-center justify-between gap-3 sm:gap-4 animate-in slide-in-from-top-2 shadow-sm">
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#1D4ED8] to-[#3B82F6] text-white text-xs font-bold flex items-center justify-center shadow-[0_0_8px_rgba(51,104,160,0.5)]">
+            <span className="w-6 h-6 rounded-full bg-[#1D4ED8] dark:bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow-[0_0_8px_rgba(51,104,160,0.5)]">
               {selectedIds.length}
             </span>
-            <span className="text-xs font-bold text-[#1D4ED8]">Data evaluasi kinerja dipilih</span>
+            <span className="text-xs font-bold text-[#1D4ED8] dark:text-rose-200">Data evaluasi kinerja dipilih</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelectedIds([])}
-              className="px-3 py-1.5 rounded-xl border border-[#DBEAFE]/80 bg-white/70 hover:bg-white text-xs font-semibold text-[#1D4ED8] transition-colors"
+              className="px-3 py-1.5 rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 text-xs font-semibold text-[#1D4ED8] dark:text-slate-200 transition-colors cursor-pointer"
             >
               Batal
             </button>
@@ -407,7 +407,7 @@ export const EvaluasiView: React.FC = () => {
                 spawnBubbleRipple(e);
                 handleDeleteSelected();
               }}
-              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors"
+              className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Hapus Terpilih ({selectedIds.length})
@@ -434,14 +434,14 @@ export const EvaluasiView: React.FC = () => {
           return (
             <div
               key={item.id}
-              className={`bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between relative overflow-hidden group ${
+              className={`bubble-card bubble-glass p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between relative overflow-hidden ${
                 isSelected
-                  ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/30 shadow-md bg-white/95 dark:bg-slate-800/95'
-                  : 'border-white/60 dark:border-slate-700/50 shadow-sm hover:border-[#3B82F6]/40 hover:shadow-md'
+                  ? 'border-[#1D4ED8] dark:border-sky-500 ring-2 ring-[#1D4ED8]/30 shadow-md bg-white/95 dark:bg-slate-800/95'
+                  : 'border-[#BFDBFE] dark:border-slate-700/60 shadow-sm hover:border-[#3B82F6]/40 dark:hover:border-sky-500/50 hover:shadow-md'
               }`}
             >
               {/* Specular bubble sheen */}
-              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/40 pointer-events-none blur-lg group-hover:scale-125 transition-transform" />
+              <div className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-white/40 dark:bg-sky-400/5 pointer-events-none blur-lg transition-transform" />
 
               <div className="space-y-3.5 relative z-10">
                 <div className="flex items-start justify-between gap-2">
@@ -450,81 +450,81 @@ export const EvaluasiView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleToggleSelect(item.id)}
-                        className="mt-1 text-[#3B82F6] hover:text-[#1D4ED8] transition-colors"
+                        className="mt-1 text-[#3B82F6] dark:text-sky-400 hover:text-[#1D4ED8] dark:hover:text-sky-300 transition-colors cursor-pointer"
                       >
                         {isSelected ? (
-                          <CheckSquare className="w-4 h-4 text-[#1D4ED8]" />
+                          <CheckSquare className="w-4 h-4 text-[#1D4ED8] dark:text-sky-400" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
                       </button>
                     )}
                     <div>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#BFD8C0]/30 text-[#1D4ED8] border border-[#BFD8C0]/50">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE]/60 dark:bg-sky-900/40 text-[#1D4ED8] dark:text-sky-300 border border-[#DBEAFE] dark:border-sky-700/50">
                         {item.roleTipe} • {item.periodeBulan}
                       </span>
-                      <h3 className="font-extrabold text-base text-[#1D4ED8] mt-1.5 leading-snug">
+                      <h3 className="font-extrabold text-base text-[#1D4ED8] dark:text-white mt-1.5 leading-snug">
                         {item.nama}
                       </h3>
                     </div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-2xl font-black text-[#1D4ED8]">{item.skorAkhir}</span>
-                    <p className="text-[10px] font-bold text-[#3B82F6] uppercase">{item.predikat}</p>
+                    <span className="text-2xl font-black text-[#1D4ED8] dark:text-sky-300">{item.skorAkhir}</span>
+                    <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase">{item.predikat}</p>
                   </div>
                 </div>
 
                 {/* Targets & Realizations */}
                 <div className="space-y-1.5 text-xs">
-                  <div className="p-2.5 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-[#DBEAFE]/60">
-                    <span className="text-[10px] font-bold text-[#3B82F6] block uppercase">Target Tugas:</span>
-                    <p className="text-[#1D4ED8] font-medium">{item.targetBulanan}</p>
+                  <div className="p-2.5 rounded-xl bg-white/75 dark:bg-slate-800/70 border border-[#DBEAFE]/60 dark:border-slate-700">
+                    <span className="text-[10px] font-bold text-[#1E40AF] dark:text-sky-400 block uppercase">Target Tugas:</span>
+                    <p className="text-[#1D4ED8] dark:text-slate-200 font-medium">{item.targetBulanan}</p>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-[#DBEAFE]/60">
-                    <span className="text-[10px] font-bold text-[#1D4ED8] block uppercase">Realisasi & Capaian:</span>
-                    <p className="text-[#1D4ED8] font-medium">{item.capaian}</p>
+                  <div className="p-2.5 rounded-xl bg-white/75 dark:bg-slate-800/70 border border-[#DBEAFE]/60 dark:border-slate-700">
+                    <span className="text-[10px] font-bold text-[#1D4ED8] dark:text-sky-300 block uppercase">Realisasi & Capaian:</span>
+                    <p className="text-[#1D4ED8] dark:text-slate-200 font-medium">{item.capaian}</p>
                   </div>
                 </div>
 
                 {/* Rubric Breakdown (Disiplin, Kualitas, Inisiatif, Kepuasan) */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center">
-                  <div className="p-2 rounded-xl bg-[#BFD8C0]/15 border border-[#BFD8C0]/30">
-                    <span className="text-[9px] text-[#3B82F6] font-bold block">Disiplin (25%)</span>
-                    <strong className="text-xs text-[#1D4ED8]">{item.nilaiKedisiplinan}</strong>
+                  <div className="p-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
+                    <span className="text-[9px] text-slate-600 dark:text-slate-400 font-bold block">Disiplin (25%)</span>
+                    <strong className="text-xs text-[#1D4ED8] dark:text-sky-300">{item.nilaiKedisiplinan}</strong>
                   </div>
-                  <div className="p-2 rounded-xl bg-[#BFD8C0]/15 border border-[#BFD8C0]/30">
-                    <span className="text-[9px] text-[#3B82F6] font-bold block">Kualitas (35%)</span>
-                    <strong className="text-xs text-[#1D4ED8]">{item.nilaiKualitasKerja}</strong>
+                  <div className="p-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
+                    <span className="text-[9px] text-slate-600 dark:text-slate-400 font-bold block">Kualitas (35%)</span>
+                    <strong className="text-xs text-[#1D4ED8] dark:text-sky-300">{item.nilaiKualitasKerja}</strong>
                   </div>
-                  <div className="p-2 rounded-xl bg-[#BFD8C0]/15 border border-[#BFD8C0]/30">
-                    <span className="text-[9px] text-[#3B82F6] font-bold block">Inisiatif (20%)</span>
-                    <strong className="text-xs text-[#1D4ED8]">{item.nilaiInisiatifRespon}</strong>
+                  <div className="p-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
+                    <span className="text-[9px] text-slate-600 dark:text-slate-400 font-bold block">Inisiatif (20%)</span>
+                    <strong className="text-xs text-[#1D4ED8] dark:text-sky-300">{item.nilaiInisiatifRespon}</strong>
                   </div>
-                  <div className="p-2 rounded-xl bg-[#BFD8C0]/15 border border-[#BFD8C0]/30">
-                    <span className="text-[9px] text-[#3B82F6] font-bold block">Warga (20%)</span>
-                    <strong className="text-xs text-[#1D4ED8]">{item.nilaiKepuasanWarga}</strong>
+                  <div className="p-2 rounded-xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700">
+                    <span className="text-[9px] text-slate-600 dark:text-slate-400 font-bold block">Warga (20%)</span>
+                    <strong className="text-xs text-[#1D4ED8] dark:text-sky-300">{item.nilaiKepuasanWarga}</strong>
                   </div>
                 </div>
 
                 {item.catatanEvaluasi && (
-                  <p className="text-[11px] text-[#3B82F6] italic bg-white/60 dark:bg-slate-800/60 p-2.5 rounded-xl border border-[#DBEAFE]/60">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300 italic bg-white/75 dark:bg-slate-800/70 p-2.5 rounded-xl border border-[#DBEAFE]/60 dark:border-slate-700">
                     "{item.catatanEvaluasi}" — <em>Penilai: {item.dievaluasiOleh}</em>
                   </p>
                 )}
               </div>
 
               {/* Bottom Actions: Single Edit, Single Delete, Kirim Rapor */}
-              <div className="pt-3 mt-3 border-t border-[#DBEAFE]/50 flex flex-wrap items-center justify-between gap-2 relative z-10">
+              <div className="pt-3 mt-3 border-t border-[#DBEAFE]/50 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2 relative z-10">
                 <button
                   onClick={(e) => {
                     spawnBubbleRipple(e);
                     const text = `🏆 *HASIL EVALUASI KINERJA BULAN ${item.periodeBulan.toUpperCase()}*\n\nKepada Yth. *${item.nama}* (${item.roleTipe}),\n\nSelamat! Berdasarkan rekapitulasi penilaian kinerja RW 08, Anda memperoleh:\n- Skor Akhir: *${item.skorAkhir} / 100*\n- Predikat: *${item.predikat}*\n- Nilai Disiplin: ${item.nilaiKedisiplinan}\n- Nilai Kualitas Kerja: ${item.nilaiKualitasKerja}\n- Nilai Inisiatif: ${item.nilaiInisiatifRespon}\n- Nilai Kepuasan Warga: ${item.nilaiKepuasanWarga}\n- Catatan Pengurus: "${item.catatanEvaluasi}"\n\nTerima kasih atas dedikasi dan pengabdian luar biasa untuk warga RW 08 Sukamaju.\n_Pengurus RW 08_`;
                     sendWhatsAppMessage('', text);
                   }}
-                  className="bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/70 hover:bg-white text-[#1D4ED8] text-xs font-bold transition-all shadow-2xs border border-[#DBEAFE]/60"
+                  className="group bubble-interactive-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-[#1D4ED8] dark:hover:bg-sky-600 text-[#1D4ED8] dark:text-sky-300 hover:text-white text-xs font-bold transition-all shadow-2xs border border-[#DBEAFE]/60 dark:border-slate-700 cursor-pointer"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 fill-[#1D4ED8] text-[#3B82F6]" />
+                  <MessageCircle className="w-3.5 h-3.5 fill-current" />
                   Kirim Rapor via WA
                 </button>
 
@@ -535,7 +535,7 @@ export const EvaluasiView: React.FC = () => {
                         spawnBubbleRipple(e);
                         handleOpenEdit(item);
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] hover:text-[#1D4ED8] hover:bg-white/80 transition-colors"
+                      className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-sky-400 hover:bg-white/80 dark:hover:bg-slate-700 transition-colors cursor-pointer"
                       title="Edit Nilai Evaluasi"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -550,7 +550,7 @@ export const EvaluasiView: React.FC = () => {
                           name: `Evaluasi ${item.nama}`,
                         });
                       }}
-                      className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] hover:text-rose-600 hover:bg-white/80 transition-colors"
+                      className="bubble-interactive-btn p-1.5 rounded-xl text-[#3B82F6] dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors cursor-pointer"
                       title="Hapus Satuan"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -577,8 +577,8 @@ export const EvaluasiView: React.FC = () => {
       {/* Modal Add / Edit Evaluasi */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-md p-3 sm:p-4 overflow-y-auto no-print">
-          <div className="bubble-glass w-full max-w-lg rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-white/70 dark:border-slate-700/60 overflow-hidden my-auto relative">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10">
+          <div className="bubble-glass w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 shadow-2xl border border-[#BFDBFE] dark:border-slate-700/60 my-auto relative">
+            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] via-[#2d5d90] to-[#1E3A8A] text-white flex items-center justify-between gap-2 relative z-10 sticky top-0">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="w-2.5 h-2.5 rounded-full bg-[#BFD8C0] shadow-[0_0_8px_rgba(191,216,192,0.8)] shrink-0" />
                 <h3 className="font-bold text-sm sm:text-base truncate">
@@ -590,7 +590,7 @@ export const EvaluasiView: React.FC = () => {
                   spawnBubbleRipple(e);
                   setIsModalOpen(false);
                 }}
-                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+                className="bubble-interactive-btn p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -598,20 +598,20 @@ export const EvaluasiView: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 relative z-10">
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Nama Aparatur / Kader</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Nama Aparatur / Kader</label>
                 <input
                   type="text"
                   required
                   placeholder="Nama petugas / kader..."
                   value={formData.nama}
                   onChange={(e) => setFormData({ ...formData, nama: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Divisi / Peran</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Divisi / Peran</label>
                   <select
                     value={formData.roleTipe}
                     onChange={(e) =>
@@ -620,7 +620,7 @@ export const EvaluasiView: React.FC = () => {
                         roleTipe: e.target.value as EvaluasiKinerja['roleTipe'],
                       })
                     }
-                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/80 dark:bg-slate-800/80 focus:outline-[#1D4ED8] font-semibold"
+                    className="w-full px-3 py-2 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 font-semibold"
                   >
                     <option value="Pengurus RW">Pengurus RW</option>
                     <option value="Kader Jumantik">Kader Jumantik</option>
@@ -631,48 +631,48 @@ export const EvaluasiView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Periode Evaluasi</label>
+                  <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Periode Evaluasi</label>
                   <input
                     type="text"
                     value={formData.periodeBulan}
                     onChange={(e) => setFormData({ ...formData, periodeBulan: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Target Bulanan</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Target Bulanan</label>
                 <input
                   type="text"
                   required
                   placeholder="Target tugas yang harus diselesaikan..."
                   value={formData.targetBulanan}
                   onChange={(e) => setFormData({ ...formData, targetBulanan: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Realisasi & Capaian Nyata</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Realisasi & Capaian Nyata</label>
                 <input
                   type="text"
                   required
                   placeholder="Hasil nyata yang telah dicapai..."
                   value={formData.capaian}
                   onChange={(e) => setFormData({ ...formData, capaian: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 transition-colors"
                 />
               </div>
 
               {/* 4 Assessment Sliders */}
-              <div className="p-3.5 rounded-2xl bg-[#BFD8C0]/15 border border-[#BFD8C0]/30 space-y-3">
-                <p className="text-xs font-bold text-[#1D4ED8]">Skor Rubrik Penilaian (0 - 100)</p>
+              <div className="p-3.5 rounded-2xl bg-[#EFF6FF] dark:bg-slate-800/80 border border-[#DBEAFE] dark:border-slate-700 space-y-3">
+                <p className="text-xs font-bold text-[#1D4ED8] dark:text-sky-300">Skor Rubrik Penilaian (0 - 100)</p>
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#3B82F6]">Kedisiplinan & Presensi (Bobot 25%)</span>
-                    <strong className="text-[#1D4ED8]">{formData.nilaiKedisiplinan}</strong>
+                    <span className="text-[#3B82F6] dark:text-slate-300">Kedisiplinan & Presensi (Bobot 25%)</span>
+                    <strong className="text-[#1D4ED8] dark:text-sky-300">{formData.nilaiKedisiplinan}</strong>
                   </div>
                   <input
                     type="range"
@@ -680,14 +680,14 @@ export const EvaluasiView: React.FC = () => {
                     max="100"
                     value={formData.nilaiKedisiplinan}
                     onChange={(e) => setFormData({ ...formData, nilaiKedisiplinan: Number(e.target.value) })}
-                    className="w-full accent-[#1D4ED8]"
+                    className="w-full accent-[#1D4ED8] dark:accent-sky-400"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#3B82F6]">Kualitas Kerja & Kerapian (Bobot 35%)</span>
-                    <strong className="text-[#1D4ED8]">{formData.nilaiKualitasKerja}</strong>
+                    <span className="text-[#3B82F6] dark:text-slate-300">Kualitas Kerja & Kerapian (Bobot 35%)</span>
+                    <strong className="text-[#1D4ED8] dark:text-sky-300">{formData.nilaiKualitasKerja}</strong>
                   </div>
                   <input
                     type="range"
@@ -695,14 +695,14 @@ export const EvaluasiView: React.FC = () => {
                     max="100"
                     value={formData.nilaiKualitasKerja}
                     onChange={(e) => setFormData({ ...formData, nilaiKualitasKerja: Number(e.target.value) })}
-                    className="w-full accent-[#1D4ED8]"
+                    className="w-full accent-[#1D4ED8] dark:accent-sky-400"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#3B82F6]">Inisiatif & Respon Masalah (Bobot 20%)</span>
-                    <strong className="text-[#1D4ED8]">{formData.nilaiInisiatifRespon}</strong>
+                    <span className="text-[#3B82F6] dark:text-slate-300">Inisiatif & Respon Masalah (Bobot 20%)</span>
+                    <strong className="text-[#1D4ED8] dark:text-sky-300">{formData.nilaiInisiatifRespon}</strong>
                   </div>
                   <input
                     type="range"
@@ -710,14 +710,14 @@ export const EvaluasiView: React.FC = () => {
                     max="100"
                     value={formData.nilaiInisiatifRespon}
                     onChange={(e) => setFormData({ ...formData, nilaiInisiatifRespon: Number(e.target.value) })}
-                    className="w-full accent-[#1D4ED8]"
+                    className="w-full accent-[#1D4ED8] dark:accent-sky-400"
                   />
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#3B82F6]">Kepuasan & Tanggapan Warga (Bobot 20%)</span>
-                    <strong className="text-[#1D4ED8]">{formData.nilaiKepuasanWarga}</strong>
+                    <span className="text-[#3B82F6] dark:text-slate-300">Kepuasan & Tanggapan Warga (Bobot 20%)</span>
+                    <strong className="text-[#1D4ED8] dark:text-sky-300">{formData.nilaiKepuasanWarga}</strong>
                   </div>
                   <input
                     type="range"
@@ -725,19 +725,19 @@ export const EvaluasiView: React.FC = () => {
                     max="100"
                     value={formData.nilaiKepuasanWarga}
                     onChange={(e) => setFormData({ ...formData, nilaiKepuasanWarga: Number(e.target.value) })}
-                    className="w-full accent-[#1D4ED8]"
+                    className="w-full accent-[#1D4ED8] dark:accent-sky-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1D4ED8] mb-1">Catatan & Masukan Pembinaan</label>
+                <label className="block text-xs font-bold text-[#1D4ED8] dark:text-sky-300 mb-1">Catatan & Masukan Pembinaan</label>
                 <textarea
                   rows={2}
                   placeholder="Apresiasi atau catatan perbaikan..."
                   value={formData.catatanEvaluasi}
                   onChange={(e) => setFormData({ ...formData, catatanEvaluasi: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 bg-white/70 dark:bg-slate-800/70 focus:bg-white focus:outline-[#1D4ED8] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#DBEAFE]/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-[#1D4ED8] dark:focus:outline-sky-500 transition-colors"
                 />
               </div>
 
@@ -748,14 +748,14 @@ export const EvaluasiView: React.FC = () => {
                     spawnBubbleRipple(e);
                     setIsModalOpen(false);
                   }}
-                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-[#3B82F6] hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors"
+                  className="bubble-interactive-btn px-4 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   onClick={(e) => spawnBubbleRipple(e)}
-                  className="bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all"
+                  className="bubble-interactive-btn px-5 py-2.5 text-xs font-bold text-white bg-[#1D4ED8] bg-gradient-to-r from-[#1D4ED8] to-[#1E3A8A] hover:from-[#1E3A8A] hover:to-[#1e3c5e] rounded-xl shadow-md shadow-[#1D4ED8]/25 transition-all cursor-pointer"
                 >
                   {editingId ? 'Simpan Perubahan' : 'Simpan Nilai Evaluasi'}
                 </button>
