@@ -902,7 +902,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-2xs cursor-pointer ${
               showInlineForm
                 ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#EFF6FF]'
+                : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#DBEAFE]'
             }`}
             title="Tampilkan / Sembunyikan formulir edit kop surat, nomor RW, dan nama RW"
           >
@@ -921,8 +921,8 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-2xs cursor-pointer ${
               isTemplateMode
-                ? 'bg-[#3B82F6] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#3B82F6]'
-                : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#EFF6FF]'
+                ? 'bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD] hover:bg-[#BFDBFE]'
+                : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:bg-[#DBEAFE]'
             }`}
             title="Klik untuk berganti antara mode variabel template dan data terisi"
           >
@@ -1027,7 +1027,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
           <button
             type="button"
             onClick={() => setSaveSuccessMessage(null)}
-            className="text-[#1D4ED8] hover:text-[#1D4ED8] ml-2"
+            className="text-[#1D4ED8] hover:text-[#1E3A8A] ml-2"
           >
             <X className="w-4 h-4" />
           </button>
@@ -1056,7 +1056,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               <button
                 type="button"
                 onClick={handleApplyTemplateVariables}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#3B82F6] text-[#1D4ED8] hover:bg-[#3B82F6] border border-[#DBEAFE] rounded-xl transition-colors shadow-2xs cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#DBEAFE] text-[#1D4ED8] hover:bg-[#BFDBFE] border border-[#93C5FD] rounded-xl transition-colors shadow-2xs cursor-pointer"
                 title="Terapkan variabel template [RW_ID], [MANAGEMENT_TITLE], dsb"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#1D4ED8]" />
@@ -1065,7 +1065,7 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               <button
                 type="button"
                 onClick={handleApplyRealData}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#EFF6FF] border border-[#DBEAFE] rounded-xl transition-colors shadow-2xs cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE] border border-[#DBEAFE] rounded-xl transition-colors shadow-2xs cursor-pointer"
                 title="Isi contoh data riil RW 08"
               >
                 <Check className="w-3.5 h-3.5 text-[#1D4ED8]" />
@@ -1190,13 +1190,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
             </div>
 
             {/* 3. BAGIAN JUDUL LAPORAN & PERIODE */}
-            <div className="p-4 rounded-2xl bg-[#3B82F6] border border-[#DBEAFE] space-y-3">
+            <div className="p-4 rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
                   <Shield className="w-4 h-4 text-[#1D4ED8]" />
                   3. Judul Laporan & Periode
                 </h4>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3B82F6] text-[#1D4ED8]">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">
                   Judul & Dokumen
                 </span>
               </div>
@@ -1282,29 +1282,29 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
       <div
         id="laporan-print-area"
         ref={reportPrintRef}
-        className="bg-white p-3.5 sm:p-8 lg:p-10 rounded-3xl border border-[#BFD8C0] shadow-sm max-w-4xl mx-auto space-y-6 print:p-0 print:border-none print:shadow-none print:m-0"
+        className="bg-white p-3.5 sm:p-8 lg:p-10 rounded-3xl border border-[#BFDBFE] shadow-sm max-w-4xl mx-auto space-y-6 print:p-0 print:border-none print:shadow-none print:m-0"
         style={{ boxSizing: 'border-box' }}
       >
         {/* KOP SURAT RESMI: TATA LETAK VISUAL & GAYA FONT REFERENSI KOP SURAT RW 08 */}
-        <div className="text-center pb-4 border-b-4 border-double border-[#2D5A27] space-y-1">
+        <div className="text-center pb-4 border-b-4 border-double border-[#1D4ED8] space-y-1">
           <div className="flex flex-col sm:flex-row print:flex-row items-center justify-center gap-3 sm:gap-4">
             {/* 1. BAGIAN LOGO: Nomor di Ikon Bulat */}
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#2D5A27] flex items-center justify-center text-white font-black text-xs sm:text-sm print:border-2 print:border-[#2D5A27] shrink-0 shadow-md ring-4 ring-[#BFD8C0]">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#1D4ED8] flex items-center justify-center text-white font-black text-xs sm:text-sm print:border-2 print:border-[#1D4ED8] shrink-0 shadow-md ring-4 ring-[#BFDBFE]">
               {rwId}
             </div>
 
             {/* 1 & 2. JUDUL UTAMA & LOKASI & KONTAK */}
             <div className="text-center">
               {/* Teks Judul Manajemen + Nomor RW di Baris Pertama (harus sama dengan Ikon) */}
-              <h2 className="text-base sm:text-lg md:text-xl font-black tracking-wider uppercase text-[#1E3F20] leading-tight">
+              <h2 className="text-base sm:text-lg md:text-xl font-black tracking-wider uppercase text-[#1E3A8A] leading-tight">
                 {managementTitle} {rwId}
               </h2>
               {/* Teks Lokasi */}
-              <h3 className="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-[#2D5A27] mt-0.5">
+              <h3 className="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-[#1D4ED8] mt-0.5">
                 {locationText}
               </h3>
               {/* Nama Kota • Detail Alamat Sekretariat • Informasi Kontak/WA */}
-              <p className="text-[11px] sm:text-xs text-[#4A7C59] font-medium mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[#2563EB] font-medium mt-0.5">
                 {city} • {addressDetail} • {contactInfo}
               </p>
             </div>
@@ -1314,18 +1314,18 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
         {/* 3. BAGIAN JUDUL LAPORAN & PERIODE */}
         <div className="text-center space-y-1 pt-1.5">
           {/* Judul Laporan Tebal */}
-          <h1 className="text-base sm:text-lg font-black text-[#1E3F20] underline uppercase tracking-tight">
+          <h1 className="text-base sm:text-lg font-black text-[#1E3A8A] underline uppercase tracking-tight">
             {mainReportTitle}
           </h1>
           {/* Nomor Laporan Lengkap & Teks Periode Lengkap */}
-          <p className="text-xs font-mono text-[#4A7C59] font-semibold">
+          <p className="text-xs font-mono text-[#2563EB] font-semibold">
             {reportNumberFull} • {periodFull}
           </p>
         </div>
 
         {/* Zero Results Empty State */}
         {totalFilteredCount === 0 && (
-          <div className="py-6 px-4 bg-[#F3F8F3] rounded-2xl border border-[#BFD8C0] text-center my-4">
+          <div className="py-6 px-4 bg-[#EFF6FF] rounded-2xl border border-[#BFDBFE] text-center my-4">
             <SearchEmptyState
               keyword={appliedFilters.search || 'Kriteria Filter Laporan'}
               onReset={handleResetFilters}
@@ -1335,61 +1335,61 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
         {/* Bagian 1: Kependudukan & Dasawisma PKK */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold text-[#1E3F20] uppercase tracking-wider bg-[#DDEBDD] p-2 rounded-lg border-l-4 border-[#2D5A27]">
+          <h4 className="text-xs font-bold text-[#1E3A8A] uppercase tracking-wider bg-[#DBEAFE] p-2 rounded-lg border-l-4 border-[#1D4ED8]">
             I. Kependudukan, Gizi Balita & Program Dasawisma PKK
           </h4>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 print:grid-cols-5 gap-2 text-center text-xs">
-            <div className="p-2.5 rounded-xl border border-[#BFD8C0] bg-[#F3F8F3]">
-              <span className="text-[10px] text-[#4A7C59] block">Total KK</span>
-              <strong className="text-[#1E3F20] font-black">{totalKK} KK</strong>
+            <div className="p-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]">
+              <span className="text-[10px] text-[#2563EB] block">Total KK</span>
+              <strong className="text-[#1E3A8A] font-black">{totalKK} KK</strong>
             </div>
-            <div className="p-2.5 rounded-xl border border-[#BFD8C0] bg-[#F3F8F3]">
-              <span className="text-[10px] text-[#4A7C59] block">Total Jiwa</span>
-              <strong className="text-[#1E3F20] font-black">{totalJiwa} Jiwa</strong>
+            <div className="p-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]">
+              <span className="text-[10px] text-[#2563EB] block">Total Jiwa</span>
+              <strong className="text-[#1E3A8A] font-black">{totalJiwa} Jiwa</strong>
             </div>
-            <div className="p-2.5 rounded-xl border border-[#BFD8C0] bg-[#F3F8F3]">
-              <span className="text-[10px] text-[#4A7C59] block">Balita</span>
-              <strong className="text-[#1E3F20] font-black">{totalBalita} Anak</strong>
+            <div className="p-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]">
+              <span className="text-[10px] text-[#2563EB] block">Balita</span>
+              <strong className="text-[#1E3A8A] font-black">{totalBalita} Anak</strong>
             </div>
-            <div className="p-2.5 rounded-xl border border-[#BFD8C0] bg-[#F3F8F3]">
-              <span className="text-[10px] text-[#4A7C59] block">Lansia</span>
-              <strong className="text-[#1E3F20] font-black">{totalLansia} Orang</strong>
+            <div className="p-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]">
+              <span className="text-[10px] text-[#2563EB] block">Lansia</span>
+              <strong className="text-[#1E3A8A] font-black">{totalLansia} Orang</strong>
             </div>
-            <div className="p-2.5 rounded-xl border border-[#BFD8C0] bg-[#F3F8F3]">
-              <span className="text-[10px] text-[#4A7C59] block">Ibu Hamil</span>
-              <strong className="text-[#1E3F20] font-black">{totalIbuHamil} Orang</strong>
+            <div className="p-2.5 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]">
+              <span className="text-[10px] text-[#2563EB] block">Ibu Hamil</span>
+              <strong className="text-[#1E3A8A] font-black">{totalIbuHamil} Orang</strong>
             </div>
           </div>
 
           {/* TABEL DATA DETAIL DASAWISMA */}
           {reportDetailMode === 'lengkap' && filteredDasawisma.length > 0 && (
             <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFD8C0]">
+              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFDBFE]">
                 <thead>
-                  <tr className="bg-[#DDEBDD] text-[#1E3F20] font-bold text-left">
-                    <th className="border border-[#BFD8C0] p-1.5 w-12 text-center">No</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Kelompok / RT</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Ketua Kelompok</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Jumlah KK</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Jiwa</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Balita</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Lansia</th>
+                  <tr className="bg-[#DBEAFE] text-[#1E3A8A] font-bold text-left">
+                    <th className="border border-[#BFDBFE] p-1.5 w-12 text-center">No</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Kelompok / RT</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Ketua Kelompok</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Jumlah KK</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Jiwa</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Balita</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Lansia</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredDasawisma
                     .slice((pageDasawisma - 1) * PAGE_SIZE, pageDasawisma * PAGE_SIZE)
                     .map((item, idx) => (
-                      <tr key={item.id} className="hover:bg-[#F3F8F3]">
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono">
+                      <tr key={item.id} className="hover:bg-[#EFF6FF]">
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono">
                           {(pageDasawisma - 1) * PAGE_SIZE + idx + 1}
                         </td>
-                        <td className="border border-[#BFD8C0] p-1 font-semibold">{item.namaKelompok} ({item.rt})</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.ketuaDasawisma}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center">{item.jumlahKK}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center">{item.jumlahJiwa}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center">{item.jumlahBalita}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center">{item.jumlahLansia}</td>
+                        <td className="border border-[#BFDBFE] p-1 font-semibold">{item.namaKelompok} ({item.rt})</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.ketuaDasawisma}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center">{item.jumlahKK}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center">{item.jumlahJiwa}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center">{item.jumlahBalita}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center">{item.jumlahLansia}</td>
                       </tr>
                     ))}
                 </tbody>
@@ -1401,17 +1401,17 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
         {/* Bagian 2: Hasil Pemantauan Jumantik */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold text-[#1E3F20] uppercase tracking-wider bg-[#DDEBDD] p-2 rounded-lg border-l-4 border-[#2D5A27]">
+          <h4 className="text-xs font-bold text-[#1E3A8A] uppercase tracking-wider bg-[#DBEAFE] p-2 rounded-lg border-l-4 border-[#1D4ED8]">
             II. Hasil Pemantauan Jentik (Jumantik) & Sanitasi Lingkungan
           </h4>
-          <div className="p-3 rounded-xl border border-[#BFD8C0] text-xs space-y-2 bg-[#F3F8F3]">
+          <div className="p-3 rounded-xl border border-[#BFDBFE] text-xs space-y-2 bg-[#EFF6FF]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span className="text-[#1E3F20] font-semibold">Angka Bebas Jentik (ABJ) RW {laporanConfig.nomorRW}:</span>
+              <span className="text-[#1E3A8A] font-semibold">Angka Bebas Jentik (ABJ) RW {laporanConfig.nomorRW}:</span>
               <strong className={`font-black text-sm ${abjTotal >= 95 ? 'text-[#2D5A27]' : 'text-amber-700'}`}>
                 {abjTotal}% ({abjTotal >= 95 ? 'Memenuhi Standar Kemenkes ≥ 95%' : 'Waspada DBD di bawah 95%'})
               </strong>
             </div>
-            <p className="text-[#4A7C59]">
+            <p className="text-[#2563EB]">
               Total bangunan/rumah yang diperiksa berkala: <strong>{totalDiperiksa} rumah</strong> dengan <strong>{rumahBebas} rumah bebas jentik</strong> dan <strong>{filteredJumantik.filter((j) => j.temuanJentik).length} rumah positif jentik</strong>.
             </p>
           </div>
@@ -1419,34 +1419,34 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
           {/* TABEL DATA DETAIL JUMANTIK */}
           {reportDetailMode === 'lengkap' && filteredJumantik.length > 0 && (
             <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFD8C0]">
+              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFDBFE]">
                 <thead>
-                  <tr className="bg-[#DDEBDD] text-[#1E3F20] font-bold text-left">
-                    <th className="border border-[#BFD8C0] p-1.5 w-12 text-center">No</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Wilayah</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Kepala Keluarga</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Petugas Jumantik</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Temuan Jentik</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Tindakan PSN 3M</th>
+                  <tr className="bg-[#DBEAFE] text-[#1E3A8A] font-bold text-left">
+                    <th className="border border-[#BFDBFE] p-1.5 w-12 text-center">No</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Wilayah</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Kepala Keluarga</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Petugas Jumantik</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Temuan Jentik</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Tindakan PSN 3M</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredJumantik
                     .slice((pageJumantik - 1) * PAGE_SIZE, pageJumantik * PAGE_SIZE)
                     .map((item, idx) => (
-                      <tr key={item.id} className="hover:bg-[#F3F8F3]">
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono">
+                      <tr key={item.id} className="hover:bg-[#EFF6FF]">
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono">
                           {(pageJumantik - 1) * PAGE_SIZE + idx + 1}
                         </td>
-                        <td className="border border-[#BFD8C0] p-1 font-semibold">{item.rt}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.kepalaKeluarga}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.petugasJumantik}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center font-bold">
+                        <td className="border border-[#BFDBFE] p-1 font-semibold">{item.rt}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.kepalaKeluarga}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.petugasJumantik}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center font-bold">
                           <span className={item.temuanJentik ? 'text-rose-700 font-bold' : 'text-[#2D5A27]'}>
                             {item.temuanJentik ? 'POSITIF' : 'BEBAS'}
                           </span>
                         </td>
-                        <td className="border border-[#BFD8C0] p-1 text-[10px] text-[#4A7C59]">{item.tindakan}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-[10px] text-[#2563EB]">{item.tindakan}</td>
                       </tr>
                     ))}
                 </tbody>
@@ -1458,10 +1458,10 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
         {/* Bagian 3: Keamanan & Kamtibmas */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold text-[#1E3F20] uppercase tracking-wider bg-[#DDEBDD] p-2 rounded-lg border-l-4 border-[#2D5A27]">
+          <h4 className="text-xs font-bold text-[#1E3A8A] uppercase tracking-wider bg-[#DBEAFE] p-2 rounded-lg border-l-4 border-[#1D4ED8]">
             III. Ketenteraman, Ketertiban & Keamanan Warga (Linmas)
           </h4>
-          <div className="p-3 rounded-xl border border-[#BFD8C0] text-xs space-y-1.5 bg-[#F3F8F3] text-slate-700">
+          <div className="p-3 rounded-xl border border-[#BFDBFE] text-xs space-y-1.5 bg-[#EFF6FF] text-slate-700">
             <p>• Pelaksanaan Siskamling 24 Jam terbagi dalam 3 Regu Shift: Pagi, Sore, dan Malam di seluruh Pos RW {laporanConfig.nomorRW}.</p>
             <p>• Portal gerbang utama ditutup pukul 23:00 WIB untuk sterilisasi tamu asing dan pemeriksaan identitas tertib.</p>
             <p>• Catatan Kamtibmas: Situasi lingkungan terpantau aman, tertib, dan kondusif.</p>
@@ -1470,30 +1470,30 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
           {/* TABEL DATA DETAIL KEAMANAN */}
           {reportDetailMode === 'lengkap' && filteredKeamanan.length > 0 && (
             <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFD8C0]">
+              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFDBFE]">
                 <thead>
-                  <tr className="bg-[#DDEBDD] text-[#1E3F20] font-bold text-left">
-                    <th className="border border-[#BFD8C0] p-1.5 w-12 text-center">No</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Nama Petugas Linmas</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Regu / Shift</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Pos Penjagaan</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Kehadiran</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Kondisi Kamtibmas</th>
+                  <tr className="bg-[#DBEAFE] text-[#1E3A8A] font-bold text-left">
+                    <th className="border border-[#BFDBFE] p-1.5 w-12 text-center">No</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Nama Petugas Linmas</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Regu / Shift</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Pos Penjagaan</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Kehadiran</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Kondisi Kamtibmas</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredKeamanan
                     .slice((pageKeamanan - 1) * PAGE_SIZE, pageKeamanan * PAGE_SIZE)
                     .map((item, idx) => (
-                      <tr key={item.id} className="hover:bg-[#F3F8F3]">
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono">
+                      <tr key={item.id} className="hover:bg-[#EFF6FF]">
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono">
                           {(pageKeamanan - 1) * PAGE_SIZE + idx + 1}
                         </td>
-                        <td className="border border-[#BFD8C0] p-1 font-semibold">{item.namaPetugas}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.regu}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.lokasiPos}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center font-semibold text-[#1E3F20]">{item.statusKehadiran}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.kondisiKeamanan}</td>
+                        <td className="border border-[#BFDBFE] p-1 font-semibold">{item.namaPetugas}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.regu}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.lokasiPos}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center font-semibold text-[#1E3A8A]">{item.statusKehadiran}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.kondisiKeamanan}</td>
                       </tr>
                     ))}
                 </tbody>
@@ -1505,10 +1505,10 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
         {/* Bagian 4: Kebersihan & TPS */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold text-[#1E3F20] uppercase tracking-wider bg-[#DDEBDD] p-2 rounded-lg border-l-4 border-[#2D5A27]">
+          <h4 className="text-xs font-bold text-[#1E3A8A] uppercase tracking-wider bg-[#DBEAFE] p-2 rounded-lg border-l-4 border-[#1D4ED8]">
             IV. Pengelolaan Sampah & Kebersihan Lingkungan
           </h4>
-          <div className="p-3 rounded-xl border border-[#BFD8C0] text-xs space-y-1.5 bg-[#F3F8F3] text-slate-700">
+          <div className="p-3 rounded-xl border border-[#BFDBFE] text-xs space-y-1.5 bg-[#EFF6FF] text-slate-700">
             <p>• Total sampah warga terangkut: <strong>{totalSampah.toLocaleString('id-ID')} kg</strong> melalui armada angkutan kebersihan warga.</p>
             <p>• Pengangkutan rutin terjadwal di wilayah RW {laporanConfig.nomorRW} berjalan lancar tanpa kendala armada.</p>
             <p>• Koordinasi truk kontainer Dinas Lingkungan Hidup dilakukan berkala untuk daya tampung TPS sentral.</p>
@@ -1517,30 +1517,30 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
           {/* TABEL DATA DETAIL KEBERSIHAN */}
           {reportDetailMode === 'lengkap' && filteredKebersihan.length > 0 && (
             <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFD8C0]">
+              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFDBFE]">
                 <thead>
-                  <tr className="bg-[#DDEBDD] text-[#1E3F20] font-bold text-left">
-                    <th className="border border-[#BFD8C0] p-1.5 w-12 text-center">No</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Rute Jalur / Wilayah</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Petugas</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Armada</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Volume Sampah</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Status Angkut</th>
+                  <tr className="bg-[#DBEAFE] text-[#1E3A8A] font-bold text-left">
+                    <th className="border border-[#BFDBFE] p-1.5 w-12 text-center">No</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Rute Jalur / Wilayah</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Petugas</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Armada</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Volume Sampah</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Status Angkut</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredKebersihan
                     .slice((pageKebersihan - 1) * PAGE_SIZE, pageKebersihan * PAGE_SIZE)
                     .map((item, idx) => (
-                      <tr key={item.id} className="hover:bg-[#F3F8F3]">
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono">
+                      <tr key={item.id} className="hover:bg-[#EFF6FF]">
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono">
                           {(pageKebersihan - 1) * PAGE_SIZE + idx + 1}
                         </td>
-                        <td className="border border-[#BFD8C0] p-1 font-semibold">{item.ruteJalur}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.namaPetugas}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.armada}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono">{item.volumeSampahEst} kg</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center font-semibold text-[#1E3F20]">{item.statusPelaksanaan}</td>
+                        <td className="border border-[#BFDBFE] p-1 font-semibold">{item.ruteJalur}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.namaPetugas}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.armada}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono">{item.volumeSampahEst} kg</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center font-semibold text-[#1E3A8A]">{item.statusPelaksanaan}</td>
                       </tr>
                     ))}
                 </tbody>
@@ -1552,10 +1552,10 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
 
         {/* Bagian 5: Inventaris Aset RW */}
         <div className="space-y-2">
-          <h4 className="text-xs font-bold text-[#1E3F20] uppercase tracking-wider bg-[#DDEBDD] p-2 rounded-lg border-l-4 border-[#2D5A27]">
+          <h4 className="text-xs font-bold text-[#1E3A8A] uppercase tracking-wider bg-[#DBEAFE] p-2 rounded-lg border-l-4 border-[#1D4ED8]">
             V. Inventarisasi Aset & Sarana Prasarana RW
           </h4>
-          <div className="p-3 rounded-xl border border-[#BFD8C0] text-xs space-y-1.5 bg-[#F3F8F3] text-slate-700">
+          <div className="p-3 rounded-xl border border-[#BFDBFE] text-xs space-y-1.5 bg-[#EFF6FF] text-slate-700">
             <p>• Total aset tercatat: <strong>{totalAset} unit</strong> ({totalTersedia} unit siap pinjam di balai warga).</p>
             <p>• Peminjaman aktif warga: {filteredPeminjaman.length} transaksi peminjaman (tenda, kursi, sound system) untuk kegiatan syukuran & kemasyarakatan.</p>
           </div>
@@ -1563,30 +1563,30 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
           {/* TABEL DATA DETAIL ASET */}
           {reportDetailMode === 'lengkap' && filteredAset.length > 0 && (
             <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFD8C0]">
+              <table className="w-full min-w-[580px] print:min-w-full text-[11px] border-collapse border border-[#BFDBFE]">
                 <thead>
-                  <tr className="bg-[#DDEBDD] text-[#1E3F20] font-bold text-left">
-                    <th className="border border-[#BFD8C0] p-1.5 w-12 text-center">No</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Nama Aset / Inventaris</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Kategori</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Total Unit</th>
-                    <th className="border border-[#BFD8C0] p-1.5 text-center">Siap Pinjam</th>
-                    <th className="border border-[#BFD8C0] p-1.5">Kondisi Fisik</th>
+                  <tr className="bg-[#DBEAFE] text-[#1E3A8A] font-bold text-left">
+                    <th className="border border-[#BFDBFE] p-1.5 w-12 text-center">No</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Nama Aset / Inventaris</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Kategori</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Total Unit</th>
+                    <th className="border border-[#BFDBFE] p-1.5 text-center">Siap Pinjam</th>
+                    <th className="border border-[#BFDBFE] p-1.5">Kondisi Fisik</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredAset
                     .slice((pageAset - 1) * PAGE_SIZE, pageAset * PAGE_SIZE)
                     .map((item, idx) => (
-                      <tr key={item.id} className="hover:bg-[#F3F8F3]">
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono">
+                      <tr key={item.id} className="hover:bg-[#EFF6FF]">
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono">
                           {(pageAset - 1) * PAGE_SIZE + idx + 1}
                         </td>
-                        <td className="border border-[#BFD8C0] p-1 font-semibold">{item.namaBarang}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.kategori}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono font-bold">{item.jumlahTotal}</td>
-                        <td className="border border-[#BFD8C0] p-1 text-center font-mono text-[#1E3F20] font-bold">{item.jumlahTersedia}</td>
-                        <td className="border border-[#BFD8C0] p-1">{item.kondisi}</td>
+                        <td className="border border-[#BFDBFE] p-1 font-semibold">{item.namaBarang}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.kategori}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono font-bold">{item.jumlahTotal}</td>
+                        <td className="border border-[#BFDBFE] p-1 text-center font-mono text-[#1E3A8A] font-bold">{item.jumlahTersedia}</td>
+                        <td className="border border-[#BFDBFE] p-1">{item.kondisi}</td>
                       </tr>
                     ))}
                 </tbody>
@@ -1599,26 +1599,26 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
         {/* Tanda Tangan & Pengesahan Resmi (EDIT NAMA RW & KETUA/SEKRETARIS) */}
         <div className="pt-8 grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-6 sm:gap-4 text-center text-xs">
           <div>
-            <p className="text-[#4A7C59] font-medium">Mengetahui & Menyetujui,</p>
-            <p className="font-bold text-[#1E3F20] mt-1">Ketua RW {rwId}</p>
+            <p className="text-[#2563EB] font-medium">Mengetahui & Menyetujui,</p>
+            <p className="font-bold text-[#1E3A8A] mt-1">Ketua RW {rwId}</p>
             <div className="my-6 relative flex items-center justify-center">
               {/* Digital stamp */}
-              <div className="w-22 h-22 rounded-full border-2 border-[#2D5A27] text-[#2D5A27] text-[9px] font-bold flex items-center justify-center rotate-12 uppercase opacity-85 shadow-2xs">
+              <div className="w-22 h-22 rounded-full border-2 border-[#1D4ED8] text-[#1D4ED8] text-[9px] font-bold flex items-center justify-center rotate-12 uppercase opacity-85 shadow-2xs">
                 STEMPEL RESMI<br/>RW {rwId}
               </div>
             </div>
-            <p className="font-extrabold text-[#1E3F20] underline text-sm">{laporanConfig.namaKetuaRW}</p>
-            <p className="text-[11px] text-[#4A7C59] mt-0.5">Masa Bakti: 2024 - 2027</p>
+            <p className="font-extrabold text-[#1E3A8A] underline text-sm">{laporanConfig.namaKetuaRW}</p>
+            <p className="text-[11px] text-[#2563EB] mt-0.5">Masa Bakti: 2024 - 2027</p>
           </div>
 
           <div>
-            <p className="text-[#4A7C59] font-medium">{laporanConfig.kelurahan.replace('Kelurahan ', '')}, {laporanConfig.tanggalSurat}</p>
-            <p className="font-bold text-[#1E3F20] mt-1">Sekretaris RW {rwId}</p>
+            <p className="text-[#2563EB] font-medium">{laporanConfig.kelurahan.replace('Kelurahan ', '')}, {laporanConfig.tanggalSurat}</p>
+            <p className="font-bold text-[#1E3A8A] mt-1">Sekretaris RW {rwId}</p>
             <div className="my-6 flex items-center justify-center h-22">
-              <p className="italic text-[#4A7C59] font-serif text-sm">~ {laporanConfig.namaSekretarisRW.split(',')[0]} ~</p>
+              <p className="italic text-[#2563EB] font-serif text-sm">~ {laporanConfig.namaSekretarisRW.split(',')[0]} ~</p>
             </div>
-            <p className="font-extrabold text-[#1E3F20] underline text-sm">{laporanConfig.namaSekretarisRW}</p>
-            <p className="text-[11px] text-[#4A7C59] mt-0.5">NIP / Registrasi: {laporanConfig.nipSekretaris}</p>
+            <p className="font-extrabold text-[#1E3A8A] underline text-sm">{laporanConfig.namaSekretarisRW}</p>
+            <p className="text-[11px] text-[#2563EB] mt-0.5">NIP / Registrasi: {laporanConfig.nipSekretaris}</p>
           </div>
         </div>
       </div>
@@ -1756,13 +1756,13 @@ export const LaporanView: React.FC<LaporanViewProps> = ({ initialMode = 'laporan
               </div>
 
               {/* BAGIAN 3: JUDUL LAPORAN & PERIODE */}
-              <div className="p-4 rounded-xl bg-[#3B82F6] border border-[#DBEAFE] space-y-3">
+              <div className="p-4 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-black uppercase text-[#1D4ED8] flex items-center gap-1.5">
                     <FileSpreadsheet className="w-4 h-4 text-[#1D4ED8]" />
                     3. Bagian Judul Laporan & Periode
                   </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3B82F6] text-[#1D4ED8]">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DBEAFE] text-[#1D4ED8]">
                     Judul & Nomor
                   </span>
                 </div>

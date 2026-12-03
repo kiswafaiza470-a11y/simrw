@@ -70,7 +70,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-30 shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-[#DBEAFE]/80 dark:border-slate-800 shadow-xs no-print transition-colors">
+      <header
+        className={`sticky top-0 ${
+          showUserDropdown || showNotifDropdown ? 'z-[60]' : 'z-40'
+        } shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-[#DBEAFE]/80 dark:border-slate-800 shadow-xs no-print transition-colors`}
+      >
         <div className="w-full px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Mobile Menu Toggle & Brand */}
           <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
@@ -259,7 +263,7 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Notification Dropdown */}
               {showNotifDropdown && (
-                <div className="fixed inset-x-3 top-16 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-96 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-slate-200 dark:border-slate-800 py-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="fixed inset-x-3 top-[4.25rem] sm:inset-x-auto sm:top-full sm:absolute sm:right-0 sm:mt-2 sm:w-96 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white dark:bg-slate-900 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 border border-slate-200 dark:border-slate-700 py-3 z-[60] overflow-hidden">
                   <div className="flex items-center justify-between px-4 pb-2 border-b border-slate-100 dark:border-slate-800">
                     <div className="flex items-center gap-2">
                       <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">Notifikasi & Peringatan</h4>
@@ -320,6 +324,9 @@ export const Header: React.FC<HeaderProps> = ({
             {/* User Multi-Account Dropdown & Auth Controls */}
             <div className="relative">
               <button
+                type="button"
+                aria-expanded={showUserDropdown}
+                aria-haspopup="menu"
                 onClick={() => {
                   setShowUserDropdown(!showUserDropdown);
                   setShowNotifDropdown(false);
@@ -347,9 +354,13 @@ export const Header: React.FC<HeaderProps> = ({
 
               {/* Enhanced Multi-User Dropdown */}
               {showUserDropdown && (
-                <div className="fixed inset-x-3 top-16 sm:inset-x-auto sm:top-auto sm:absolute sm:right-0 sm:mt-2 sm:w-80 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white dark:bg-slate-900 shadow-xl border border-[#DBEAFE] dark:border-slate-800 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div
+                  role="menu"
+                  aria-label="Menu Profil Pengguna"
+                  className="fixed inset-x-3 top-[4.25rem] sm:inset-x-auto sm:top-full sm:absolute sm:right-0 sm:mt-2 sm:w-80 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white dark:bg-slate-900 shadow-2xl shadow-slate-900/15 dark:shadow-black/50 border border-[#DBEAFE] dark:border-slate-700 z-[60] overflow-hidden"
+                >
                   {/* Current Active User Profile Card */}
-                  <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-[#EFF6FF]/50 dark:bg-slate-800/50 rounded-t-xl">
+                  <div className="px-4 py-3.5 border-b border-[#DBEAFE]/80 dark:border-slate-700 bg-[#EFF6FF] dark:bg-slate-800">
                     <div className="flex items-center gap-3">
                       <AvatarBadge
                         src={currentUser?.avatarUrl}
@@ -359,40 +370,48 @@ export const Header: React.FC<HeaderProps> = ({
                         roundedClass="rounded-xl"
                         ringClass="ring-2 ring-[#1D4ED8] dark:ring-cyan-500"
                       />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">{currentUser?.name}</p>
-                        <p className="text-[11px] font-semibold text-[#1D4ED8] dark:text-cyan-400">{currentUser?.roleTitle}</p>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">{currentUser?.email || '-'}</p>
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug truncate">
+                          {currentUser?.name}
+                        </p>
+                        <p className="text-xs font-semibold text-[#1D4ED8] dark:text-cyan-400 leading-snug truncate">
+                          {currentUser?.roleTitle}
+                        </p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug truncate">
+                          {currentUser?.email || '-'}
+                        </p>
                       </div>
                     </div>
                   </div>
 
                   {/* Navigation Links: Profil Saya & Manajemen Pengguna (Admin) */}
-                  <div className="p-2 border-b border-slate-100 dark:border-slate-800 space-y-1">
+                  <div className="p-2 border-b border-slate-100 dark:border-slate-800 space-y-1 bg-white dark:bg-slate-900">
                     <button
+                      type="button"
                       onClick={() => {
                         setShowUserDropdown(false);
                         onNavigateTab('profile');
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer"
                     >
-                      <UserIcon className="w-4 h-4 text-[#1D4ED8] dark:text-cyan-400" />
-                      <span>Profil Saya & Pengaturan</span>
+                      <UserIcon className="w-4 h-4 text-[#1D4ED8] dark:text-cyan-400 shrink-0" />
+                      <span className="truncate">Profil Saya & Pengaturan</span>
                     </button>
 
                     {canManageUsers && (
                       <button
+                        type="button"
                         onClick={() => {
                           setShowUserDropdown(false);
                           onNavigateTab('users');
                         }}
-                        className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 flex items-center justify-between transition-colors cursor-pointer"
+                        className="w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-[#EFF6FF] dark:hover:bg-slate-800 flex items-center justify-between gap-2 transition-colors cursor-pointer"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <UsersIcon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                          <span>Manajemen Pengguna</span>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <UsersIcon className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                          <span className="truncate">Manajemen Pengguna</span>
                         </div>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 shrink-0">
                           Admin
                         </span>
                       </button>
@@ -400,39 +419,42 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
 
                   {/* Quick Action: Register & Login Buttons */}
-                  <div className="p-2 border-b border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-1.5">
+                  <div className="p-2 border-b border-slate-100 dark:border-slate-800 grid grid-cols-2 gap-2 bg-white dark:bg-slate-900">
                     <button
+                      type="button"
                       onClick={() => {
                         setShowUserDropdown(false);
                         openRegisterModal();
                       }}
-                      className="py-1.5 px-2.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="py-2 px-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E3A8A] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <UserPlus className="w-3.5 h-3.5" />
+                      <UserPlus className="w-3.5 h-3.5 shrink-0" />
                       <span>Daftar Akun</span>
                     </button>
                     <button
+                      type="button"
                       onClick={() => {
                         setShowUserDropdown(false);
                         openLoginModal();
                       }}
-                      className="py-1.5 px-2.5 rounded-lg border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="py-2 px-3 rounded-xl border border-[#DBEAFE] dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-[#EFF6FF] dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <LogIn className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-cyan-400" />
+                      <LogIn className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-cyan-400 shrink-0" />
                       <span>Masuk Akun</span>
                     </button>
                   </div>
 
                   {/* Logout Action */}
-                  <div className="pt-1.5 mt-1 border-t border-slate-100 dark:border-slate-800 px-2">
+                  <div className="p-2 bg-white dark:bg-slate-900">
                     <button
+                      type="button"
                       onClick={async () => {
                         await logoutUser();
                         setShowUserDropdown(false);
                       }}
-                      className="w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2 transition-colors cursor-pointer"
+                      className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center gap-2.5 transition-colors cursor-pointer"
                     >
-                      <LogOut className="w-3.5 h-3.5" />
+                      <LogOut className="w-4 h-4 shrink-0" />
                       <span>Keluar (Logout)</span>
                     </button>
                   </div>
@@ -445,7 +467,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {(showNotifDropdown || showUserDropdown) && (
         <div
-          className="fixed inset-0 z-20"
+          className="fixed inset-0 z-[55]"
           onClick={() => {
             setShowNotifDropdown(false);
             setShowUserDropdown(false);

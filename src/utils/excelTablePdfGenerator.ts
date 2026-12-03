@@ -29,7 +29,7 @@ export interface GenerateExcelTablePDFOptions {
 
 /**
  * Generates an Excel-styled PDF report with vector gridlines, clean borders,
- * prominent Kop Surat, and multi-table data sheets in a professional soft/pastel green palette.
+ * prominent Kop Surat, and multi-table data sheets in a professional SIM-RW 08 blue palette.
  */
 export async function generateExcelTablePDF(
   options: GenerateExcelTablePDFOptions
@@ -96,8 +96,8 @@ export async function generateExcelTablePDF(
     const reportNumberFull = cfg.reportNumberFull || (isTemplate ? '[REPORT_NUMBER_FULL]' : (cfg.nomorSurat?.startsWith('Nomor:') ? cfg.nomorSurat : `Nomor: ${cfg.nomorSurat}`));
     const periodFull = cfg.periodFull || (isTemplate ? '[PERIOD_FULL]' : (cfg.periodeBulan?.startsWith('Periode:') ? cfg.periodeBulan : `Periode: ${cfg.periodeBulan}`));
 
-    // Logo / Badge Ikon Bulat Hijau Soft (#2D5A30)
-    doc.setFillColor(45, 90, 48); // #2D5A30
+    // Logo / Badge Ikon Bulat Biru Utama (#1D4ED8)
+    doc.setFillColor(29, 78, 216); // #1D4ED8
     doc.circle(margin + 9, currentY + 9, 8.5, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -106,18 +106,18 @@ export async function generateExcelTablePDF(
 
     // Kop Surat Texts
     const textCenterX = pageWidth / 2 + 5;
-    doc.setTextColor(30, 63, 32); // #1E3F20
+    doc.setTextColor(30, 58, 138); // #1E3A8A
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(12);
     doc.text(`${managementTitle} ${rwId}`, textCenterX, currentY + 4, { align: 'center' });
 
     doc.setFontSize(9.5);
-    doc.setTextColor(45, 90, 48); // #2D5A30
+    doc.setTextColor(29, 78, 216); // #1D4ED8
     doc.text(locationText, textCenterX, currentY + 9, { align: 'center' });
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
-    doc.setTextColor(74, 124, 89); // #4A7C59
+    doc.setTextColor(37, 99, 235); // #2563EB
     doc.text(
       `${city} • ${addressDetail} • ${contactInfo}`,
       textCenterX,
@@ -125,9 +125,9 @@ export async function generateExcelTablePDF(
       { align: 'center' }
     );
 
-    // Garis Ganda Pembatas Kop Surat (Double Line Border) - Hijau Elegan
+    // Garis Ganda Pembatas Kop Surat (Double Line Border) - Biru Utama
     currentY += 21;
-    doc.setDrawColor(45, 90, 48);
+    doc.setDrawColor(29, 78, 216);
     doc.setLineWidth(0.8);
     doc.line(margin, currentY, pageWidth - margin, currentY);
     doc.setLineWidth(0.2);
@@ -136,7 +136,7 @@ export async function generateExcelTablePDF(
     currentY += 5;
 
     // Judul & Nomor Dokumen Laporan
-    doc.setTextColor(30, 63, 32);
+    doc.setTextColor(30, 58, 138);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
     doc.text(mainReportTitle, pageWidth / 2, currentY, { align: 'center' });
@@ -144,7 +144,7 @@ export async function generateExcelTablePDF(
     currentY += 4.5;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
-    doc.setTextColor(74, 124, 89);
+    doc.setTextColor(37, 99, 235);
     doc.text(
       `${reportNumberFull}  |  ${periodFull}`,
       pageWidth / 2,
@@ -154,29 +154,29 @@ export async function generateExcelTablePDF(
 
     currentY += 6;
 
-    // Excel-like table shared styling configuration with soft pastel green
+    // Excel-like table shared styling configuration with SIM-RW 08 blue palette
     const excelThemeOptions = {
       theme: 'grid' as const,
       styles: {
         fontSize: 7.5,
         cellPadding: 2,
-        textColor: [30, 63, 32] as [number, number, number], // #1E3F20 teks gelap terbaca
-        lineColor: [175, 203, 178] as [number, number, number], // #AFCBB2 garis batas hijau pastel
+        textColor: [30, 58, 138] as [number, number, number], // #1E3A8A teks biru tua terbaca jelas
+        lineColor: [191, 219, 254] as [number, number, number], // #BFDBFE garis batas biru lembut
         lineWidth: 0.15,
         overflow: 'linebreak' as const,
         valign: 'middle' as const,
       },
       headStyles: {
-        fillColor: [191, 216, 192] as [number, number, number], // #BFD8C0 header hijau pastel
-        textColor: [26, 56, 30] as [number, number, number],   // #1A381E teks header hijau tua tegas
+        fillColor: [219, 234, 254] as [number, number, number], // #DBEAFE header biru lembut
+        textColor: [30, 58, 138] as [number, number, number],   // #1E3A8A teks header biru tua tegas
         fontStyle: 'bold' as const,
         fontSize: 8,
         halign: 'center' as const,
-        lineColor: [155, 189, 160] as [number, number, number], // #9BBDA0
+        lineColor: [147, 197, 253] as [number, number, number], // #93C5FD
         lineWidth: 0.2,
       },
       alternateRowStyles: {
-        fillColor: [243, 248, 243] as [number, number, number], // #F3F8F3 selang-seling mint lembut
+        fillColor: [239, 246, 255] as [number, number, number], // #EFF6FF selang-seling biru sangat lembut
       },
       margin: { left: margin, right: margin },
     };
@@ -202,7 +202,7 @@ export async function generateExcelTablePDF(
       body: summaryRows,
       headStyles: {
         ...excelThemeOptions.headStyles,
-        fillColor: [168, 195, 160] as [number, number, number], // #A8C3A0 soft green header for summary
+        fillColor: [191, 219, 254] as [number, number, number], // #BFDBFE soft blue header for summary
       },
       columnStyles: {
         0: { fontStyle: 'bold', cellWidth: 45 },
@@ -234,7 +234,7 @@ export async function generateExcelTablePDF(
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(30, 63, 32);
+      doc.setTextColor(30, 58, 138);
       doc.text('I. DATA REKAPITULASI DASAWISMA PKK & KEPENDUDUKAN PER RT', margin, currentY);
       currentY += 2.5;
 
@@ -252,16 +252,16 @@ export async function generateExcelTablePDF(
         d.bulanLaporan || '-',
       ]);
 
-      // Add Total Summary row with pastel green fill #DDEBDD
+      // Add Total Summary row with pastel blue fill #DBEAFE
       dasawismaRows.push([
-        { content: 'TOTAL KESELURUHAN', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: String(totalKK), styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: String(totalJiwa), styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: String(totalBalita), styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: String(dasawismaList.reduce((acc, c) => acc + (c.balitaStuntingRisk || 0), 0)), styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: String(totalLansia), styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: String(totalIbuHamil), styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: '-', styles: { halign: 'center', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
+        { content: 'TOTAL KESELURUHAN', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: String(totalKK), styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: String(totalJiwa), styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: String(totalBalita), styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: String(dasawismaList.reduce((acc, c) => acc + (c.balitaStuntingRisk || 0), 0)), styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: String(totalLansia), styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: String(totalIbuHamil), styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: '-', styles: { halign: 'center', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
       ]);
 
       autoTable(doc, {
@@ -294,7 +294,7 @@ export async function generateExcelTablePDF(
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(30, 63, 32);
+      doc.setTextColor(30, 58, 138);
       doc.text(`II. HASIL PEMANTAUAN JENTIK NYAMUK (JUMANTIK) - ANGKA BEBAS JENTIK (ABJ): ${abjTotal}%`, margin, currentY);
       currentY += 2.5;
 
@@ -310,7 +310,7 @@ export async function generateExcelTablePDF(
           styles: {
             halign: 'center' as const,
             fontStyle: 'bold' as const,
-            textColor: (j.temuanJentik ? [185, 28, 28] : [30, 63, 32]) as [number, number, number],
+            textColor: (j.temuanJentik ? [185, 28, 28] : [22, 101, 52]) as [number, number, number],
           },
         },
         j.tindakan || '-',
@@ -341,7 +341,7 @@ export async function generateExcelTablePDF(
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(30, 63, 32);
+      doc.setTextColor(30, 58, 138);
       doc.text('III. ROSTER JAGA & KETENTERAMAN WARGA (LINMAS / SISKAMLING)', margin, currentY);
       currentY += 2.5;
 
@@ -353,7 +353,7 @@ export async function generateExcelTablePDF(
         k.lokasiPos || '-',
         {
           content: k.statusKehadiran || '-',
-          styles: { halign: 'center' as const, fontStyle: 'bold' as const, textColor: [30, 63, 32] as [number, number, number] },
+          styles: { halign: 'center' as const, fontStyle: 'bold' as const, textColor: [30, 58, 138] as [number, number, number] },
         },
         k.kondisiKeamanan || '-',
         k.catatanPatroli || '-',
@@ -383,7 +383,7 @@ export async function generateExcelTablePDF(
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(30, 63, 32);
+      doc.setTextColor(30, 58, 138);
       doc.text('IV. DATA ARMADA KEBERSIHAN & PENGANGKUTAN SAMPAH TPS', margin, currentY);
       currentY += 2.5;
 
@@ -396,16 +396,16 @@ export async function generateExcelTablePDF(
         b.kondisiTPS || '-',
         {
           content: b.statusPelaksanaan || '-',
-          styles: { halign: 'center' as const, fontStyle: 'bold' as const, textColor: [30, 63, 32] as [number, number, number] },
+          styles: { halign: 'center' as const, fontStyle: 'bold' as const, textColor: [30, 58, 138] as [number, number, number] },
         },
         b.catatan || '-',
       ]);
 
       // Add Total Row
       kebersihanRows.push([
-        { content: 'TOTAL VOLUME SAMPAH', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: `${totalSampah.toLocaleString('id-ID')} kg`, styles: { halign: 'center', fontStyle: 'bold', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
-        { content: '-', colSpan: 3, styles: { halign: 'center', fillColor: [221, 235, 221], textColor: [26, 56, 30] } },
+        { content: 'TOTAL VOLUME SAMPAH', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: `${totalSampah.toLocaleString('id-ID')} kg`, styles: { halign: 'center', fontStyle: 'bold', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
+        { content: '-', colSpan: 3, styles: { halign: 'center', fillColor: [219, 234, 254], textColor: [30, 58, 138] } },
       ]);
 
       autoTable(doc, {
@@ -432,7 +432,7 @@ export async function generateExcelTablePDF(
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(30, 63, 32);
+      doc.setTextColor(30, 58, 138);
       doc.text('V. INVENTARISASI ASET & FASILITAS SARPRAS RW', margin, currentY);
       currentY += 2.5;
 
@@ -444,7 +444,7 @@ export async function generateExcelTablePDF(
         a.jumlahTotal || 0,
         {
           content: String(a.jumlahTersedia || 0),
-          styles: { halign: 'center' as const, fontStyle: 'bold' as const, textColor: [30, 63, 32] as [number, number, number] },
+          styles: { halign: 'center' as const, fontStyle: 'bold' as const, textColor: [30, 58, 138] as [number, number, number] },
         },
         a.kondisi || '-',
         a.lokasiSimpan || '-',
@@ -477,7 +477,7 @@ export async function generateExcelTablePDF(
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9);
-      doc.setTextColor(30, 63, 32);
+      doc.setTextColor(30, 58, 138);
       doc.text('VI. EVALUASI KINERJA PENGURUS, KADER & PETUGAS RW', margin, currentY);
       currentY += 2.5;
 
@@ -526,22 +526,22 @@ export async function generateExcelTablePDF(
     // Kolom Kiri: Ketua RW
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
-    doc.setTextColor(74, 124, 89);
+    doc.setTextColor(37, 99, 235);
     doc.text('Mengetahui & Menyetujui,', colLeftX + signBoxWidth / 2, currentY, { align: 'center' });
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
-    doc.setTextColor(30, 63, 32);
+    doc.setTextColor(30, 58, 138);
     doc.text(`Ketua RW ${cfg.nomorRW}`, colLeftX + signBoxWidth / 2, currentY + 4.5, { align: 'center' });
 
-    // Digital Stamp Graphic (Round Badge) - Soft Green
+    // Digital Stamp Graphic (Round Badge) - Primary Blue
     const stampY = currentY + 7.5;
-    doc.setDrawColor(45, 90, 48);
+    doc.setDrawColor(29, 78, 216);
     doc.setLineWidth(0.6);
     doc.circle(colLeftX + signBoxWidth / 2, stampY + 9, 8.5);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(5.5);
-    doc.setTextColor(45, 90, 48);
+    doc.setTextColor(29, 78, 216);
     doc.text(`PENGURUS RW ${cfg.nomorRW}`, colLeftX + signBoxWidth / 2, stampY + 8, { align: 'center' });
     doc.text('STEMPEL RESMI', colLeftX + signBoxWidth / 2, stampY + 11, { align: 'center' });
 
@@ -549,48 +549,48 @@ export async function generateExcelTablePDF(
     const signBottomY = currentY + 28;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
-    doc.setTextColor(30, 63, 32);
+    doc.setTextColor(30, 58, 138);
     doc.text(cfg.namaKetuaRW, colLeftX + signBoxWidth / 2, signBottomY, { align: 'center' });
     // Underline
     const ketuaWidth = doc.getTextWidth(cfg.namaKetuaRW);
     doc.setLineWidth(0.3);
-    doc.setDrawColor(45, 90, 48);
+    doc.setDrawColor(29, 78, 216);
     doc.line(colLeftX + signBoxWidth / 2 - ketuaWidth / 2, signBottomY + 0.8, colLeftX + signBoxWidth / 2 + ketuaWidth / 2, signBottomY + 0.8);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
-    doc.setTextColor(74, 124, 89);
+    doc.setTextColor(37, 99, 235);
     doc.text('Masa Bakti: 2024 - 2027', colLeftX + signBoxWidth / 2, signBottomY + 4.5, { align: 'center' });
 
     // Kolom Kanan: Sekretaris RW
     const cityClean = cfg.kelurahan.replace('Kelurahan ', '');
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
-    doc.setTextColor(74, 124, 89);
+    doc.setTextColor(37, 99, 235);
     doc.text(`${cityClean}, ${cfg.tanggalSurat}`, colRightX + signBoxWidth / 2, currentY, { align: 'center' });
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
-    doc.setTextColor(30, 63, 32);
+    doc.setTextColor(30, 58, 138);
     doc.text(`Sekretaris RW ${cfg.nomorRW}`, colRightX + signBoxWidth / 2, currentY + 4.5, { align: 'center' });
 
     // Digital signature stroke
     doc.setFont('times', 'italic');
     doc.setFontSize(14);
-    doc.setTextColor(74, 124, 89);
+    doc.setTextColor(37, 99, 235);
     doc.text(`~ ${cfg.namaSekretarisRW.split(',')[0]} ~`, colRightX + signBoxWidth / 2, stampY + 10, { align: 'center' });
 
     // Nama Sekretaris RW
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
-    doc.setTextColor(30, 63, 32);
+    doc.setTextColor(30, 58, 138);
     doc.text(cfg.namaSekretarisRW, colRightX + signBoxWidth / 2, signBottomY, { align: 'center' });
     const sekreWidth = doc.getTextWidth(cfg.namaSekretarisRW);
     doc.line(colRightX + signBoxWidth / 2 - sekreWidth / 2, signBottomY + 0.8, colRightX + signBoxWidth / 2 + sekreWidth / 2, signBottomY + 0.8);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
-    doc.setTextColor(74, 124, 89);
+    doc.setTextColor(37, 99, 235);
     doc.text(`NIP / Reg: ${cfg.nipSekretaris}`, colRightX + signBoxWidth / 2, signBottomY + 4.5, { align: 'center' });
 
     // ==========================================
@@ -601,10 +601,10 @@ export async function generateExcelTablePDF(
       doc.setPage(p);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(7);
-      doc.setTextColor(74, 124, 89);
+      doc.setTextColor(37, 99, 235);
 
       // Footer divider
-      doc.setDrawColor(175, 203, 178);
+      doc.setDrawColor(191, 219, 254);
       doc.setLineWidth(0.2);
       doc.line(margin, pageHeight - 8, pageWidth - margin, pageHeight - 8);
 

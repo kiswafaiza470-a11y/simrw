@@ -53,7 +53,7 @@ export async function downloadElementAsPDF(
           styleElements.forEach((s) => {
             if (s.textContent && s.textContent.includes('oklch')) {
               // Convert oklch to standard hex/rgba to prevent html2canvas parser crash
-              s.textContent = s.textContent.replace(/oklch\([^)]+\)/g, '#2D5A27');
+              s.textContent = s.textContent.replace(/oklch\([^)]+\)/g, '#1D4ED8');
             }
           });
         } catch (e) {
@@ -142,10 +142,10 @@ export function triggerBrowserPrint(elementId: string = 'laporan-print-area'): b
         <head>
           <title>Cetak Laporan RW</title>
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 15mm; color: #1E3F20; background: #FFFFFF; }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 15mm; color: #1E3A8A; background: #FFFFFF; }
             table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-            th, td { border: 1px solid #BFD8C0; padding: 6px 10px; text-align: left; font-size: 11px; }
-            th { background-color: #DDEBDD; color: #1E3F20; font-weight: bold; }
+            th, td { border: 1px solid #BFDBFE; padding: 6px 10px; text-align: left; font-size: 11px; }
+            th { background-color: #DBEAFE; color: #1E3A8A; font-weight: bold; }
             @media print {
               body { margin: 0; }
               @page { size: A4; margin: 10mm; }
